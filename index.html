@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ECEEF7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>GALAXORA — AI Studio</title>
+  <link rel="manifest" href="/manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.theme-clay {
+      background: #E2E5F0;
+      color: #151724;
+    }
+
+    body.theme-clay .app-window {
+      background: linear-gradient(180deg, #F6F7FC 0%, #EBEEF8 100%);
+      box-shadow:
+        0 28px 65px rgba(118, 129, 168, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    body.theme-clay .pc-sidebar {
+      background: linear-gradient(180deg, rgba(242, 244, 252, 0.92) 0%, rgba(232, 236, 248, 0.95) 100%);
+      border-right: 1px solid rgba(166, 175, 206, 0.28);
+    }
+
+    body.theme-clay .pillow-lavender {
+      background: linear-gradient(145deg, #E8E5FF 0%, #D9D5FC 100%);
+      border-radius: 24px;
+      box-shadow:
+        8px 12px 22px rgba(151, 158, 204, 0.38),
+        -6px -6px 16px rgba(255, 255, 255, 0.92),
+        inset 3px 4px 7px rgba(255, 255, 255, 0.88),
+        inset -3px -4px 8px rgba(169, 174, 224, 0.45);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.theme-clay .pillow-white {
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF1F9 100%);
+      border-radius: 22px;
+      box-shadow:
+        7px 10px 20px rgba(166, 175, 206, 0.38),
+        -6px -6px 15px rgba(255, 255, 255, 0.98),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.95),
+        inset -3px -4px 7px rgba(182, 191, 220, 0.38);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pastel-thumb {
+      border-radius: 14px;
+      box-shadow:
+        inset 2px 2px 4px rgba(255, 255, 255, 0.55),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.12),
+        0 4px 10px rgba(130, 140, 175, 0.22);
+    }
+
+    .avatar-3d {
+      background: linear-gradient(145deg, #8677FA, #6150E8);
+      box-shadow:
+        5px 8px 16px rgba(97, 80, 232, 0.38),
+        -3px -3px 10px rgba(255, 255, 255, 0.9),
+        inset 2px 3px 5px rgba(255, 255, 255, 0.45),
+        inset -2px -3px 5px rgba(59, 44, 179, 0.4);
+    }
+
+    body.theme-clay .pillow-dock {
+      background: linear-gradient(180deg, #FDFEFF 0%, #EEF1FA 100%);
+      border-radius: 28px;
+      box-shadow:
+        0 14px 30px rgba(145, 155, 192, 0.42),
+        0 -2px 10px rgba(255, 255, 255, 0.85),
+        inset 2px 3px 6px rgba(255, 255, 255, 0.98),
+        inset -2px -4px 8px rgba(180, 189, 218, 0.38);
+    }
+
+    body.theme-clay .text-muted { color: #7C839B; }
+    body.theme-clay .divider-line { border-color: rgba(148, 163, 184, 0.18); }
+    body.theme-clay .input-box {
+      background: #ECEFF8;
+      box-shadow: inset 2px 2px 5px rgba(168, 177, 206, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+      color: #151724;
+    }
+
+    body.theme-dark {
+      background: #070910;
+      color: #F5F7FF;
+    }
+    body.theme-dark .app-window {
+      background: radial-gradient(circle at 20% 10%, #1B2340 0%, #0B0E18 65%);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8);
+    }
+    body.theme-dark .pc-sidebar {
+      background: rgba(13, 17, 30, 0.72);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    body.theme-dark .pillow-lavender,
+    body.theme-dark .pillow-white {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(22px);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    body.theme-dark .pillow-dock {
+      background: rgba(18, 23, 38, 0.92);
+      backdrop-filter: blur(22px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+    body.theme-dark .text-muted { color: #9CA3AF; }
+    body.theme-dark .divider-line { border-color: rgba(255, 255, 255, 0.08); }
+    body.theme-dark .input-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .pillow-white:active, .pillow-lavender:active, .spring-btn:active {
+      transform: scale(0.95);
+    }
+
+    .side-nav-item.active {
+      background: linear-gradient(135deg, #8677FA, #584CF4);
+      color: #FFFFFF !important;
+      box-shadow: 0 8px 18px rgba(88, 76, 244, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .cyber-login-card {
+      background: linear-gradient(160deg, rgba(13, 25, 42, 0.95), rgba(6, 12, 22, 0.98));
+      backdrop-filter: blur(28px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 45px rgba(14, 165, 233, 0.25);
+      clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+    }
+
+    .fade-in {
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="theme-clay min-h-screen md:flex md:items-center md:justify-center md:p-6">
+
+  <!-- GERBANG LOGIN SEKALI DI AWAL -->
+  <div id="firstTimeLoginGate" class="hidden fixed inset-0 z-50 bg-[#050811] flex items-center justify-center p-4">
+    <div class="cyber-login-card w-full max-w-[380px] p-6 text-white space-y-4 fade-in">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">GALAXORA AI Studio</p>
+        <h1 class="text-2xl font-extrabold mt-1" id="gateTitle">Welcome <span class="text-sky-400">Back</span></h1>
+        <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video, musik & notifikasi.</p>
+      </div>
+
+      <div id="gateNameBox" class="hidden space-y-1">
+        <label class="text-xs text-slate-300">Nama Panggilan</label>
+        <input id="gateName" type="text" class="w-full rounded-xl bg-white/5 border border-sky-400/25 px-3.5 py-2.5 text-xs text-white focus:outline-none" placeholder="Daus" />
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs text-slate-300">Email Address</label>
+        <input id="gateEmail" type="email" class="w-full rounded-xl bg-white/5 border border-sky-400/25 px-3.5 py-2.5 text-xs text-white focus:outline-none" placeholder="daus@galaxora.app" />
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs text-slate-300">Password</label>
+        <input id="gatePass" type="password" class="w-full rounded-xl bg-white/5 border border-sky-400/25 px-3.5 py-2.5 text-xs text-white focus:outline-none" placeholder="••••••••" />
+      </div>
+
+      <button onclick="completeFirstLogin()" class="spring-btn w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-500/30">
+        Sign In →
+      </button>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="completeFirstLogin('Google')" class="py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10">
+          <span>G</span> Google
+        </button>
+        <button onclick="completeFirstLogin('Apple')" class="py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10">
+          <i data-lucide="command" class="w-3.5 h-3.5"></i> Apple
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-400 pt-1">
+        <span id="gateSwitchLabel">Belum punya akun?</span>
+        <button onclick="toggleGateMode()" class="text-sky-400 font-bold ml-1" id="gateSwitchAction">Sign Up</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- WADAH UTAMA -->
+  <div class="app-window w-full max-w-[395px] md:max-w-[1040px] mx-auto min-h-screen md:min-h-[680px] md:rounded-[34px] md:flex md:overflow-hidden relative">
+
+    <!-- Toast Notifikasi -->
+    <div id="floatingToast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 pillow-white px-4 py-2 flex items-center gap-2 text-xs font-bold shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+      <span id="toastMessage">Memproses...</span>
+    </div>
+
+    <!-- SIDEBAR KIRI (PC) -->
+    <aside class="pc-sidebar hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between p-6">
+      <div class="space-y-7">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#FF5F56] shadow-sm"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#FFBD2E] shadow-sm"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#27C93F] shadow-sm"></span>
+          </div>
+          <span class="text-[11px] font-extrabold tracking-wider text-muted">GALAXORA</span>
+        </div>
+
+        <nav class="space-y-2">
+          <button onclick="switchTab('home')" id="side-home" class="side-nav-item active w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-bold transition">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>Home</span>
+          </button>
+
+          <button onclick="switchTab('studio')" id="side-studio" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+            <span>Studio Video AI</span>
+          </button>
+
+          <button onclick="switchTab('music')" id="side-music" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="music" class="w-4 h-4"></i>
+            <span>Studio Musik AI</span>
+          </button>
+
+          <button onclick="switchTab('gallery')" id="side-gallery" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="folder-heart" class="w-4 h-4"></i>
+            <span>Your Projects</span>
+          </button>
+
+          <button onclick="enablePushNotifications()" id="side-alerts" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span>Notifications</span>
+          </button>
+
+          <button onclick="switchTab('profile')" id="side-profile" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Profile & Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="space-y-2.5 pt-4">
+        <button onclick="switchTab('studio')" class="spring-btn w-full py-3 rounded-2xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-bold shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>New Video AI</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA -->
+    <div class="flex-1 px-5 md:px-8 pt-6 md:pt-7 pb-28 md:pb-8 overflow-y-auto">
+
+      <!-- TOP HEADER -->
+      <header id="topHeader" class="flex items-center justify-between mb-5 md:mb-6">
+        <button onclick="switchTab('profile')" class="md:hidden p-1.5 -ml-1.5 rounded-xl active:scale-90 transition" title="Menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="hidden md:block">
+          <h1 class="text-2xl font-extrabold tracking-tight">Welcome back, <span id="pcUserName">Daus</span></h1>
+          <p class="text-xs text-muted mt-0.5">Studio kreator video storyboard & musik AI siap digunakan.</p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="openSheet('serverSheet')" class="hidden md:flex pillow-white px-3.5 py-2 items-center gap-2 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Server & API</span>
+          </button>
+
+          <button onclick="switchTab('profile')" class="avatar-3d w-11 h-11 rounded-full text-white font-bold text-base flex items-center justify-center spring-btn" title="Profile">
+            <span id="headerAvatarLetter">D</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           TAB 1: HOME
+           ========================================================= -->
+      <main id="tab-home" class="fade-in space-y-6">
+        <div class="md:hidden">
+          <p class="text-[17px] font-semibold tracking-tight opacity-85">Good morning,</p>
+          <h1 class="text-[34px] leading-[1.12] font-extrabold tracking-tight mt-0.5" id="homeUserName">Daus</h1>
+          <p class="text-[13px] text-muted font-medium mt-1.5">Your next AI video & music is waiting.</p>
+        </div>
+
+        <div class="space-y-6 md:grid md:grid-cols-12 md:gap-5 md:space-y-0 items-stretch">
+          <div onclick="switchTab('studio')" class="md:col-span-5 pillow-lavender px-5 py-4 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-4">
+              <div class="text-[#584CF4]">
+                <i data-lucide="calendar" class="w-9 h-9 stroke-[2.1]"></i>
+              </div>
+              <div>
+                <h2 class="text-[16px] font-extrabold leading-snug">Today</h2>
+                <p class="text-[13px] text-muted font-medium" id="homeTaskCount">Video Storyboard & Musik AI</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-muted"></i>
+          </div>
+
+          <div class="md:col-span-7 space-y-3 md:space-y-2">
+            <h3 class="text-[15px] md:text-xs md:uppercase md:tracking-wider md:text-muted font-extrabold">Quick actions</h3>
+            <div class="grid grid-cols-4 gap-3.5 text-center">
+              <button onclick="switchTab('studio')" class="space-y-2">
+                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center text-[#584CF4]">
+                  <i data-lucide="plus" class="w-7 h-7 md:w-5 md:h-5 stroke-[2.5]"></i>
+                </div>
+                <p class="text-[11.5px] font-semibold opacity-85">New video</p>
+              </button>
+
+              <button onclick="switchTab('music')" class="space-y-2">
+                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center text-[#584CF4]">
+                  <i data-lucide="music" class="w-6 h-6 md:w-5 md:h-5 stroke-[2.2]"></i>
+                </div>
+                <p class="text-[11.5px] font-semibold opacity-85">New music</p>
+              </button>
+
+              <button onclick="switchTab('gallery')" class="space-y-2">
+                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center opacity-80">
+                  <i data-lucide="calendar" class="w-6 h-6 md:w-5 md:h-5 stroke-[2]"></i>
+                </div>
+                <p class="text-[11.5px] font-semibold opacity-85">Gallery</p>
+              </button>
+
+              <button onclick="openSheet('serverSheet')" class="space-y-2">
+                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center opacity-80">
+                  <i data-lucide="folder" class="w-6 h-6 md:w-5 md:h-5 stroke-[2]"></i>
+                </div>
+                <p class="text-[11.5px] font-semibold opacity-85">Files</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[15px] font-extrabold">Your projects</h3>
+            <button onclick="switchTab('gallery')" class="text-[13px] font-semibold text-[#584CF4]">See all</button>
+          </div>
+
+          <div id="homeProjectsContainer" class="space-y-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
+            <div onclick="switchTab('studio')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-3.5">
+                <div class="pastel-thumb w-11 h-11 bg-[#8B7DF8] shrink-0 flex items-center justify-center text-white">
+                  <i data-lucide="image" class="w-5 h-5 stroke-[2.2]"></i>
+                </div>
+                <div>
+                  <h4 class="text-[14px] font-bold">Storyboard to Video</h4>
+                  <p class="text-[11.5px] text-muted">Unggah foto adegan • MP4</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+
+            <div onclick="switchTab('music')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-3.5">
+                <div class="pastel-thumb w-11 h-11 bg-[#85C3FA] shrink-0 flex items-center justify-center text-white">
+                  <i data-lucide="music" class="w-5 h-5 stroke-[2.2]"></i>
+                </div>
+                <div>
+                  <h4 class="text-[14px] font-bold">Studio Musik AI MP3</h4>
+                  <p class="text-[11.5px] text-muted">Pop, EDM & Lo-Fi</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+
+            <div onclick="installPwaApp()" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-3.5">
+                <div class="pastel-thumb w-11 h-11 bg-[#F49D9D] shrink-0 flex items-center justify-center text-white">
+                  <i data-lucide="smartphone" class="w-5 h-5 stroke-[2.2]"></i>
+                </div>
+                <div>
+                  <h4 class="text-[14px] font-bold">Install GALAXORA PWA</h4>
+                  <p class="text-[11.5px] text-muted">Add to Home Screen</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           TAB 2: STUDIO RENDER VIDEO AI (2 KOLOM RAPI DI PC)
+           ========================================================= -->
+      <section id="tab-studio" class="hidden fade-in space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-base md:text-lg font-extrabold">Studio Video AI</h2>
+          <button onclick="switchTab('music')" class="pillow-white px-3.5 h-10 flex items-center gap-1.5 text-xs font-bold text-[#584CF4]">
+            <i data-lucide="music" class="w-3.5 h-3.5"></i> Studio Musik
+          </button>
+        </div>
+
+        <div class="space-y-4 md:grid md:grid-cols-12 md:gap-6 md:space-y-0 md:items-start">
+          <!-- Kolom Kiri (5/12): Kanvas Video + Tombol Simpan -->
+          <div class="md:col-span-5 pillow-white p-3">
+            <div class="relative aspect-[9/16] max-h-[270px] md:max-h-[410px] w-full rounded-[18px] bg-[#141724] overflow-hidden flex items-center justify-center">
+              <video id="videoPlayer" class="hidden w-full h-full object-contain" controls autoplay loop playsinline></video>
+              <div id="videoPlaceholder" class="text-center px-5 text-white space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-500/25 flex items-center justify-center text-indigo-300">
+                  <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-bold">Kanvas Video MP4</p>
+                <p class="text-[11px] text-slate-400">Hasil render dari naskah maupun foto storyboard muncul di sini.</p>
+              </div>
+            </div>
+
+            <button id="btnDownloadVideo" onclick="downloadMediaFile(currentVideoUrl, 'video')" class="hidden spring-btn w-full mt-2.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Simpan MP4 ke Galeri HP</span>
+            </button>
+          </div>
+
+          <!-- Kolom Kanan (7/12): Kontrol Gaya, Storyboard & Naskah -->
+          <div class="md:col-span-7 pillow-white p-4 space-y-3.5">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectStyle('3D Anime, Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2.5 text-center border-2 border-[#584CF4]">
+                <p class="text-xs font-bold text-[#584CF4]">3D Anime</p>
+              </button>
+              <button type="button" onclick="selectStyle('Cinematic live action film, 8k, dramatic shadows', this)" class="style-btn pillow-white p-2.5 text-center">
+                <p class="text-xs font-bold">Cinematic</p>
+              </button>
+              <button type="button" onclick="selectStyle('Japanese 2D anime style, crisp cel shading', this)" class="style-btn pillow-white p-2.5 text-center">
+                <p class="text-xs font-bold">2D Anime</p>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-muted">Rasio Layar</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="selectRatio('9:16', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-bold text-[#584CF4]">9:16</button>
+                <button type="button" onclick="selectRatio('16:9', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-semibold">16:9</button>
+                <button type="button" onclick="selectRatio('1:1', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-semibold">1:1</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#584CF4]"></i>
+                  <span>Foto Storyboard (Opsional)</span>
+                </label>
+                <span id="storyboardBadge" class="hidden text-[10.5px] font-bold text-emerald-600">Image-to-Video Aktif</span>
+              </div>
+
+              <div id="storyboardDropzone" onclick="document.getElementById('storyboardFileInput').click()" class="input-box rounded-2xl p-3 cursor-pointer flex items-center justify-between gap-3 hover:opacity-90 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div id="storyboardThumbWrap" class="w-11 h-11 rounded-xl bg-indigo-500/15 text-[#584CF4] flex items-center justify-center shrink-0 overflow-hidden">
+                    <i id="storyboardDefaultIcon" data-lucide="image" class="w-5 h-5"></i>
+                    <img id="storyboardPreviewImg" class="hidden w-full h-full object-cover" alt="Preview Storyboard" />
+                  </div>
+                  <div class="min-w-0">
+                    <p id="storyboardFileName" class="text-xs font-bold truncate">Unggah Foto Storyboard / Karakter</p>
+                    <p id="storyboardFileHint" class="text-[11px] text-muted truncate">Ketuk untuk pilih gambar JPG/PNG/WEBP</p>
+                  </div>
+                </div>
+                <button type="button" id="btnRemoveStoryboard" onclick="removeStoryboard(event)" class="hidden p-1.5 rounded-full bg-rose-500/15 text-rose-500 hover:bg-rose-500/25" title="Hapus Foto">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <input type="file" id="storyboardFileInput" accept="image/*" class="hidden" onchange="handleStoryboardUpload(this)" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold">Naskah Adegan / Gerakan</label>
+                <button type="button" onclick="enhancePrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya Prompt</button>
+              </div>
+              <textarea id="promptInput" rows="3" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Tulis naskah adegan atau gerakan dari foto storyboard di atas..."></textarea>
+            </div>
+
+            <button id="btnRender" onclick="startVideoRender()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span id="btnRenderText">Render Video AI MP4</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2B: STUDIO MUSIK AI MP3
+           ========================================================= -->
+      <section id="tab-music" class="hidden fade-in space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-base md:text-lg font-extrabold">Studio Musik AI</h2>
+          <button onclick="switchTab('studio')" class="pillow-white px-3.5 h-10 flex items-center gap-1.5 text-xs font-bold text-[#584CF4]">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Studio Video
+          </button>
+        </div>
+
+        <div class="space-y-4 md:grid md:grid-cols-12 md:gap-6 md:space-y-0 md:items-start">
+          <div class="md:col-span-5 pillow-white p-4 space-y-3">
+            <div class="flex items-center gap-3.5">
+              <div id="musicCoverBox" class="pastel-thumb w-14 h-14 bg-gradient-to-br from-[#8B7DF8] to-[#584CF4] shrink-0 flex items-center justify-center text-white">
+                <i data-lucide="disc" class="w-7 h-7"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 id="musicTrackTitle" class="text-sm font-extrabold truncate">Siap Membuat Lagu AI</h3>
+                <p id="musicTrackSub" class="text-[11px] text-muted truncate">Pilih genre, vokal/instrumental & tulis tema lagu</p>
+              </div>
+              <button id="btnDownloadAudio" onclick="downloadMediaFile(currentAudioUrl, 'music')" class="hidden pillow-white p-2.5 text-[#584CF4]" title="Simpan MP3">
+                <i data-lucide="download" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <audio id="audioPlayer" controls class="w-full h-10 rounded-xl"></audio>
+          </div>
+
+          <div class="md:col-span-7 pillow-white p-4 space-y-3.5">
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold text-muted">Genre & Nuansa Musik</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectMusicGenre('Modern Pop, catchy melody, Indonesian & English vibe', this)" class="genre-btn pillow-white p-2.5 text-left border-2 border-[#584CF4] flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-[#584CF4]"></i>
+                  <span class="text-xs font-bold text-[#584CF4]">Pop Trend</span>
+                </button>
+                <button type="button" onclick="selectMusicGenre('Energetic EDM Breakbeat DJ Remix, heavy bass drop', this)" class="genre-btn pillow-white p-2.5 text-left flex items-center gap-2">
+                  <i data-lucide="volume-2" class="w-4 h-4 text-sky-500"></i>
+                  <span class="text-xs font-bold">EDM / Breakbeat</span>
+                </button>
+                <button type="button" onclick="selectMusicGenre('Relaxing acoustic guitar lo-fi instrumental, warm chill', this)" class="genre-btn pillow-white p-2.5 text-left flex items-center gap-2">
+                  <i data-lucide="music" class="w-4 h-4 text-emerald-500"></i>
+                  <span class="text-xs font-bold">Lo-Fi Acoustic</span>
+                </button>
+                <button type="button" onclick="selectMusicGenre('Epic cinematic anime orchestral soundtrack, emotional', this)" class="genre-btn pillow-white p-2.5 text-left flex items-center gap-2">
+                  <i data-lucide="disc" class="w-4 h-4 text-rose-500"></i>
+                  <span class="text-xs font-bold">Cinematic BGM</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-muted">Mode Audio</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setMusicInstrumental(false, this)" class="mode-audio-btn pillow-white px-3 py-1.5 text-xs font-bold text-[#584CF4]">Dengan Vokal</button>
+                <button type="button" onclick="setMusicInstrumental(true, this)" class="mode-audio-btn pillow-white px-3 py-1.5 text-xs font-semibold">Instrumental</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold">Tema / Ide Lagu</label>
+                <button type="button" onclick="enhanceMusicPrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya Ide</button>
+              </div>
+              <textarea id="musicPromptInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Contoh: Lagu santai malam hari sambil ngopi dan ngoding di kamar..."></textarea>
+            </div>
+
+            <div id="customLyricsBox" class="space-y-1.5">
+              <label class="text-[11px] font-bold text-muted">Lirik Kustom (Opsional)</label>
+              <textarea id="musicLyricsInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="[Verse] Malam tenang di bawah bintang..."></textarea>
+            </div>
+
+            <button id="btnGenerateMusic" onclick="startMusicGenerate()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
+              <i data-lucide="music" class="w-4 h-4"></i>
+              <span id="btnMusicText">Buat Musik AI MP3</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: GALERI KARYA (YOUR PROJECTS)
+           ========================================================= -->
+      <section id="tab-gallery" class="hidden fade-in space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-base md:text-lg font-extrabold">Your Projects</h2>
+          <button onclick="clearGallery()" class="text-xs font-bold text-rose-500">Hapus Semua</button>
+        </div>
+        <div id="galleryList" class="space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0"></div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: PROFILE & SETTINGS
+           ========================================================= -->
+      <section id="tab-profile" class="hidden fade-in space-y-5 max-w-lg mx-auto md:mx-0">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-base md:text-lg font-extrabold">Profile & Settings</h2>
+          <span class="w-10 md:hidden"></span>
+        </div>
+
+        <div class="pillow-white p-4 flex items-center gap-4">
+          <div class="avatar-3d w-16 h-16 rounded-full text-white font-extrabold text-2xl flex items-center justify-center shrink-0">
+            <span id="profileAvatarLetter">D</span>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base font-extrabold truncate" id="profileFullName">Daus</h3>
+            <p class="text-xs text-muted truncate" id="profileEmailText">daus@galaxora.app</p>
+          </div>
+        </div>
+
+        <div class="divide-y divider-line">
+          <button onclick="openSheet('editProfileSheet')" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="user-circle" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">Manage Profile</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+          </button>
+
+          <button onclick="openSheet('serverSheet')" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="cpu" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">AI Server & API Key</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+          </button>
+
+          <button onclick="enablePushNotifications()" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="bell" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">Notifications</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="notifStatusLabel" class="text-[11px] font-bold text-[#584CF4]">Aktifkan</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+          </button>
+
+          <button onclick="toggleThemeMode()" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="sun" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">Theme (Light/Dark)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="themeNameLabel" class="text-[11px] font-bold text-muted">Light Clay</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+          </button>
+
+          <button onclick="installPwaApp()" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="smartphone" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">Install PWA App</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+          </button>
+
+          <button onclick="alert('GALAXORA AI Studio PWA (Storyboard Video & Musik AI) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="info" class="w-5 h-5 opacity-75"></i>
+              <span class="text-sm font-semibold">About App</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+          </button>
+
+          <button onclick="logoutUser()" class="w-full py-3.5 px-1 flex items-center justify-between text-rose-500">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="log-out" class="w-5 h-5"></i>
+              <span class="text-sm font-bold">Log Out</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR (HP) -->
+    <nav class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-full max-w-[365px] px-3">
+      <div class="pillow-dock px-6 py-3 flex items-center justify-between">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-item flex flex-col items-center gap-1 text-[#584CF4]">
+          <i data-lucide="home" class="w-5 h-5 stroke-[2.2]"></i>
+          <span class="text-[10.5px] font-bold">Home</span>
+        </button>
+
+        <button onclick="switchTab('gallery')" id="nav-gallery" class="nav-item flex flex-col items-center gap-1 text-muted">
+          <i data-lucide="search" class="w-5 h-5 stroke-[2]"></i>
+          <span class="text-[10.5px] font-semibold">Search</span>
+        </button>
+
+        <button onclick="enablePushNotifications()" id="nav-alerts" class="nav-item flex flex-col items-center gap-1 text-muted">
+          <i data-lucide="bell" class="w-5 h-5 stroke-[2]"></i>
+          <span class="text-[10.5px] font-semibold">Notifications</span>
+        </button>
+
+        <button onclick="switchTab('profile')" id="nav-profile" class="nav-item flex flex-col items-center gap-1 text-muted">
+          <i data-lucide="user" class="w-5 h-5 stroke-[2]"></i>
+          <span class="text-[10.5px] font-semibold">Profile</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- BOTTOM SHEET SERVER & EDIT PROFIL -->
+  <div id="serverSheet" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="pillow-white w-full max-w-[395px] rounded-b-none md:rounded-[26px] p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">AI Server & API Key</h3>
+        <button onclick="closeSheet('serverSheet')" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">Endpoint Video AI</label>
+        <input id="serverUrlInput" type="text" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" value="/api/render-video" />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">Endpoint Musik AI</label>
+        <input id="musicServerUrlInput" type="text" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" value="/api/generate-music" />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">Personal API Key fal.ai (BYOK Opsional)</label>
+        <input id="byokInput" type="password" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" placeholder="Tempel API Key pribadi..." />
+      </div>
+      <button onclick="saveServerSettings()" class="spring-btn w-full py-3 rounded-full bg-[#584CF4] text-white text-xs font-bold shadow-lg shadow-indigo-500/30">
+        Simpan Konfigurasi
+      </button>
+    </div>
+  </div>
+
+  <div id="editProfileSheet" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="pillow-white w-full max-w-[395px] rounded-b-none md:rounded-[26px] p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">Manage Profile</h3>
+        <button onclick="closeSheet('editProfileSheet')" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">Nama Tampilan</label>
+        <input id="editNameInput" type="text" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">Email</label>
+        <input id="editEmailInput" type="email" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" />
+      </div>
+      <button onclick="saveProfileEdit()" class="spring-btn w-full py-3 rounded-full bg-[#584CF4] text-white text-xs font-bold shadow-lg shadow-indigo-500/30">
+        Perbarui Profil
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let selectedStyle = '3D Anime, Unreal Engine 5, vibrant lighting';
+    let selectedRatio = '9:16';
+    let storyboardBase64 = '';
+    let currentVideoUrl = '';
+    let currentAudioUrl = '';
+    let selectedMusicGenre = 'Modern Pop, catchy melody, Indonesian & English vibe';
+    let isMusicInstrumental = false;
+    let gateMode = 'login';
+    let deferredPrompt = null;
+
+    function initAuthSession() {
+      const savedSession = localStorage.getItem('galaxora_session');
+      if (!savedSession) {
+        document.getElementById('firstTimeLoginGate').classList.remove('hidden');
+      } else {
+        const user = JSON.parse(savedSession);
+        applyUserToUI(user.name, user.email);
+      }
+    }
+
+    function toggleGateMode() {
+      gateMode = gateMode === 'login' ? 'signup' : 'login';
+      const isSignup = gateMode === 'signup';
+      document.getElementById('gateTitle').innerHTML = isSignup ? 'Create <span class="text-sky-400">Account</span>' : 'Welcome <span class="text-sky-400">Back</span>';
+      document.getElementById('gateNameBox').classList.toggle('hidden', !isSignup);
+      document.getElementById('gateSwitchLabel').textContent = isSignup ? 'Sudah punya akun?' : 'Belum punya akun?';
+      document.getElementById('gateSwitchAction').textContent = isSignup ? 'Sign In' : 'Sign Up';
+    }
+
+    function completeFirstLogin(provider) {
+      const rawName = document.getElementById('gateName').value.trim();
+      const rawEmail = document.getElementById('gateEmail').value.trim() || 'daus@galaxora.app';
+      const finalName = rawName || rawEmail.split('@')[0] || 'Daus';
+
+      localStorage.setItem('galaxora_session', JSON.stringify({ name: finalName, email: rawEmail, provider: provider || 'Email' }));
+      applyUserToUI(finalName, rawEmail);
+      document.getElementById('firstTimeLoginGate').classList.add('hidden');
+      showToast(`Selamat datang, ${finalName}`);
+    }
+
+    function applyUserToUI(name, email) {
+      const initial = name.charAt(0).toUpperCase();
+      document.getElementById('homeUserName').textContent = name;
+      document.getElementById('pcUserName').textContent = name;
+      document.getElementById('headerAvatarLetter').textContent = initial;
+      document.getElementById('profileAvatarLetter').textContent = initial;
+      document.getElementById('profileFullName').textContent = name;
+      document.getElementById('profileEmailText').textContent = email;
+      document.getElementById('editNameInput').value = name;
+      document.getElementById('editEmailInput').value = email;
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('galaxora_session');
+      document.getElementById('firstTimeLoginGate').classList.remove('hidden');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        if ('Notification' in window && Notification.permission === 'granted') {
+          document.getElementById('notifStatusLabel').textContent = 'Aktif';
+        }
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installPwaApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert('Ketuk menu titik tiga (⋮) di browser lalu pilih "Tambahkan ke Layar Utama / Install App".');
+      }
+    }
+
+    function showToast(msg, sticky = false) {
+      const toast = document.getElementById('floatingToast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      if (!sticky) {
+        setTimeout(() => toast.classList.add('hidden'), 3400);
+      }
+    }
+
+    function switchTab(tabName) {
+      ['home', 'studio', 'music', 'gallery', 'profile'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach((el) => {
+        el.classList.remove('text-[#584CF4]');
+        el.classList.add('text-muted');
+      });
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-muted');
+        activeNav.classList.add('text-[#584CF4]');
+      }
+
+      document.querySelectorAll('.side-nav-item').forEach((el) => {
+        el.classList.remove('active');
+        el.classList.add('text-muted');
+      });
+      const activeSide = document.getElementById(`side-${tabName}`);
+      if (activeSide) {
+        activeSide.classList.add('active');
+        activeSide.classList.remove('text-muted');
+      }
+
+      if (tabName === 'gallery') renderGalleryList();
+      if (tabName === 'home') renderHomeProjects();
+    }
+
+    function openSheet(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeSheet(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function toggleThemeMode() {
+      const body = document.body;
+      if (body.classList.contains('theme-clay')) {
+        body.classList.replace('theme-clay', 'theme-dark');
+        document.getElementById('themeNameLabel').textContent = 'Dark Glass';
+      } else {
+        body.classList.replace('theme-dark', 'theme-clay');
+        document.getElementById('themeNameLabel').textContent = 'Light Clay';
+      }
+    }
+
+    function saveProfileEdit() {
+      const name = document.getElementById('editNameInput').value.trim() || 'Daus';
+      const email = document.getElementById('editEmailInput').value.trim() || 'daus@galaxora.app';
+      localStorage.setItem('galaxora_session', JSON.stringify({ name, email }));
+      applyUserToUI(name, email);
+      closeSheet('editProfileSheet');
+      showToast('Profil diperbarui');
+    }
+
+    function saveServerSettings() {
+      localStorage.setItem('galaxora_server', document.getElementById('serverUrlInput').value.trim());
+      localStorage.setItem('galaxora_music_server', document.getElementById('musicServerUrlInput').value.trim());
+      localStorage.setItem('galaxora_byok', document.getElementById('byokInput').value.trim());
+      closeSheet('serverSheet');
+      showToast('Konfigurasi server tersimpan');
+    }
+
+    async function enablePushNotifications() {
+      if (!('Notification' in window)) return;
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        document.getElementById('notifStatusLabel').textContent = 'Aktif';
+        showToast('Notifikasi Push Aktif');
+        const reg = await navigator.serviceWorker.ready;
+        reg.showNotification('GALAXORA AI Studio', { body: 'Notifikasi aktif! Siap memberi kabar saat video atau musik selesai.' });
+      }
+    }
+
+    // UNDUH LANGSUNG KE GALERI HP / PC
+    async function downloadMediaFile(url, type = 'video') {
+      if (!url) return;
+      const ext = type === 'music' ? 'mp3' : 'mp4';
+      const fileName = `GALAXORA_${type === 'music' ? 'Music' : 'Video'}_${Date.now()}.${ext}`;
+      showToast(`Menyimpan ${ext.toUpperCase()} ke Galeri...`, true);
+
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        showToast(`Tersimpan: ${fileName}`);
+      } catch {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.target = '_blank';
+        a.click();
+        showToast('Membuka file untuk diunduh...');
+      }
+    }
+
+    // STORYBOARD UPLOAD
+    function handleStoryboardUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          storyboardBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+          document.getElementById('storyboardPreviewImg').src = storyboardBase64;
+          document.getElementById('storyboardPreviewImg').classList.remove('hidden');
+          document.getElementById('storyboardDefaultIcon').classList.add('hidden');
+          document.getElementById('storyboardFileName').textContent = file.name;
+          document.getElementById('storyboardFileHint').textContent = 'Siap dianimasikan menjadi video MP4';
+          document.getElementById('storyboardBadge').classList.remove('hidden');
+          document.getElementById('btnRemoveStoryboard').classList.remove('hidden');
+          showToast('Foto storyboard terpasang');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeStoryboard(e) {
+      if (e) e.stopPropagation();
+      storyboardBase64 = '';
+      document.getElementById('storyboardFileInput').value = '';
+      document.getElementById('storyboardPreviewImg').classList.add('hidden');
+      document.getElementById('storyboardDefaultIcon').classList.remove('hidden');
+      document.getElementById('storyboardFileName').textContent = 'Unggah Foto Storyboard / Karakter';
+      document.getElementById('storyboardFileHint').textContent = 'Ketuk untuk pilih gambar JPG/PNG/WEBP';
+      document.getElementById('storyboardBadge').classList.add('hidden');
+      document.getElementById('btnRemoveStoryboard').classList.add('hidden');
+    }
+
+    // VIDEO RENDER
+    function selectStyle(style, btn) {
+      selectedStyle = style;
+      document.querySelectorAll('.style-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
+      btn.classList.add('border-2', 'border-[#584CF4]');
+    }
+
+    function selectRatio(ratio, btn) {
+      selectedRatio = ratio;
+      document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('text-[#584CF4]', 'font-bold'));
+      btn.classList.add('text-[#584CF4]', 'font-bold');
+    }
+
+    function enhancePrompt() {
+      const box = document.getElementById('promptInput');
+      const base = box.value.trim() || (storyboardBase64 ? 'Animate this storyboard scene smoothly' : '');
+      if (!base) {
+        showToast('Isi naskah atau unggah foto dulu');
+        return;
+      }
+      box.value = `${base}, ${selectedStyle}, smooth cinematic camera, ultra detailed 60fps`;
+      showToast('Prompt video diperkaya');
+    }
+
+    async function startVideoRender() {
+      const rawPrompt = document.getElementById('promptInput').value.trim();
+      const endpoint = document.getElementById('serverUrlInput').value.trim();
+      const userKey = document.getElementById('byokInput').value.trim();
+      const btn = document.getElementById('btnRender');
+      const btnText = document.getElementById('btnRenderText');
+
+      if (!rawPrompt && !storyboardBase64) {
+        showToast('Isi naskah adegan atau unggah foto storyboard');
+        return;
+      }
+
+      const finalPrompt = rawPrompt
+        ? `${rawPrompt}, ${selectedStyle}`
+        : `Animate this storyboard scene smoothly with natural character movement, ${selectedStyle}`;
+
+      btn.disabled = true;
+      btnText.textContent = storyboardBase64 ? 'Memproses Storyboard...' : 'Merender Video...';
+      showToast(storyboardBase64 ? 'Mengunggah storyboard ke AI...' : 'Mengirim video ke Kie.ai...', true);
+
+      try {
+        const firstRes = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: finalPrompt,
+            aspectRatio: selectedRatio,
+            storyboardImage: storyboardBase64 || undefined,
+            userFalKey: userKey || undefined
+          })
+        });
+        const firstData = await firstRes.json();
+        if (!firstRes.ok) throw new Error(firstData?.error || 'Gagal memulai render.');
+
+        let finalUrl = firstData.videoUrl || firstData.url;
+        const taskId = firstData.taskId;
+
+        if (!finalUrl && taskId) {
+          for (let i = 1; i <= 24; i++) {
+            showToast(`Merender video... (${i * 5} dtk)`, true);
+            await new Promise((r) => setTimeout(r, 5000));
+            const pollRes = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ taskId })
+            });
+            const pollData = await pollRes.json();
+            if (!pollRes.ok) throw new Error(pollData?.error || 'Render gagal.');
+            if (pollData.success && (pollData.videoUrl || pollData.url)) {
+              finalUrl = pollData.videoUrl || pollData.url;
+              break;
+            }
+          }
+        }
+
+        if (!finalUrl) throw new Error('Waktu tunggu habis.');
+
+        currentVideoUrl = finalUrl;
+        const player = document.getElementById('videoPlayer');
+        document.getElementById('videoPlaceholder').classList.add('hidden');
+        player.src = finalUrl;
+        player.classList.remove('hidden');
+        document.getElementById('btnDownloadVideo').classList.remove('hidden');
+
+        const titleLabel = rawPrompt || 'Video Storyboard AI';
+        saveToGallery('video', titleLabel, finalUrl);
+        showToast('Video MP4 Selesai!');
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          const reg = await navigator.serviceWorker.ready;
+          reg.showNotification('Video GALAXORA Selesai!', { body: titleLabel.slice(0, 50) });
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Render Video AI MP4';
+      }
+    }
+
+    // MUSIK GENERATE
+    function selectMusicGenre(genre, btn) {
+      selectedMusicGenre = genre;
+      document.querySelectorAll('.genre-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
+      btn.classList.add('border-2', 'border-[#584CF4]');
+    }
+
+    function setMusicInstrumental(val, btn) {
+      isMusicInstrumental = val;
+      document.querySelectorAll('.mode-audio-btn').forEach((b) => {
+        b.classList.remove('text-[#584CF4]', 'font-bold');
+        b.classList.add('font-semibold');
+      });
+      btn.classList.remove('font-semibold');
+      btn.classList.add('text-[#584CF4]', 'font-bold');
+      document.getElementById('customLyricsBox').classList.toggle('hidden', val);
+    }
+
+    function enhanceMusicPrompt() {
+      const box = document.getElementById('musicPromptInput');
+      if (!box.value.trim()) return;
+      box.value = `${box.value.trim()}, studio quality mastering, clear arrangement, emotional melody`;
+      showToast('Ide lagu diperkaya');
+    }
+
+    async function startMusicGenerate() {
+      const rawPrompt = document.getElementById('musicPromptInput').value.trim();
+      const customLyrics = document.getElementById('musicLyricsInput').value.trim();
+      const endpoint = document.getElementById('musicServerUrlInput').value.trim();
+      const userKey = document.getElementById('byokInput').value.trim();
+      const btn = document.getElementById('btnGenerateMusic');
+      const btnText = document.getElementById('btnMusicText');
+
+      if (!rawPrompt) {
+        showToast('Isi tema / ide lagu dulu');
+        return;
+      }
+
+      btn.disabled = true;
+      btnText.textContent = 'Membuat Lagu AI...';
+      showToast('Mengirim lagu ke Kie.ai...', true);
+
+      try {
+        const firstRes = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: rawPrompt,
+            genre: selectedMusicGenre,
+            instrumental: isMusicInstrumental,
+            customLyrics,
+            userFalKey: userKey || undefined
+          })
+        });
+        const firstData = await firstRes.json();
+        if (!firstRes.ok) throw new Error(firstData?.error || 'Gagal memulai generate musik.');
+
+        let finalAudioUrl = firstData.audioUrl;
+        let trackTitle = firstData.title || rawPrompt.slice(0, 36);
+        const taskId = firstData.taskId;
+
+        if (!finalAudioUrl && taskId) {
+          for (let i = 1; i <= 24; i++) {
+            showToast(`Membuat musik... (${i * 5} dtk)`, true);
+            await new Promise((r) => setTimeout(r, 5000));
+            const pollRes = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ taskId })
+            });
+            const pollData = await pollRes.json();
+            if (!pollRes.ok) throw new Error(pollData?.error || 'Generate musik gagal.');
+            if (pollData.success && pollData.audioUrl) {
+              finalAudioUrl = pollData.audioUrl;
+              trackTitle = pollData.title || trackTitle;
+              break;
+            }
+          }
+        }
+
+        if (!finalAudioUrl) throw new Error('Waktu tunggu habis.');
+
+        currentAudioUrl = finalAudioUrl;
+        const audioEl = document.getElementById('audioPlayer');
+        audioEl.src = finalAudioUrl;
+        audioEl.play().catch(() => {});
+
+        document.getElementById('musicTrackTitle').textContent = trackTitle;
+        document.getElementById('musicTrackSub').textContent = isMusicInstrumental ? 'Instrumental • MP3' : 'Vocal Track • MP3';
+        document.getElementById('btnDownloadAudio').classList.remove('hidden');
+
+        saveToGallery('music', trackTitle, finalAudioUrl);
+        showToast('Musik AI MP3 Selesai!');
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          const reg = await navigator.serviceWorker.ready;
+          reg.showNotification('Musik GALAXORA Selesai!', { body: trackTitle });
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Buat Musik AI MP3';
+      }
+    }
+
+    // GALERI TERPADU
+    function saveToGallery(type, title, url) {
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
+      list.unshift({ type, prompt: title, url, time: new Date().toLocaleTimeString('id-ID') });
+      localStorage.setItem('galaxora_gallery', JSON.stringify(list.slice(0, 25)));
+    }
+
+    function renderHomeProjects() {
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
+      if (!list.length) return;
+      document.getElementById('homeTaskCount').textContent = `${list.length} karya tersimpan`;
+      const colors = ['bg-[#8B7DF8]', 'bg-[#85C3FA]', 'bg-[#F49D9D]'];
+      document.getElementById('homeProjectsContainer').innerHTML = list.slice(0, 3).map((item, idx) => `
+        <div class="pillow-white p-3.5 flex items-center justify-between gap-2">
+          <a href="${item.url}" target="_blank" class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="pastel-thumb w-11 h-11 ${colors[idx % 3]} shrink-0 flex items-center justify-center text-white">
+              <i data-lucide="${item.type === 'music' ? 'music' : 'play'}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="text-[14px] font-bold truncate">${item.prompt}</h4>
+              <p class="text-[11.5px] text-muted">${item.type === 'music' ? 'MP3 Audio' : 'MP4 Video'} • ${item.time}</p>
+            </div>
+          </a>
+          <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="pillow-white p-2.5 text-[#584CF4] shrink-0" title="Simpan ke Galeri">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderGalleryList() {
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
+      const box = document.getElementById('galleryList');
+      if (!list.length) {
+        box.innerHTML = '<div class="md:col-span-2 pillow-white p-6 text-center text-xs text-muted">Belum ada video MP4 atau musik MP3 yang dibuat.</div>';
+        return;
+      }
+      box.innerHTML = list.map((item) => `
+        <div class="pillow-white p-3.5 flex items-center justify-between gap-2.5">
+          <a href="${item.url}" target="_blank" class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="pastel-thumb w-10 h-10 ${item.type === 'music' ? 'bg-[#85C3FA]' : 'bg-[#8B7DF8]'} shrink-0 flex items-center justify-center text-white">
+              <i data-lucide="${item.type === 'music' ? 'music' : 'clapperboard'}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">${item.prompt}</p>
+              <p class="text-[11px] text-muted">${item.type === 'music' ? 'Musik MP3' : 'Video MP4'} • ${item.time}</p>
+            </div>
+          </a>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${item.url}" target="_blank" class="px-3 py-1.5 rounded-full bg-indigo-500/15 text-[#584CF4] text-xs font-bold">Putar</a>
+            <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="p-2 rounded-full bg-emerald-500/15 text-emerald-600" title="Simpan ke Galeri">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function clearGallery() {
+      localStorage.removeItem('galaxora_gallery');
+      renderGalleryList();
+    }
+
+    const savedServer = localStorage.getItem('galaxora_server');
+    if (savedServer) document.getElementById('serverUrlInput').value = savedServer;
+    const savedMusicServer = localStorage.getItem('galaxora_music_server');
+    if (savedMusicServer) document.getElementById('musicServerUrlInput').value = savedMusicServer;
+    const savedByok = localStorage.getItem('galaxora_byok');
+    if (savedByok) document.getElementById('byokInput').value = savedByok;
+
+    initAuthSession();
+    renderHomeProjects();
+  </script>
+</body>
+</html>
