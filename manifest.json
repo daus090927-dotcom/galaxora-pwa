@@ -1,24 +1,24 @@
 {
-  "name": "GALAXORA — AI Studio",
-  "short_name": "GALAXORA",
-  "description": "Studio Generator Video AI MP4 & Pusat Kreatif GALAXORA",
+  "name": "Galaxora AI — Studio Video Animasi & Musik AI",
+  "short_name": "Galaxora AI",
+  "description": "Studio kreator all-in-one untuk membuat video animasi 3D & 2D bersuara Indonesia, foto storyboard ke video, dan musik AI siap upload YouTube.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ECEEF7",
-  "theme_color": "#ECEEF7",
-  "orientation": "portrait",
+  "theme_color": "#584CF4",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238677FA'/%3E%3Cstop offset='100%25' stop-color='%23584CF4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' font-family='sans-serif' font-weight='bold' font-size='260' fill='white' text-anchor='middle' dominant-baseline='middle'%3EG%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238677FA'/%3E%3Cstop offset='100%25' stop-color='%23584CF4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' font-family='sans-serif' font-weight='bold' font-size='260' fill='white' text-anchor='middle' dominant-baseline='middle'%3EG%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

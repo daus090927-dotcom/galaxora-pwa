@@ -3,9 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ECEEF7" />
+  <title>Galaxora AI — Studio Video Animasi & Musik AI</title>
+
+  <!-- Nama Aplikasi Saat Diinstal (Android, iOS, Windows, macOS) -->
+  <meta name="application-name" content="Galaxora AI" />
+  <meta name="apple-mobile-web-app-title" content="Galaxora AI" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>GALAXORA — AI Studio</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#584CF4" />
+
+  <!-- SEO Meta Tags (Google Search & Pencarian) -->
+  <meta name="description" content="Galaxora AI adalah studio kreator all-in-one untuk membuat video animasi 3D & 2D bersuara bahasa Indonesia, animasi foto storyboard, dan musik AI siap upload YouTube." />
+  <meta name="keywords" content="Galaxora AI, buat video animasi AI, teks ke video AI, musik AI MP3, studio animasi bersuara, generator video YouTube, aplikasi AI PWA" />
+  <meta name="author" content="daus" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://galaxora-pwa.vercel.app/" />
+
+  <!-- Open Graph & Kartu Pratinjau Sosial Media (WhatsApp, TikTok, Instagram, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Galaxora AI" />
+  <meta property="og:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
+  <meta property="og:description" content="Bikin video animasi bersuara karakter Indonesia dan lagu musik YouTube langsung dari HP atau PC dalam satu aplikasi." />
+  <meta property="og:url" content="https://galaxora-pwa.vercel.app/" />
+  <meta property="og:locale" content="id_ID" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
+  <meta name="twitter:description" content="Studio video animasi bersuara & musik AI siap upload YouTube oleh daus." />
+
   <link rel="manifest" href="/manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -160,7 +187,7 @@
   <div id="firstTimeLoginGate" class="hidden fixed inset-0 z-50 bg-[#050811] flex items-center justify-center p-4">
     <div class="cyber-login-card w-full max-w-[380px] p-6 text-white space-y-4 fade-in">
       <div>
-        <p class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">GALAXORA AI Studio</p>
+        <p class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Galaxora AI Studio</p>
         <h1 class="text-2xl font-extrabold mt-1" id="gateTitle">Welcome <span class="text-sky-400">Back</span></h1>
         <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video bersuara, musik & notifikasi.</p>
       </div>
@@ -218,7 +245,7 @@
             <span class="w-3.5 h-3.5 rounded-full bg-[#FFBD2E] shadow-sm"></span>
             <span class="w-3.5 h-3.5 rounded-full bg-[#27C93F] shadow-sm"></span>
           </div>
-          <span class="text-[11px] font-extrabold tracking-wider text-muted">GALAXORA</span>
+          <span class="text-[11px] font-extrabold tracking-wider text-muted">GALAXORA AI</span>
         </div>
 
         <nav class="space-y-2">
@@ -277,7 +304,7 @@
 
         <div class="hidden md:block">
           <h1 class="text-2xl font-extrabold tracking-tight">Welcome back, <span id="pcUserName">Daus</span></h1>
-          <p class="text-xs text-muted mt-0.5">Studio video animasi bersuara & musik YouTube siap digunakan.</p>
+          <p class="text-xs text-muted mt-0.5">Galaxora AI Studio — video animasi bersuara & musik YouTube.</p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -383,14 +410,14 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
             </div>
 
-            <div onclick="openSheet('importTaskSheet')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+            <div onclick="installPwaApp()" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-3.5">
                 <div class="pastel-thumb w-11 h-11 bg-[#F49D9D] shrink-0 flex items-center justify-center text-white">
-                  <i data-lucide="download-cloud" class="w-5 h-5 stroke-[2.2]"></i>
+                  <i data-lucide="smartphone" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Ambil Video Kie.ai</h4>
-                  <p class="text-[11.5px] text-muted">Tempel ID Tugas ke Galeri</p>
+                  <h4 class="text-[14px] font-bold">Install Galaxora AI</h4>
+                  <p class="text-[11.5px] text-muted">Pasang ke Layar Utama</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -414,7 +441,6 @@
         </div>
 
         <div class="space-y-4 md:grid md:grid-cols-12 md:gap-6 md:space-y-0 md:items-start">
-          <!-- Kolom Kiri (5/12): Kanvas Video + Audio Sinkron + Tombol Simpan -->
           <div class="md:col-span-5 pillow-white p-3 space-y-2.5">
             <div class="relative aspect-[9/16] max-h-[270px] md:max-h-[400px] w-full rounded-[18px] bg-[#141724] overflow-hidden flex items-center justify-center">
               <video id="videoPlayer" class="hidden w-full h-full object-contain" controls loop playsinline></video>
@@ -443,7 +469,6 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan (7/12): Kontrol Gaya, Storyboard, Adegan & Suara Karakter -->
           <div class="md:col-span-7 pillow-white p-4 space-y-3">
             <div class="grid grid-cols-3 gap-2">
               <button type="button" onclick="selectStyle('3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2 text-center border-2 border-[#584CF4]">
@@ -466,7 +491,6 @@
               </div>
             </div>
 
-            <!-- Storyboard Opsional -->
             <div class="space-y-1">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold flex items-center gap-1.5">
@@ -494,7 +518,6 @@
               <input type="file" id="storyboardFileInput" accept="image/*" class="hidden" onchange="handleStoryboardUpload(this)" />
             </div>
 
-            <!-- Naskah Adegan Visual -->
             <div class="space-y-1">
               <div class="flex justify-between items-center">
                 <label class="text-xs font-bold">1. Naskah Gerakan Animasi</label>
@@ -503,7 +526,6 @@
               <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Anak SMA berdiri di atap sekolah saat senja, jaket tertiup angin, berbicara penuh semangat..."></textarea>
             </div>
 
-            <!-- Dialog Suara Karakter AI (Langsung Tanpa CapCut) -->
             <div class="space-y-1.5 pt-1 border-t divider-line">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold flex items-center gap-1.5">
@@ -712,12 +734,12 @@
           <button onclick="installPwaApp()" class="w-full py-3.5 px-1 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <i data-lucide="smartphone" class="w-5 h-5 opacity-75"></i>
-              <span class="text-sm font-semibold">Install PWA App</span>
+              <span class="text-sm font-semibold">Install Galaxora AI</span>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
           </button>
 
-          <button onclick="alert('GALAXORA AI Studio PWA (Animasi Bersuara & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
+          <button onclick="alert('Galaxora AI Studio PWA (Animasi Bersuara & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <i data-lucide="info" class="w-5 h-5 opacity-75"></i>
               <span class="text-sm font-semibold">About App</span>
@@ -909,7 +931,7 @@
         await deferredPrompt.userChoice;
         deferredPrompt = null;
       } else {
-        alert('Ketuk menu titik tiga (⋮) di browser lalu pilih "Tambahkan ke Layar Utama / Install App".');
+        alert('Ketuk menu titik tiga (⋮) di browser lalu pilih "Install Galaxora AI / Tambahkan ke Layar Utama".');
       }
     }
 
@@ -991,14 +1013,14 @@
         document.getElementById('notifStatusLabel').textContent = 'Aktif';
         showToast('Notifikasi Push Aktif');
         const reg = await navigator.serviceWorker.ready;
-        reg.showNotification('GALAXORA AI Studio', { body: 'Notifikasi aktif! Siap memberi kabar saat animasi atau musik selesai.' });
+        reg.showNotification('Galaxora AI', { body: 'Notifikasi aktif! Siap memberi kabar saat animasi atau musik selesai.' });
       }
     }
 
     async function downloadMediaFile(url, type = 'video') {
       if (!url) return;
       const ext = type === 'music' ? 'mp3' : 'mp4';
-      const fileName = `GALAXORA_${type === 'music' ? 'Music' : 'Video'}_${Date.now()}.${ext}`;
+      const fileName = `Galaxora_AI_${type === 'music' ? 'Music' : 'Video'}_${Date.now()}.${ext}`;
       showToast(`Menyimpan ${ext.toUpperCase()}...`, true);
 
       try {
@@ -1023,7 +1045,6 @@
       }
     }
 
-    // SUARA KARAKTER AI (TTS INDONESIA) & SINKRONISASI VIDEO
     function populateBgmSelector() {
       const sel = document.getElementById('bgmSelect');
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'music');
@@ -1088,7 +1109,6 @@
       };
     }
 
-    // GABUNGKAN VIDEO + SUARA DIALOG + MUSIK LATAR MENJADI 1 FILE VIDEO DI BROWSER
     async function exportVideoWithAudio() {
       if (!currentVideoUrl) return;
       const btn = document.getElementById('btnExportMergedVideo');
@@ -1180,7 +1200,7 @@
         const outUrl = URL.createObjectURL(outBlob);
         const a = document.createElement('a');
         a.href = outUrl;
-        a.download = `GALAXORA_Animasi_Bersuara_${Date.now()}.webm`;
+        a.download = `Galaxora_AI_Animasi_${Date.now()}.webm`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1193,7 +1213,6 @@
       }
     }
 
-    // EXPORT MUSIK MENJADI VIDEO YOUTUBE 16:9
     async function exportMusicAsYoutubeVideo() {
       if (!currentAudioUrl) return;
       const btn = document.getElementById('btnExportMusicVideo');
@@ -1203,7 +1222,7 @@
       showToast('Membuat video musik YouTube...', true);
 
       try {
-        const title = document.getElementById('musicTrackTitle').textContent || 'GALAXORA AI Music';
+        const title = document.getElementById('musicTrackTitle').textContent || 'Galaxora AI Music';
         const canvas = document.createElement('canvas');
         canvas.width = 1280;
         canvas.height = 720;
@@ -1268,7 +1287,7 @@
           ctx.fillText(title.slice(0, 28), 530, 260);
           ctx.fillStyle = '#A5B4FC';
           ctx.font = '24px sans-serif';
-          ctx.fillText('GALAXORA AI Music Studio • YouTube Edition', 530, 310);
+          ctx.fillText('Galaxora AI Music Studio • YouTube Edition', 530, 310);
 
           analyser.getByteFrequencyData(dataArray);
           for (let i = 0; i < 24; i++) {
@@ -1295,7 +1314,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `GALAXORA_YouTube_Music_${Date.now()}.webm`;
+        a.download = `Galaxora_AI_YouTube_${Date.now()}.webm`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1308,7 +1327,6 @@
       }
     }
 
-    // STORYBOARD UPLOAD
     function handleStoryboardUpload(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -1361,7 +1379,6 @@
       document.getElementById('btnRemoveStoryboard').classList.add('hidden');
     }
 
-    // RENDER VIDEO ANIMASI + SUARA DIALOG
     function selectStyle(style, btn) {
       selectedStyle = style;
       document.querySelectorAll('.style-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
@@ -1470,7 +1487,7 @@
 
         if ('Notification' in window && Notification.permission === 'granted') {
           const reg = await navigator.serviceWorker.ready;
-          reg.showNotification('Animasi GALAXORA Selesai!', { body: titleLabel });
+          reg.showNotification('Galaxora AI Selesai!', { body: titleLabel });
         }
       } catch (err) {
         showToast(err.message);
@@ -1480,7 +1497,6 @@
       }
     }
 
-    // IMPOR VIDEO DARI ID TUGAS KIE.AI
     async function importKieTaskById() {
       const taskId = document.getElementById('importTaskIdInput').value.trim();
       const endpoint = document.getElementById('serverUrlInput').value.trim();
@@ -1505,13 +1521,12 @@
         closeSheet('importTaskSheet');
         switchTab('studio');
         showVideoResultInStudio(data.videoUrl, `Kie.ai (${taskId.slice(0, 8)})`);
-        showToast('Video berhasil diimpor ke GALAXORA!');
+        showToast('Video berhasil diimpor ke Galaxora AI!');
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    // MUSIK GENERATE
     function selectMusicGenre(genre, btn) {
       selectedMusicGenre = genre;
       document.querySelectorAll('.genre-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
@@ -1616,7 +1631,7 @@
 
         if ('Notification' in window && Notification.permission === 'granted') {
           const reg = await navigator.serviceWorker.ready;
-          reg.showNotification('Musik GALAXORA Selesai!', { body: trackTitle });
+          reg.showNotification('Musik Galaxora AI Selesai!', { body: trackTitle });
         }
       } catch (err) {
         showToast(err.message);
@@ -1626,7 +1641,6 @@
       }
     }
 
-    // GALERI TERPADU
     function saveToGallery(type, title, url) {
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
       list.unshift({ type, prompt: title, url, time: new Date().toLocaleTimeString('id-ID') });
