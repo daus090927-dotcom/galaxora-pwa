@@ -1,9 +1,6 @@
 {
   "functions": {
-    "api/render-video.js": {
-      "maxDuration": 60
-    },
-    "api/generate-music.js": {
+    "api/*.js": {
       "maxDuration": 60
     }
   }

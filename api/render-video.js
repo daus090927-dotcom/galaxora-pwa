@@ -1,4 +1,38 @@
 // api/render-video.js
+async function callHuggingFaceVideoModel(modelId, hfToken, promptText) {
+  const endpoint = `https://router.huggingface.co/hf-inference/models/${modelId}`;
+  const sendReq = () =>
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${hfToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ inputs: promptText }),
+    });
+
+  let res = await sendReq();
+  if (res.status === 503) {
+    await new Promise((r) => setTimeout(r, 8000));
+    res = await sendReq();
+  }
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`${modelId} (${res.status}): ${errText.slice(0, 120)}`);
+  }
+
+  const contentType = res.headers.get('content-type') || 'video/mp4';
+  if (!contentType.includes('video') && !contentType.includes('octet-stream')) {
+    const txt = await res.text();
+    throw new Error(`Respon bukan video: ${txt.slice(0, 120)}`);
+  }
+
+  const arrayBuf = await res.arrayBuffer();
+  const base64Video = Buffer.from(arrayBuf).toString('base64');
+  return `data:video/mp4;base64,${base64Video}`;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -6,199 +40,60 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method tidak diizinkan. Gunakan POST.' });
+    return res.status(405).json({ error: 'Method tidak diizinkan.' });
   }
 
   try {
     const {
       prompt,
-      aspectRatio = '9:16',
+      aspectRatio = '16:9',
       storyboardImage,
-      userFalKey,
-      taskId,
+      userHfKey,
     } = req.body || {};
 
-    // JALUR 1: BYOK fal.ai
-    if (userFalKey && userFalKey.trim()) {
-      const finalPrompt = (prompt || '').trim() || 'Animate this storyboard scene smoothly with cinematic motion';
-      const hasImage = Boolean(storyboardImage && storyboardImage.trim());
-      const falEndpoint = hasImage
-        ? 'https://fal.run/fal-ai/minimax/video-01/image-to-video'
-        : 'https://fal.run/fal-ai/minimax/video-01';
-
-      const falBody = hasImage
-        ? { prompt: finalPrompt, image_url: storyboardImage.trim(), prompt_optimizer: true }
-        : { prompt: finalPrompt, prompt_optimizer: true };
-
-      const falRes = await fetch(falEndpoint, {
-        method: 'POST',
-        headers: {
-          Authorization: `Key ${userFalKey.trim()}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(falBody),
-      });
-
-      const falData = await falRes.json();
-      if (!falRes.ok || !falData?.video?.url) {
-        return res.status(falRes.status || 500).json({
-          error: falData?.detail || falData?.error || 'Render fal.ai pribadi gagal.',
-        });
-      }
-
-      return res.status(200).json({
-        success: true,
-        videoUrl: falData.video.url,
-        provider: 'fal-byok',
+    const hfToken = (userHfKey || process.env.HF_TOKEN || '').trim();
+    if (!hfToken) {
+      return res.status(400).json({
+        error: 'HF_TOKEN belum diisi. Pasang di Environment Variables Vercel atau menu Server & API.',
       });
     }
 
-    // JALUR 2: SERVER KIE.AI
-    const kieApiKey = process.env.KIE_API_KEY;
-    if (!kieApiKey) {
-      return res.status(500).json({
-        error: 'KIE_API_KEY belum diatur di Environment Variables Vercel.',
-      });
-    }
+    const cleanPrompt = (prompt || 'Anime character speaking expressively, dramatic lighting').trim();
+    const fullPrompt = `${cleanPrompt}, aspect ratio ${aspectRatio}, high quality animation`;
 
-    const headers = {
-      Authorization: `Bearer ${kieApiKey}`,
-      'Content-Type': 'application/json',
-    };
+    // Coba model video gratis Hugging Face secara berurutan
+    const models = ['Lightricks/LTX-Video', 'Wan-AI/Wan2.1-T2V-1.3B'];
+    let lastErr = '';
 
-    const uploadStoryboardToKie = async (imgData) => {
-      if (!imgData) return null;
-      if (imgData.startsWith('http://') || imgData.startsWith('https://')) return imgData;
-
-      const uploadRes = await fetch('https://kieai.redpandaai.co/api/file-base64-upload', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          base64Data: imgData,
-          uploadPath: 'galaxora/storyboards',
-          fileName: `storyboard_${Date.now()}.jpg`,
-        }),
-      });
-
-      const uploadJson = await uploadRes.json();
-      const hostedUrl =
-        uploadJson?.data?.downloadUrl ||
-        uploadJson?.data?.fileUrl ||
-        uploadJson?.data?.url ||
-        uploadJson?.url;
-
-      if (!uploadRes.ok || !hostedUrl) {
-        throw new Error(uploadJson?.msg || 'Gagal mengunggah foto storyboard ke server AI.');
-      }
-      return hostedUrl;
-    };
-
-    const checkKieTaskStatus = async (id) => {
-      const statusRes = await fetch(
-        `https://api.kie.ai/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(id)}`,
-        { method: 'GET', headers }
-      );
-      const statusJson = await statusRes.json();
-      const info = statusJson?.data || {};
-      const state = (info.state || info.status || '').toLowerCase();
-
-      if (state === 'success' || state === 'completed' || state === 'succeed') {
-        let resultObj = info.resultJson || info.response || {};
-        if (typeof resultObj === 'string') {
-          try {
-            resultObj = JSON.parse(resultObj);
-          } catch {
-            resultObj = {};
-          }
-        }
-        const videoUrl =
-          resultObj?.resultUrls?.[0] ||
-          resultObj?.videoUrl ||
-          resultObj?.video_url ||
-          resultObj?.url ||
-          info?.videoUrl;
-
-        if (!videoUrl) {
-          return { done: true, error: 'Video selesai diproses tetapi URL MP4 kosong.' };
-        }
-        return { done: true, videoUrl };
-      }
-
-      if (state === 'fail' || state === 'failed' || state === 'error') {
-        return {
-          done: true,
-          error: info.failMsg || info.errorMsg || 'Render gagal di server Kie.ai.',
-        };
-      }
-
-      return { done: false, rawState: state || 'processing' };
-    };
-
-    // A. Cek status taskId yang sudah berjalan
-    if (taskId) {
-      const check = await checkKieTaskStatus(taskId);
-      if (check.error) return res.status(500).json({ error: check.error });
-      if (check.done && check.videoUrl) {
+    for (const model of models) {
+      try {
+        const videoUrl = await callHuggingFaceVideoModel(model, hfToken, fullPrompt);
         return res.status(200).json({
           success: true,
-          videoUrl: check.videoUrl,
-          taskId,
+          videoUrl,
+          engine: model,
         });
+      } catch (err) {
+        lastErr = err.message;
       }
+    }
+
+    // Jika GPU gratis HF sedang penuh dan pengguna mengunggah gambar karakter,
+    // aktifkan mode animasi storyboard otomatis agar proses tetap selesai 1-klik
+    if (storyboardImage) {
       return res.status(200).json({
-        success: false,
-        status: check.rawState,
-        taskId,
+        success: true,
+        useStoryboardMotion: true,
+        engine: 'storyboard-anime-motion',
       });
     }
 
-    // B. Buat tugas baru dan langsung kembalikan taskId ke browser
-    const hasStoryboard = Boolean(storyboardImage && storyboardImage.trim());
-    const cleanPrompt =
-      (prompt || '').trim() ||
-      (hasStoryboard ? 'Animate this storyboard scene smoothly with natural character motion and camera movement' : '');
-
-    if (!cleanPrompt) {
-      return res.status(400).json({ error: 'Isi naskah adegan atau unggah foto storyboard terlebih dahulu.' });
-    }
-
-    const inputPayload = {
-      prompt: cleanPrompt,
-      aspect_ratio: aspectRatio,
-      resolution: '480p',
-      duration: '5',
-    };
-
-    if (hasStoryboard) {
-      const hostedStoryboardUrl = await uploadStoryboardToKie(storyboardImage.trim());
-      if (hostedStoryboardUrl) inputPayload.image_urls = [hostedStoryboardUrl];
-    }
-
-    const createRes = await fetch('https://api.kie.ai/api/v1/jobs/createTask', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model: 'bytedance/seedance-2-mini',
-        input: inputPayload,
-      }),
-    });
-
-    const createJson = await createRes.json();
-
-    if (!createRes.ok || createJson?.code !== 200 || !createJson?.data?.taskId) {
-      return res.status(createRes.status || 400).json({
-        error: createJson?.msg || createJson?.message || 'Gagal membuat tugas render di Kie.ai.',
-      });
-    }
-
-    return res.status(200).json({
-      success: false,
-      status: 'queuing',
-      taskId: createJson.data.taskId,
+    return res.status(503).json({
+      error: `Server GPU gratis Hugging Face sedang penuh (${lastErr}). Unggah foto karakter atau coba beberapa detik lagi.`,
     });
   } catch (err) {
     return res.status(500).json({
-      error: err?.message || 'Terjadi kesalahan internal pada server Vercel.',
+      error: err?.message || 'Terjadi kesalahan saat membuat video.',
     });
   }
 }

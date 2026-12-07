@@ -1,44 +1,4 @@
 // api/tts.js
-const ELEVEN_VOICES = {
-  male_hero: 'TxGEqnHWrfWFTfGW9XjX',    // Josh (Cowok remaja heroik & energik)
-  male_villain: 'VR6AewLTigWG4xSOukaG', // Arnold (Cowok suara berat / antagonis)
-  male_comic: 'ErXwobaYiN019PkySvjV',   // Antoni (Cowok ekspresif / komedi)
-  female_cheer: 'EXAVITQu4vr4xnSDxMaL', // Bella (Cewek remaja ceria)
-  female_calm: '21m00Tcm4TlvDq8ikWAM',  // Rachel (Cewek lembut / narator)
-};
-
-async function synthesizeElevenLabs(apiKey, text, role = 'male_hero') {
-  const voiceId = ELEVEN_VOICES[role] || ELEVEN_VOICES.male_hero;
-  const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
-    method: 'POST',
-    headers: {
-      'xi-api-key': apiKey.trim(),
-      'Content-Type': 'application/json',
-      Accept: 'audio/mpeg',
-    },
-    body: JSON.stringify({
-      text,
-      model_id: 'eleven_multilingual_v2',
-      voice_settings: {
-        stability: 0.4,
-        similarity_boost: 0.78,
-        style: 0.5,
-        use_speaker_boost: true,
-      },
-    }),
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`ElevenLabs (${response.status}): ${errText.slice(0, 120)}`);
-  }
-
-  return {
-    buffer: Buffer.from(await response.arrayBuffer()),
-    contentType: 'audio/mpeg',
-  };
-}
-
 async function synthesizeHuggingFaceIndo(hfToken, text) {
   const endpoint = 'https://router.huggingface.co/hf-inference/models/facebook/mms-tts-ind';
   const callHf = () =>
@@ -53,7 +13,7 @@ async function synthesizeHuggingFaceIndo(hfToken, text) {
 
   let hfRes = await callHf();
   if (hfRes.status === 503) {
-    await new Promise((r) => setTimeout(r, 5000));
+    await new Promise((r) => setTimeout(r, 6000));
     hfRes = await callHf();
   }
 
@@ -65,6 +25,7 @@ async function synthesizeHuggingFaceIndo(hfToken, text) {
   return {
     buffer: Buffer.from(await hfRes.arrayBuffer()),
     contentType: hfRes.headers.get('content-type') || 'audio/flac',
+    engine: 'huggingface-mms-ind',
   };
 }
 
@@ -84,24 +45,24 @@ async function synthesizeGoogleFallback(text, lang = 'id') {
   return {
     buffer: Buffer.concat(buffers),
     contentType: 'audio/mpeg',
+    engine: 'google-fallback',
   };
 }
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Voice-Engine');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
     const {
       text,
       lang = 'id',
-      role = 'male_hero',
-      userElevenKey = '',
+      userHfKey = '',
       proxyUrl,
     } = req.query || {};
 
-    // Proxy media agar penggabungan video, suara & BGM bebas blokir CORS
     if (proxyUrl) {
       const target = decodeURIComponent(proxyUrl);
       if (!target.startsWith('http://') && !target.startsWith('https://')) {
@@ -123,22 +84,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Teks dialog suara kosong.' });
     }
 
-    const elevenKey = (userElevenKey || process.env.ELEVENLABS_API_KEY || '').trim();
-    const hfToken = (process.env.HF_TOKEN || '').trim();
-
+    const hfToken = (userHfKey || process.env.HF_TOKEN || '').trim();
     let result = null;
 
-    // 1. Prioritas Utama: ElevenLabs (Suara anime ekspresif multi-karakter)
-    if (elevenKey) {
-      try {
-        result = await synthesizeElevenLabs(elevenKey, cleanText, role);
-      } catch {
-        result = null;
-      }
-    }
-
-    // 2. Prioritas Kedua: Hugging Face facebook/mms-tts-ind (Suara Cowok Indonesia Gratis)
-    if (!result && hfToken) {
+    // Prioritas Utama: Model Suara Cowok Indonesia Gratis Hugging Face
+    if (hfToken) {
       try {
         result = await synthesizeHuggingFaceIndo(hfToken, cleanText);
       } catch {
@@ -146,11 +96,11 @@ export default async function handler(req, res) {
       }
     }
 
-    // 3. Cadangan Terakhir jika API Key belum dipasang
     if (!result) {
       result = await synthesizeGoogleFallback(cleanText, lang);
     }
 
+    res.setHeader('X-Voice-Engine', result.engine);
     res.setHeader('Content-Type', result.contentType);
     res.setHeader('Cache-Control', 'public, max-age=86400');
     return res.status(200).send(result.buffer);
