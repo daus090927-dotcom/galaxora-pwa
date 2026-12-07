@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Galaxora AI — Studio Video Animasi & Musik AI</title>
 
-  <!-- Nama Aplikasi Saat Diinstal (Android, iOS, Windows, macOS) -->
   <meta name="application-name" content="Galaxora AI" />
   <meta name="apple-mobile-web-app-title" content="Galaxora AI" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,14 +12,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#584CF4" />
 
-  <!-- SEO Meta Tags (Google Search & Pencarian) -->
   <meta name="description" content="Galaxora AI adalah studio kreator all-in-one untuk membuat video animasi 3D & 2D bersuara bahasa Indonesia, animasi foto storyboard, dan musik AI siap upload YouTube." />
   <meta name="keywords" content="Galaxora AI, buat video animasi AI, teks ke video AI, musik AI MP3, studio animasi bersuara, generator video YouTube, aplikasi AI PWA" />
   <meta name="author" content="daus" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://galaxora-pwa.vercel.app/" />
 
-  <!-- Open Graph & Kartu Pratinjau Sosial Media (WhatsApp, TikTok, Instagram, Facebook) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Galaxora AI" />
   <meta property="og:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
@@ -28,7 +25,6 @@
   <meta property="og:url" content="https://galaxora-pwa.vercel.app/" />
   <meta property="og:locale" content="id_ID" />
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
   <meta name="twitter:description" content="Studio video animasi bersuara & musik AI siap upload YouTube oleh daus." />
@@ -230,7 +226,6 @@
   <!-- WADAH UTAMA -->
   <div class="app-window w-full max-w-[395px] md:max-w-[1060px] mx-auto min-h-screen md:min-h-[700px] md:rounded-[34px] md:flex md:overflow-hidden relative">
 
-    <!-- Toast Notifikasi -->
     <div id="floatingToast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 pillow-white px-4 py-2 flex items-center gap-2 text-xs font-bold shadow-xl">
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
       <span id="toastMessage">Memproses...</span>
@@ -390,8 +385,8 @@
                   <i data-lucide="mic" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Animasi + Suara AI</h4>
-                  <p class="text-[11.5px] text-muted">Visual + Dialog Indonesia</p>
+                  <h4 class="text-[14px] font-bold">Animasi + Suara Karakter</h4>
+                  <p class="text-[11.5px] text-muted">Neural Voice, Rekam & Subtitel</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -447,19 +442,24 @@
               <audio id="voiceTrackPlayer" class="hidden"></audio>
               <audio id="bgmTrackPlayer" class="hidden" loop></audio>
 
+              <!-- Pratinjau Subtitel Anime di Bawah Layar -->
+              <div id="liveSubtitleOverlay" class="hidden pointer-events-none absolute bottom-10 left-3 right-3 text-center">
+                <span id="liveSubtitleText" class="inline-block px-2.5 py-1 rounded-lg bg-black/70 text-white text-[11px] font-extrabold tracking-wide shadow"></span>
+              </div>
+
               <div id="videoPlaceholder" class="text-center px-5 text-white space-y-2">
                 <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-500/25 flex items-center justify-center text-indigo-300">
                   <i data-lucide="clapperboard" class="w-6 h-6"></i>
                 </div>
                 <p class="text-sm font-bold">Kanvas Animasi Bersuara</p>
-                <p class="text-[11px] text-slate-400">Visual animasi + dialog suara AI & musik latar diputar menyatu di sini.</p>
+                <p class="text-[11px] text-slate-400">Visual animasi + suara karakter + subtitel anime diputar menyatu di sini.</p>
               </div>
             </div>
 
             <div id="videoActionButtons" class="hidden space-y-2">
               <button id="btnExportMergedVideo" onclick="exportVideoWithAudio()" class="spring-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md">
                 <i data-lucide="film" class="w-4 h-4"></i>
-                <span id="btnMergedText">Simpan Video + Suara (Lengkap)</span>
+                <span id="btnMergedText">Simpan Video + Suara + Subtitel</span>
               </button>
 
               <button id="btnDownloadVideo" onclick="downloadMediaFile(currentVideoUrl, 'video')" class="spring-btn w-full py-2 rounded-xl bg-emerald-500/15 text-emerald-600 text-[11.5px] font-bold flex items-center justify-center gap-1.5">
@@ -471,11 +471,11 @@
 
           <div class="md:col-span-7 pillow-white p-4 space-y-3">
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="selectStyle('3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2 text-center border-2 border-[#584CF4]">
-                <p class="text-xs font-bold text-[#584CF4]">3D Anime</p>
+              <button type="button" onclick="selectStyle('Japanese 2D anime action style, sharp cel shading, expressive eyes, dramatic lighting', this)" class="style-btn pillow-white p-2 text-center border-2 border-[#584CF4]">
+                <p class="text-xs font-bold text-[#584CF4]">2D Anime</p>
               </button>
-              <button type="button" onclick="selectStyle('Japanese 2D anime style, crisp cel shading, expressive face', this)" class="style-btn pillow-white p-2 text-center">
-                <p class="text-xs font-bold">2D Anime</p>
+              <button type="button" onclick="selectStyle('3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2 text-center">
+                <p class="text-xs font-bold">3D Anime</p>
               </button>
               <button type="button" onclick="selectStyle('Cinematic live action film, 8k, dramatic shadows', this)" class="style-btn pillow-white p-2 text-center">
                 <p class="text-xs font-bold">Cinematic</p>
@@ -485,8 +485,8 @@
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-muted">Rasio Layar</span>
               <div class="flex gap-1.5">
-                <button type="button" onclick="selectRatio('9:16', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-bold text-[#584CF4]">9:16</button>
-                <button type="button" onclick="selectRatio('16:9', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-semibold">16:9</button>
+                <button type="button" onclick="selectRatio('16:9', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-bold text-[#584CF4]">16:9 (YouTube)</button>
+                <button type="button" onclick="selectRatio('9:16', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-semibold">9:16</button>
                 <button type="button" onclick="selectRatio('1:1', this)" class="ratio-btn pillow-white px-3 py-1 text-xs font-semibold">1:1</button>
               </div>
             </div>
@@ -523,26 +523,40 @@
                 <label class="text-xs font-bold">1. Naskah Gerakan Animasi</label>
                 <button type="button" onclick="enhancePrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya</button>
               </div>
-              <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Anak SMA berdiri di atap sekolah saat senja, jaket tertiup angin, berbicara penuh semangat..."></textarea>
+              <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Anak SMA berjaket hitam berdiri di atap sekolah saat senja, menoleh tajam dan berbicara serius..."></textarea>
             </div>
 
-            <div class="space-y-1.5 pt-1 border-t divider-line">
-              <div class="flex items-center justify-between">
+            <!-- SUARA KARAKTER: NEURAL AI COWOK/CEWEK + REKAM MIC + SUBTITEL -->
+            <div class="space-y-2 pt-1.5 border-t divider-line">
+              <div class="flex items-center justify-between flex-wrap gap-1.5">
                 <label class="text-xs font-bold flex items-center gap-1.5">
                   <i data-lucide="mic" class="w-3.5 h-3.5 text-[#584CF4]"></i>
-                  <span>2. Suara Dialog Karakter (AI Indonesia)</span>
+                  <span>2. Dialog & Suara Karakter</span>
                 </label>
-                <button type="button" onclick="previewVoiceOnly()" class="text-[11px] font-bold text-emerald-600">▶ Tes Suara</button>
+
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btnRecordMic" onclick="toggleMicRecording()" class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-bold flex items-center gap-1">
+                    <span id="micDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <span id="btnRecordMicLabel">Rekam Suara</span>
+                  </button>
+                  <button type="button" onclick="previewVoiceOnly()" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-bold">
+                    ▶ Tes Suara
+                  </button>
+                </div>
               </div>
 
-              <textarea id="voiceScriptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Tulis kalimat yang diucapkan karakter... (Contoh: Jangan pernah menyerah, mimpi besar dimulai dari langkah kecil hari ini!)"></textarea>
+              <textarea id="voiceScriptInput" oninput="syncLiveSubtitleText()" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Tulis kalimat dialog karakter (otomatis jadi suara AI & subtitel anime di bawah video)..."></textarea>
 
               <div class="grid grid-cols-2 gap-2">
-                <select id="voicePresetSelect" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
-                  <option value="1.0">Suara: Narator / Normal</option>
-                  <option value="0.88">Suara: Cowok Berat / Heroik</option>
-                  <option value="1.15">Suara: Remaja / Ceria</option>
-                  <option value="1.28">Suara: Komedi Cepat</option>
+                <select id="voiceCharacterSelect" onchange="onVoiceCharacterChange()" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
+                  <option value="ardi_hero">AI Cowok: Remaja / Heroik</option>
+                  <option value="ardi_deep">AI Cowok: Berat / Antagonis</option>
+                  <option value="ardi_comic">AI Cowok: Komedi / Cepat</option>
+                  <option value="gadis_cheer">AI Cewek: Remaja / Ceria</option>
+                  <option value="gadis_calm">AI Cewek: Lembut / Narator</option>
+                  <option value="mic_raw">Rekaman Mic: Suara Asli</option>
+                  <option value="mic_deep">Rekaman Mic: Efek Berat / Villain</option>
+                  <option value="mic_anime">Rekaman Mic: Efek Remaja Anime</option>
                 </select>
 
                 <select id="bgmSelect" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
@@ -852,17 +866,31 @@
   <script>
     lucide.createIcons();
 
-    let selectedStyle = '3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting';
-    let selectedRatio = '9:16';
+    let selectedStyle = 'Japanese 2D anime action style, sharp cel shading, expressive eyes, dramatic lighting';
+    let selectedRatio = '16:9';
     let storyboardBase64 = '';
     let currentVideoUrl = '';
     let currentVoiceUrl = '';
+    let recordedMicUrl = '';
+    let micRecorder = null;
+    let isRecordingMic = false;
     let currentAudioUrl = '';
     let currentMusicCoverUrl = '';
     let selectedMusicGenre = 'Modern Pop, catchy melody, Indonesian & English vibe';
     let isMusicInstrumental = false;
     let gateMode = 'login';
     let deferredPrompt = null;
+
+    const VOICE_PROFILES = {
+      ardi_hero: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '+2Hz', rate: '+5%' },
+      ardi_deep: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '-18Hz', rate: '-4%' },
+      ardi_comic: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '+8Hz', rate: '+16%' },
+      gadis_cheer: { mode: 'ai', voice: 'id-ID-GadisNeural', pitch: '+6Hz', rate: '+6%' },
+      gadis_calm: { mode: 'ai', voice: 'id-ID-GadisNeural', pitch: '-4Hz', rate: '-2%' },
+      mic_raw: { mode: 'mic', rate: 1.0 },
+      mic_deep: { mode: 'mic', rate: 0.84 },
+      mic_anime: { mode: 'mic', rate: 1.18 },
+    };
 
     function initAuthSession() {
       const savedSession = localStorage.getItem('galaxora_session');
@@ -1045,6 +1073,62 @@
       }
     }
 
+    // SUBTITEL LANGSUNG DI PRATINJAU KANVAS
+    function syncLiveSubtitleText() {
+      const text = document.getElementById('voiceScriptInput').value.trim();
+      const overlay = document.getElementById('liveSubtitleOverlay');
+      const label = document.getElementById('liveSubtitleText');
+      if (text && currentVideoUrl) {
+        label.textContent = text;
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // REKAM SUARA KARAKTER LANGSUNG DI STUDIO
+    async function toggleMicRecording() {
+      const btnLabel = document.getElementById('btnRecordMicLabel');
+      const dot = document.getElementById('micDot');
+
+      if (isRecordingMic && micRecorder) {
+        micRecorder.stop();
+        isRecordingMic = false;
+        btnLabel.textContent = 'Rekam Ulang';
+        dot.classList.remove('animate-ping');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        micRecorder = new MediaRecorder(stream);
+        micRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        micRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          recordedMicUrl = URL.createObjectURL(blob);
+          currentVoiceUrl = recordedMicUrl;
+          const sel = document.getElementById('voiceCharacterSelect');
+          if (!sel.value.startsWith('mic_')) {
+            sel.value = 'mic_raw';
+          }
+          showToast('Rekaman suara karakter siap!');
+        };
+        micRecorder.start();
+        isRecordingMic = true;
+        btnLabel.textContent = 'Stop Rekam';
+        dot.classList.add('animate-ping');
+        showToast('Sedang merekam dialog karakter...', true);
+      } catch {
+        showToast('Izin mikrofon ditolak atau tidak tersedia.');
+      }
+    }
+
+    function onVoiceCharacterChange() {
+      currentVoiceUrl = '';
+    }
+
     function populateBgmSelector() {
       const sel = document.getElementById('bgmSelect');
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'music');
@@ -1052,31 +1136,50 @@
         list.map((m) => `<option value="${m.url}">BGM: ${m.prompt}</option>`).join('');
     }
 
-    async function buildVoiceoverUrl(scriptText) {
-      const clean = (scriptText || '').trim();
-      if (!clean) return '';
-      const res = await fetch(`/api/tts?text=${encodeURIComponent(clean)}&lang=id`);
-      if (!res.ok) throw new Error('Gagal membuat suara dialog.');
+    async function prepareCharacterVoiceUrl() {
+      const profileKey = document.getElementById('voiceCharacterSelect').value;
+      const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
+
+      if (profile.mode === 'mic') {
+        if (!recordedMicUrl) {
+          throw new Error('Klik tombol "Rekam Suara" dulu untuk merekam suaramu.');
+        }
+        return { url: recordedMicUrl, rate: profile.rate, shiftPitch: true };
+      }
+
+      const script = document.getElementById('voiceScriptInput').value.trim();
+      if (!script) return { url: '', rate: 1.0, shiftPitch: false };
+
+      const query = new URLSearchParams({
+        text: script,
+        lang: 'id',
+        voice: profile.voice,
+        pitch: profile.pitch,
+        rate: profile.rate,
+      });
+
+      const res = await fetch(`/api/tts?${query.toString()}`);
+      if (!res.ok) throw new Error('Gagal membuat suara karakter AI.');
       const blob = await res.blob();
-      return URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
+      currentVoiceUrl = url;
+      return { url, rate: 1.0, shiftPitch: false };
     }
 
     async function previewVoiceOnly() {
-      const script = document.getElementById('voiceScriptInput').value.trim();
-      if (!script) {
-        showToast('Tulis kalimat dialog suara dulu');
-        return;
-      }
       try {
-        showToast('Menyiapkan suara karakter AI...', true);
-        const url = await buildVoiceoverUrl(script);
-        currentVoiceUrl = url;
-        const rate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+        showToast('Menyiapkan suara karakter...', true);
+        const { url, rate, shiftPitch } = await prepareCharacterVoiceUrl();
+        if (!url) {
+          showToast('Tulis kalimat dialog atau rekam suara dulu');
+          return;
+        }
         const voiceEl = document.getElementById('voiceTrackPlayer');
         voiceEl.src = url;
+        voiceEl.preservesPitch = !shiftPitch;
         voiceEl.playbackRate = rate;
         await voiceEl.play();
-        showToast('Memutar pratinjau suara');
+        showToast('Memutar suara karakter');
       } catch (err) {
         showToast(err.message);
       }
@@ -1088,10 +1191,13 @@
       const bgmEl = document.getElementById('bgmTrackPlayer');
 
       videoEl.onplay = () => {
-        const rate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+        syncLiveSubtitleText();
+        const profileKey = document.getElementById('voiceCharacterSelect').value;
+        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
         if (currentVoiceUrl) {
           voiceEl.src = currentVoiceUrl;
-          voiceEl.playbackRate = rate;
+          voiceEl.preservesPitch = profile.mode !== 'mic';
+          voiceEl.playbackRate = profile.mode === 'mic' ? profile.rate : 1.0;
           voiceEl.currentTime = 0;
           voiceEl.play().catch(() => {});
         }
@@ -1109,18 +1215,64 @@
       };
     }
 
+    function drawAnimeSubtitleOnCanvas(ctx, text, width, height) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      const fontSize = Math.max(22, Math.round(width * 0.036));
+      ctx.save();
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+
+      const maxLineWidth = width * 0.86;
+      const words = clean.split(/\s+/);
+      const lines = [];
+      let currentLine = '';
+
+      for (const word of words) {
+        const testLine = currentLine ? `${currentLine} ${word}` : word;
+        if (ctx.measureText(testLine).width > maxLineWidth && currentLine) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          currentLine = testLine;
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+
+      const lineHeight = fontSize * 1.28;
+      let y = height - Math.round(height * 0.06) - (lines.length - 1) * lineHeight;
+
+      for (const line of lines) {
+        ctx.lineWidth = Math.max(4, Math.round(fontSize * 0.16));
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.92)';
+        ctx.strokeText(line, width / 2, y);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(line, width / 2, y);
+        y += lineHeight;
+      }
+      ctx.restore();
+    }
+
+    // GABUNGKAN VIDEO + SUARA KARAKTER + BGM + SUBTITEL ANIME
     async function exportVideoWithAudio() {
       if (!currentVideoUrl) return;
       const btn = document.getElementById('btnExportMergedVideo');
       const label = document.getElementById('btnMergedText');
       btn.disabled = true;
-      label.textContent = 'Menggabungkan Video & Suara...';
-      showToast('Merender video bersuara, mohon tunggu...', true);
+      label.textContent = 'Merender Video + Suara + Subtitel...';
+      showToast('Menggabungkan animasi, suara & subtitel...', true);
 
       try {
         const script = document.getElementById('voiceScriptInput').value.trim();
-        if (script && !currentVoiceUrl) {
-          currentVoiceUrl = await buildVoiceoverUrl(script);
+        let voiceInfo = { url: currentVoiceUrl, rate: 1.0, shiftPitch: false };
+        if (!voiceInfo.url && (script || document.getElementById('voiceCharacterSelect').value.startsWith('mic_'))) {
+          voiceInfo = await prepareCharacterVoiceUrl();
+        } else {
+          const profileKey = document.getElementById('voiceCharacterSelect').value;
+          const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
+          voiceInfo.rate = profile.mode === 'mic' ? profile.rate : 1.0;
+          voiceInfo.shiftPitch = profile.mode === 'mic';
         }
 
         const proxiedVideoUrl = `/api/tts?proxyUrl=${encodeURIComponent(currentVideoUrl)}`;
@@ -1136,17 +1288,18 @@
         });
 
         const canvas = document.createElement('canvas');
-        canvas.width = tempVideo.videoWidth || 720;
-        canvas.height = tempVideo.videoHeight || 1280;
+        canvas.width = tempVideo.videoWidth || 1280;
+        canvas.height = tempVideo.videoHeight || 720;
         const ctx = canvas.getContext('2d');
 
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const dest = audioCtx.createMediaStreamDestination();
 
         let voiceEl = null;
-        if (currentVoiceUrl) {
-          voiceEl = new Audio(currentVoiceUrl);
-          voiceEl.playbackRate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+        if (voiceInfo.url) {
+          voiceEl = new Audio(voiceInfo.url);
+          voiceEl.preservesPitch = !voiceInfo.shiftPitch;
+          voiceEl.playbackRate = voiceInfo.rate;
           const vSrc = audioCtx.createMediaElementSource(voiceEl);
           vSrc.connect(dest);
         }
@@ -1184,6 +1337,7 @@
         const drawLoop = () => {
           if (stopped) return;
           ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+          drawAnimeSubtitleOnCanvas(ctx, script, canvas.width, canvas.height);
           requestAnimationFrame(drawLoop);
         };
         drawLoop();
@@ -1200,16 +1354,16 @@
         const outUrl = URL.createObjectURL(outBlob);
         const a = document.createElement('a');
         a.href = outUrl;
-        a.download = `Galaxora_AI_Animasi_${Date.now()}.webm`;
+        a.download = `Galaxora_AI_Anime_${Date.now()}.webm`;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showToast('Video Animasi Bersuara Tersimpan!');
+        showToast('Video Animasi Bersuara & Subtitel Tersimpan!');
       } catch (err) {
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        label.textContent = 'Simpan Video + Suara (Lengkap)';
+        label.textContent = 'Simpan Video + Suara + Subtitel';
       }
     }
 
@@ -1409,6 +1563,7 @@
       player.src = videoUrl;
       player.classList.remove('hidden');
       document.getElementById('videoActionButtons').classList.remove('hidden');
+      syncLiveSubtitleText();
       bindSynchronizedPlayback();
       player.play().catch(() => {});
       saveToGallery('video', titleLabel, videoUrl);
@@ -1436,8 +1591,10 @@
       showToast('Menyiapkan visual & suara karakter...', true);
 
       try {
-        if (voiceScript) {
-          currentVoiceUrl = await buildVoiceoverUrl(voiceScript);
+        const profileKey = document.getElementById('voiceCharacterSelect').value;
+        if (voiceScript || profileKey.startsWith('mic_')) {
+          const v = await prepareCharacterVoiceUrl();
+          currentVoiceUrl = v.url;
         } else {
           currentVoiceUrl = '';
         }
@@ -1566,7 +1723,7 @@
 
       btn.disabled = true;
       btnText.textContent = 'Membuat Lagu AI...';
-      showToast('Mengirim lagu ke Kie.ai...', true);
+      showToast('Mengirim lagu ke server...', true);
 
       try {
         const firstRes = await fetch(endpoint, {
