@@ -299,7 +299,7 @@
 
         <div class="hidden md:block">
           <h1 class="text-2xl font-extrabold tracking-tight">Welcome back, <span id="pcUserName">Daus</span></h1>
-          <p class="text-xs text-muted mt-0.5">Galaxora AI Studio — video animasi bersuara & musik YouTube.</p>
+          <p class="text-xs text-muted mt-0.5">Galaxora AI Studio — video animasi bersuara, SFX & musik YouTube.</p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -385,8 +385,8 @@
                   <i data-lucide="mic" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Animasi + Suara Karakter</h4>
-                  <p class="text-[11.5px] text-muted">Neural Voice, Rekam & Subtitel</p>
+                  <h4 class="text-[14px] font-bold">Animasi + Suara & SFX</h4>
+                  <p class="text-[11.5px] text-muted">ElevenLabs, HF Indo & Subtitel</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -422,7 +422,7 @@
       </main>
 
       <!-- =========================================================
-           TAB 2: STUDIO VIDEO ANIMASI BERSUARA
+           TAB 2: STUDIO VIDEO ANIMASI BERSUARA + SFX ANIME
            ========================================================= -->
       <section id="tab-studio" class="hidden fade-in space-y-4">
         <div class="flex items-center justify-between">
@@ -442,9 +442,8 @@
               <audio id="voiceTrackPlayer" class="hidden"></audio>
               <audio id="bgmTrackPlayer" class="hidden" loop></audio>
 
-              <!-- Pratinjau Subtitel Anime di Bawah Layar -->
               <div id="liveSubtitleOverlay" class="hidden pointer-events-none absolute bottom-10 left-3 right-3 text-center">
-                <span id="liveSubtitleText" class="inline-block px-2.5 py-1 rounded-lg bg-black/70 text-white text-[11px] font-extrabold tracking-wide shadow"></span>
+                <span id="liveSubtitleText" class="inline-block px-2.5 py-1 rounded-lg bg-black/75 text-white text-[11px] font-extrabold tracking-wide shadow"></span>
               </div>
 
               <div id="videoPlaceholder" class="text-center px-5 text-white space-y-2">
@@ -452,14 +451,14 @@
                   <i data-lucide="clapperboard" class="w-6 h-6"></i>
                 </div>
                 <p class="text-sm font-bold">Kanvas Animasi Bersuara</p>
-                <p class="text-[11px] text-slate-400">Visual animasi + suara karakter + subtitel anime diputar menyatu di sini.</p>
+                <p class="text-[11px] text-slate-400">Visual animasi + suara karakter + SFX anime + subtitel diputar menyatu di sini.</p>
               </div>
             </div>
 
             <div id="videoActionButtons" class="hidden space-y-2">
               <button id="btnExportMergedVideo" onclick="exportVideoWithAudio()" class="spring-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md">
                 <i data-lucide="film" class="w-4 h-4"></i>
-                <span id="btnMergedText">Simpan Video + Suara + Subtitel</span>
+                <span id="btnMergedText">Simpan Video + Suara + SFX + Subtitel</span>
               </button>
 
               <button id="btnDownloadVideo" onclick="downloadMediaFile(currentVideoUrl, 'video')" class="spring-btn w-full py-2 rounded-xl bg-emerald-500/15 text-emerald-600 text-[11.5px] font-bold flex items-center justify-center gap-1.5">
@@ -523,44 +522,55 @@
                 <label class="text-xs font-bold">1. Naskah Gerakan Animasi</label>
                 <button type="button" onclick="enhancePrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya</button>
               </div>
-              <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Anak SMA berjaket hitam berdiri di atap sekolah saat senja, menoleh tajam dan berbicara serius..."></textarea>
+              <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Close-up wajah anak SMA menatap tajam ke kamera saat senja, rambut tertiup angin, berbicara penuh semangat..."></textarea>
             </div>
 
-            <!-- SUARA KARAKTER: NEURAL AI COWOK/CEWEK + REKAM MIC + SUBTITEL -->
+            <!-- DIALOG KARAKTER + EFEK SUARA ANIME (SFX) -->
             <div class="space-y-2 pt-1.5 border-t divider-line">
               <div class="flex items-center justify-between flex-wrap gap-1.5">
                 <label class="text-xs font-bold flex items-center gap-1.5">
                   <i data-lucide="mic" class="w-3.5 h-3.5 text-[#584CF4]"></i>
-                  <span>2. Dialog & Suara Karakter</span>
+                  <span>2. Dialog, Suara & Efek Anime (SFX)</span>
                 </label>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
                   <button type="button" id="btnRecordMic" onclick="toggleMicRecording()" class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-bold flex items-center gap-1">
                     <span id="micDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
-                    <span id="btnRecordMicLabel">Rekam Suara</span>
+                    <span id="btnRecordMicLabel">Rekam Mic</span>
                   </button>
                   <button type="button" onclick="previewVoiceOnly()" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-bold">
                     ▶ Tes Suara
+                  </button>
+                  <button type="button" onclick="previewSfxOnly()" class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-[#584CF4] text-[11px] font-bold">
+                    🔊 Tes SFX
                   </button>
                 </div>
               </div>
 
               <textarea id="voiceScriptInput" oninput="syncLiveSubtitleText()" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Tulis kalimat dialog karakter (otomatis jadi suara AI & subtitel anime di bawah video)..."></textarea>
 
-              <div class="grid grid-cols-2 gap-2">
-                <select id="voiceCharacterSelect" onchange="onVoiceCharacterChange()" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
-                  <option value="ardi_hero">AI Cowok: Remaja / Heroik</option>
-                  <option value="ardi_deep">AI Cowok: Berat / Antagonis</option>
-                  <option value="ardi_comic">AI Cowok: Komedi / Cepat</option>
-                  <option value="gadis_cheer">AI Cewek: Remaja / Ceria</option>
-                  <option value="gadis_calm">AI Cewek: Lembut / Narator</option>
-                  <option value="mic_raw">Rekaman Mic: Suara Asli</option>
-                  <option value="mic_deep">Rekaman Mic: Efek Berat / Villain</option>
-                  <option value="mic_anime">Rekaman Mic: Efek Remaja Anime</option>
+              <div class="grid grid-cols-3 gap-2">
+                <select id="voiceCharacterSelect" onchange="onVoiceCharacterChange()" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="male_hero">Cowok: Remaja Heroik</option>
+                  <option value="male_villain">Cowok: Berat / Villain</option>
+                  <option value="male_comic">Cowok: Komedi / Cepat</option>
+                  <option value="female_cheer">Cewek: Remaja Ceria</option>
+                  <option value="female_calm">Cewek: Lembut / Narator</option>
+                  <option value="mic_raw">Mic: Suara Asli</option>
+                  <option value="mic_deep">Mic: Efek Villain</option>
+                  <option value="mic_anime">Mic: Efek Anime</option>
                 </select>
 
-                <select id="bgmSelect" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
-                  <option value="">Musik Latar: Tanpa BGM</option>
+                <select id="sfxSelect" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="none">SFX: Tanpa Efek</option>
+                  <option value="wind">SFX: Angin Senja</option>
+                  <option value="boom">SFX: Dramatic Boom</option>
+                  <option value="punch">SFX: Pukulan Aksi</option>
+                  <option value="sparkle">SFX: Komedi / Kejutan</option>
+                </select>
+
+                <select id="bgmSelect" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="">BGM: Tanpa Musik</option>
                 </select>
               </div>
             </div>
@@ -651,7 +661,7 @@
                 <label class="text-xs font-bold">Tema / Ide Lagu</label>
                 <button type="button" onclick="enhanceMusicPrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya Ide</button>
               </div>
-              <textarea id="musicPromptInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Contoh: Lagu santai malam hari sambil ngopi dan mengejar mimpi..."></textarea>
+              <textarea id="musicPromptInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Contoh: Musik latar anime pertarungan epik penuh semangat..."></textarea>
             </div>
 
             <div id="customLyricsBox" class="space-y-1.5">
@@ -753,7 +763,7 @@
             <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
           </button>
 
-          <button onclick="alert('Galaxora AI Studio PWA (Animasi Bersuara & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
+          <button onclick="alert('Galaxora AI Studio PWA (Animasi Bersuara, SFX & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <i data-lucide="info" class="w-5 h-5 opacity-75"></i>
               <span class="text-sm font-semibold">About App</span>
@@ -834,6 +844,10 @@
         <input id="musicServerUrlInput" type="text" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" value="/api/generate-music" />
       </div>
       <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">API Key ElevenLabs (Suara Anime Ekspresif)</label>
+        <input id="elevenByokInput" type="password" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" placeholder="sk_... (Opsional)" />
+      </div>
+      <div class="space-y-1">
         <label class="text-xs font-bold text-muted">Personal API Key fal.ai (BYOK Opsional)</label>
         <input id="byokInput" type="password" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" placeholder="Tempel API Key pribadi..." />
       </div>
@@ -882,14 +896,14 @@
     let deferredPrompt = null;
 
     const VOICE_PROFILES = {
-      ardi_hero: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '+2Hz', rate: '+5%' },
-      ardi_deep: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '-18Hz', rate: '-4%' },
-      ardi_comic: { mode: 'ai', voice: 'id-ID-ArdiNeural', pitch: '+8Hz', rate: '+16%' },
-      gadis_cheer: { mode: 'ai', voice: 'id-ID-GadisNeural', pitch: '+6Hz', rate: '+6%' },
-      gadis_calm: { mode: 'ai', voice: 'id-ID-GadisNeural', pitch: '-4Hz', rate: '-2%' },
-      mic_raw: { mode: 'mic', rate: 1.0 },
-      mic_deep: { mode: 'mic', rate: 0.84 },
-      mic_anime: { mode: 'mic', rate: 1.18 },
+      male_hero: { mode: 'ai', role: 'male_hero', rate: 1.04, shiftPitch: false },
+      male_villain: { mode: 'ai', role: 'male_villain', rate: 0.9, shiftPitch: true },
+      male_comic: { mode: 'ai', role: 'male_comic', rate: 1.16, shiftPitch: false },
+      female_cheer: { mode: 'ai', role: 'female_cheer', rate: 1.08, shiftPitch: false },
+      female_calm: { mode: 'ai', role: 'female_calm', rate: 0.96, shiftPitch: false },
+      mic_raw: { mode: 'mic', rate: 1.0, shiftPitch: false },
+      mic_deep: { mode: 'mic', rate: 0.84, shiftPitch: true },
+      mic_anime: { mode: 'mic', rate: 1.18, shiftPitch: true },
     };
 
     function initAuthSession() {
@@ -1029,6 +1043,7 @@
     function saveServerSettings() {
       localStorage.setItem('galaxora_server', document.getElementById('serverUrlInput').value.trim());
       localStorage.setItem('galaxora_music_server', document.getElementById('musicServerUrlInput').value.trim());
+      localStorage.setItem('galaxora_eleven_byok', document.getElementById('elevenByokInput').value.trim());
       localStorage.setItem('galaxora_byok', document.getElementById('byokInput').value.trim());
       closeSheet('serverSheet');
       showToast('Konfigurasi server tersimpan');
@@ -1073,7 +1088,101 @@
       }
     }
 
-    // SUBTITEL LANGSUNG DI PRATINJAU KANVAS
+    // GENERATOR EFEK SUARA ANIME (SFX) VIA WEB AUDIO API (BEBAS CORS & LANGSUNG TERGABUNG KE VIDEO)
+    function playAnimeSfx(sfxType, audioCtx, destinationNode, durationSec = 5.5) {
+      if (!sfxType || sfxType === 'none') return;
+      const now = audioCtx.currentTime;
+
+      if (sfxType === 'wind') {
+        const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 3.2;
+        filter.frequency.setValueAtTime(280, now);
+        filter.frequency.linearRampToValueAtTime(640, now + durationSec * 0.45);
+        filter.frequency.linearRampToValueAtTime(300, now + durationSec);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.8);
+        gain.gain.linearRampToValueAtTime(0.01, now + durationSec);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(destinationNode);
+        noise.start(now);
+        noise.stop(now + durationSec);
+      } else if (sfxType === 'boom') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 1.8);
+
+        gain.gain.setValueAtTime(0.55, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
+
+        osc.connect(gain);
+        gain.connect(destinationNode);
+        osc.start(now);
+        osc.stop(now + 2.1);
+      } else if (sfxType === 'punch') {
+        [0.2, 2.2].forEach((offset) => {
+          if (offset >= durationSec) return;
+          const t = now + offset;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(195, t);
+          osc.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+
+          gain.gain.setValueAtTime(0.65, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+
+          osc.connect(gain);
+          gain.connect(destinationNode);
+          osc.start(t);
+          osc.stop(t + 0.32);
+        });
+      } else if (sfxType === 'sparkle') {
+        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+        notes.forEach((freq, i) => {
+          const t = now + i * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+
+          gain.gain.setValueAtTime(0.22, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+
+          osc.connect(gain);
+          gain.connect(destinationNode);
+          osc.start(t);
+          osc.stop(t + 0.45);
+        });
+      }
+    }
+
+    function previewSfxOnly() {
+      const sfx = document.getElementById('sfxSelect').value;
+      if (sfx === 'none') {
+        showToast('Pilih jenis Efek Suara (SFX) dulu');
+        return;
+      }
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      playAnimeSfx(sfx, ctx, ctx.destination, 2.5);
+      showToast('Memutar Efek Suara Anime');
+    }
+
     function syncLiveSubtitleText() {
       const text = document.getElementById('voiceScriptInput').value.trim();
       const overlay = document.getElementById('liveSubtitleOverlay');
@@ -1086,7 +1195,6 @@
       }
     }
 
-    // REKAM SUARA KARAKTER LANGSUNG DI STUDIO
     async function toggleMicRecording() {
       const btnLabel = document.getElementById('btnRecordMicLabel');
       const dot = document.getElementById('micDot');
@@ -1132,38 +1240,38 @@
     function populateBgmSelector() {
       const sel = document.getElementById('bgmSelect');
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'music');
-      sel.innerHTML = '<option value="">Musik Latar: Tanpa BGM</option>' +
+      sel.innerHTML = '<option value="">BGM: Tanpa Musik</option>' +
         list.map((m) => `<option value="${m.url}">BGM: ${m.prompt}</option>`).join('');
     }
 
     async function prepareCharacterVoiceUrl() {
       const profileKey = document.getElementById('voiceCharacterSelect').value;
-      const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
+      const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.male_hero;
 
       if (profile.mode === 'mic') {
         if (!recordedMicUrl) {
-          throw new Error('Klik tombol "Rekam Suara" dulu untuk merekam suaramu.');
+          throw new Error('Klik tombol "Rekam Mic" dulu untuk merekam suaramu.');
         }
-        return { url: recordedMicUrl, rate: profile.rate, shiftPitch: true };
+        return { url: recordedMicUrl, rate: profile.rate, shiftPitch: profile.shiftPitch };
       }
 
       const script = document.getElementById('voiceScriptInput').value.trim();
       if (!script) return { url: '', rate: 1.0, shiftPitch: false };
 
+      const userElevenKey = document.getElementById('elevenByokInput').value.trim();
       const query = new URLSearchParams({
         text: script,
         lang: 'id',
-        voice: profile.voice,
-        pitch: profile.pitch,
-        rate: profile.rate,
+        role: profile.role,
       });
+      if (userElevenKey) query.set('userElevenKey', userElevenKey);
 
       const res = await fetch(`/api/tts?${query.toString()}`);
       if (!res.ok) throw new Error('Gagal membuat suara karakter AI.');
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       currentVoiceUrl = url;
-      return { url, rate: 1.0, shiftPitch: false };
+      return { url, rate: profile.rate, shiftPitch: profile.shiftPitch };
     }
 
     async function previewVoiceOnly() {
@@ -1171,7 +1279,7 @@
         showToast('Menyiapkan suara karakter...', true);
         const { url, rate, shiftPitch } = await prepareCharacterVoiceUrl();
         if (!url) {
-          showToast('Tulis kalimat dialog atau rekam suara dulu');
+          showToast('Tulis kalimat dialog atau rekam mic dulu');
           return;
         }
         const voiceEl = document.getElementById('voiceTrackPlayer');
@@ -1193,11 +1301,11 @@
       videoEl.onplay = () => {
         syncLiveSubtitleText();
         const profileKey = document.getElementById('voiceCharacterSelect').value;
-        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
+        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.male_hero;
         if (currentVoiceUrl) {
           voiceEl.src = currentVoiceUrl;
-          voiceEl.preservesPitch = profile.mode !== 'mic';
-          voiceEl.playbackRate = profile.mode === 'mic' ? profile.rate : 1.0;
+          voiceEl.preservesPitch = !profile.shiftPitch;
+          voiceEl.playbackRate = profile.rate;
           voiceEl.currentTime = 0;
           voiceEl.play().catch(() => {});
         }
@@ -1206,6 +1314,11 @@
           bgmEl.src = selectedBgm;
           bgmEl.volume = 0.25;
           bgmEl.play().catch(() => {});
+        }
+        const selectedSfx = document.getElementById('sfxSelect').value;
+        if (selectedSfx && selectedSfx !== 'none') {
+          const previewCtx = new (window.AudioContext || window.webkitAudioContext)();
+          playAnimeSfx(selectedSfx, previewCtx, previewCtx.destination, videoEl.duration || 5);
         }
       };
 
@@ -1254,25 +1367,23 @@
       ctx.restore();
     }
 
-    // GABUNGKAN VIDEO + SUARA KARAKTER + BGM + SUBTITEL ANIME
+    // GABUNGKAN VIDEO + SUARA KARAKTER + SFX ANIME + BGM + SUBTITEL ANIME
     async function exportVideoWithAudio() {
       if (!currentVideoUrl) return;
       const btn = document.getElementById('btnExportMergedVideo');
       const label = document.getElementById('btnMergedText');
       btn.disabled = true;
-      label.textContent = 'Merender Video + Suara + Subtitel...';
-      showToast('Menggabungkan animasi, suara & subtitel...', true);
+      label.textContent = 'Merender Video + Suara + SFX...';
+      showToast('Menggabungkan animasi, suara, SFX & subtitel...', true);
 
       try {
         const script = document.getElementById('voiceScriptInput').value.trim();
-        let voiceInfo = { url: currentVoiceUrl, rate: 1.0, shiftPitch: false };
-        if (!voiceInfo.url && (script || document.getElementById('voiceCharacterSelect').value.startsWith('mic_'))) {
+        const profileKey = document.getElementById('voiceCharacterSelect').value;
+        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.male_hero;
+
+        let voiceInfo = { url: currentVoiceUrl, rate: profile.rate, shiftPitch: profile.shiftPitch };
+        if (!voiceInfo.url && (script || profile.mode === 'mic')) {
           voiceInfo = await prepareCharacterVoiceUrl();
-        } else {
-          const profileKey = document.getElementById('voiceCharacterSelect').value;
-          const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.ardi_hero;
-          voiceInfo.rate = profile.mode === 'mic' ? profile.rate : 1.0;
-          voiceInfo.shiftPitch = profile.mode === 'mic';
         }
 
         const proxiedVideoUrl = `/api/tts?proxyUrl=${encodeURIComponent(currentVideoUrl)}`;
@@ -1333,6 +1444,9 @@
         if (voiceEl) await voiceEl.play().catch(() => {});
         if (bgmEl) await bgmEl.play().catch(() => {});
 
+        const selectedSfx = document.getElementById('sfxSelect').value;
+        playAnimeSfx(selectedSfx, audioCtx, dest, durationMs / 1000);
+
         let stopped = false;
         const drawLoop = () => {
           if (stopped) return;
@@ -1358,12 +1472,12 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showToast('Video Animasi Bersuara & Subtitel Tersimpan!');
+        showToast('Video Animasi + Suara + SFX Tersimpan!');
       } catch (err) {
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        label.textContent = 'Simpan Video + Suara + Subtitel';
+        label.textContent = 'Simpan Video + Suara + SFX + Subtitel';
       }
     }
 
@@ -1552,7 +1666,7 @@
         showToast('Isi naskah gerakan dulu');
         return;
       }
-      box.value = `${base}, ${selectedStyle}, expressive lip and facial movement, smooth camera, 60fps`;
+      box.value = `${base}, ${selectedStyle}, front-facing expressive lip and facial movement, dramatic anime camera, 60fps`;
       showToast('Prompt animasi diperkaya');
     }
 
@@ -1866,6 +1980,8 @@
     if (savedServer) document.getElementById('serverUrlInput').value = savedServer;
     const savedMusicServer = localStorage.getItem('galaxora_music_server');
     if (savedMusicServer) document.getElementById('musicServerUrlInput').value = savedMusicServer;
+    const savedElevenByok = localStorage.getItem('galaxora_eleven_byok');
+    if (savedElevenByok) document.getElementById('elevenByokInput').value = savedElevenByok;
     const savedByok = localStorage.getItem('galaxora_byok');
     if (savedByok) document.getElementById('byokInput').value = savedByok;
 
