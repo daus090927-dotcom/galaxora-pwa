@@ -162,7 +162,7 @@
       <div>
         <p class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">GALAXORA AI Studio</p>
         <h1 class="text-2xl font-extrabold mt-1" id="gateTitle">Welcome <span class="text-sky-400">Back</span></h1>
-        <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video, musik & notifikasi.</p>
+        <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video bersuara, musik & notifikasi.</p>
       </div>
 
       <div id="gateNameBox" class="hidden space-y-1">
@@ -201,7 +201,7 @@
   </div>
 
   <!-- WADAH UTAMA -->
-  <div class="app-window w-full max-w-[395px] md:max-w-[1040px] mx-auto min-h-screen md:min-h-[680px] md:rounded-[34px] md:flex md:overflow-hidden relative">
+  <div class="app-window w-full max-w-[395px] md:max-w-[1060px] mx-auto min-h-screen md:min-h-[700px] md:rounded-[34px] md:flex md:overflow-hidden relative">
 
     <!-- Toast Notifikasi -->
     <div id="floatingToast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 pillow-white px-4 py-2 flex items-center gap-2 text-xs font-bold shadow-xl">
@@ -277,7 +277,7 @@
 
         <div class="hidden md:block">
           <h1 class="text-2xl font-extrabold tracking-tight">Welcome back, <span id="pcUserName">Daus</span></h1>
-          <p class="text-xs text-muted mt-0.5">Studio kreator video storyboard & musik AI siap digunakan.</p>
+          <p class="text-xs text-muted mt-0.5">Studio video animasi bersuara & musik YouTube siap digunakan.</p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -310,7 +310,7 @@
               </div>
               <div>
                 <h2 class="text-[16px] font-extrabold leading-snug">Today</h2>
-                <p class="text-[13px] text-muted font-medium" id="homeTaskCount">Video Storyboard & Musik AI</p>
+                <p class="text-[13px] text-muted font-medium" id="homeTaskCount">Animasi Bersuara & Musik AI</p>
               </div>
             </div>
             <i data-lucide="chevron-right" class="w-5 h-5 text-muted"></i>
@@ -340,11 +340,11 @@
                 <p class="text-[11.5px] font-semibold opacity-85">Gallery</p>
               </button>
 
-              <button onclick="openSheet('serverSheet')" class="space-y-2">
+              <button onclick="openSheet('importTaskSheet')" class="space-y-2">
                 <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center opacity-80">
-                  <i data-lucide="folder" class="w-6 h-6 md:w-5 md:h-5 stroke-[2]"></i>
+                  <i data-lucide="download-cloud" class="w-6 h-6 md:w-5 md:h-5 stroke-[2]"></i>
                 </div>
-                <p class="text-[11.5px] font-semibold opacity-85">Files</p>
+                <p class="text-[11.5px] font-semibold opacity-85">Impor ID</p>
               </button>
             </div>
           </div>
@@ -360,11 +360,11 @@
             <div onclick="switchTab('studio')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-3.5">
                 <div class="pastel-thumb w-11 h-11 bg-[#8B7DF8] shrink-0 flex items-center justify-center text-white">
-                  <i data-lucide="image" class="w-5 h-5 stroke-[2.2]"></i>
+                  <i data-lucide="mic" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Storyboard to Video</h4>
-                  <p class="text-[11.5px] text-muted">Unggah foto adegan • MP4</p>
+                  <h4 class="text-[14px] font-bold">Animasi + Suara AI</h4>
+                  <p class="text-[11.5px] text-muted">Visual + Dialog Indonesia</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -376,21 +376,21 @@
                   <i data-lucide="music" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Studio Musik AI MP3</h4>
-                  <p class="text-[11.5px] text-muted">Pop, EDM & Lo-Fi</p>
+                  <h4 class="text-[14px] font-bold">Musik MP3 & YouTube MP4</h4>
+                  <p class="text-[11.5px] text-muted">Visualizer Siap Upload</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
             </div>
 
-            <div onclick="installPwaApp()" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+            <div onclick="openSheet('importTaskSheet')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-3.5">
                 <div class="pastel-thumb w-11 h-11 bg-[#F49D9D] shrink-0 flex items-center justify-center text-white">
-                  <i data-lucide="smartphone" class="w-5 h-5 stroke-[2.2]"></i>
+                  <i data-lucide="download-cloud" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Install GALAXORA PWA</h4>
-                  <p class="text-[11.5px] text-muted">Add to Home Screen</p>
+                  <h4 class="text-[14px] font-bold">Ambil Video Kie.ai</h4>
+                  <p class="text-[11.5px] text-muted">Tempel ID Tugas ke Galeri</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -400,50 +400,60 @@
       </main>
 
       <!-- =========================================================
-           TAB 2: STUDIO RENDER VIDEO AI (2 KOLOM RAPI DI PC)
+           TAB 2: STUDIO VIDEO ANIMASI BERSUARA
            ========================================================= -->
       <section id="tab-studio" class="hidden fade-in space-y-4">
         <div class="flex items-center justify-between">
           <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
-          <h2 class="text-base md:text-lg font-extrabold">Studio Video AI</h2>
+          <h2 class="text-base md:text-lg font-extrabold">Studio Video Animasi</h2>
           <button onclick="switchTab('music')" class="pillow-white px-3.5 h-10 flex items-center gap-1.5 text-xs font-bold text-[#584CF4]">
             <i data-lucide="music" class="w-3.5 h-3.5"></i> Studio Musik
           </button>
         </div>
 
         <div class="space-y-4 md:grid md:grid-cols-12 md:gap-6 md:space-y-0 md:items-start">
-          <!-- Kolom Kiri (5/12): Kanvas Video + Tombol Simpan -->
-          <div class="md:col-span-5 pillow-white p-3">
-            <div class="relative aspect-[9/16] max-h-[270px] md:max-h-[410px] w-full rounded-[18px] bg-[#141724] overflow-hidden flex items-center justify-center">
-              <video id="videoPlayer" class="hidden w-full h-full object-contain" controls autoplay loop playsinline></video>
+          <!-- Kolom Kiri (5/12): Kanvas Video + Audio Sinkron + Tombol Simpan -->
+          <div class="md:col-span-5 pillow-white p-3 space-y-2.5">
+            <div class="relative aspect-[9/16] max-h-[270px] md:max-h-[400px] w-full rounded-[18px] bg-[#141724] overflow-hidden flex items-center justify-center">
+              <video id="videoPlayer" class="hidden w-full h-full object-contain" controls loop playsinline></video>
+              <audio id="voiceTrackPlayer" class="hidden"></audio>
+              <audio id="bgmTrackPlayer" class="hidden" loop></audio>
+
               <div id="videoPlaceholder" class="text-center px-5 text-white space-y-2">
                 <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-500/25 flex items-center justify-center text-indigo-300">
                   <i data-lucide="clapperboard" class="w-6 h-6"></i>
                 </div>
-                <p class="text-sm font-bold">Kanvas Video MP4</p>
-                <p class="text-[11px] text-slate-400">Hasil render dari naskah maupun foto storyboard muncul di sini.</p>
+                <p class="text-sm font-bold">Kanvas Animasi Bersuara</p>
+                <p class="text-[11px] text-slate-400">Visual animasi + dialog suara AI & musik latar diputar menyatu di sini.</p>
               </div>
             </div>
 
-            <button id="btnDownloadVideo" onclick="downloadMediaFile(currentVideoUrl, 'video')" class="hidden spring-btn w-full mt-2.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-xs font-extrabold flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Simpan MP4 ke Galeri HP</span>
-            </button>
+            <div id="videoActionButtons" class="hidden space-y-2">
+              <button id="btnExportMergedVideo" onclick="exportVideoWithAudio()" class="spring-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md">
+                <i data-lucide="film" class="w-4 h-4"></i>
+                <span id="btnMergedText">Simpan Video + Suara (Lengkap)</span>
+              </button>
+
+              <button id="btnDownloadVideo" onclick="downloadMediaFile(currentVideoUrl, 'video')" class="spring-btn w-full py-2 rounded-xl bg-emerald-500/15 text-emerald-600 text-[11.5px] font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Simpan Visual MP4 Murni</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Kolom Kanan (7/12): Kontrol Gaya, Storyboard & Naskah -->
-          <div class="md:col-span-7 pillow-white p-4 space-y-3.5">
+          <!-- Kolom Kanan (7/12): Kontrol Gaya, Storyboard, Adegan & Suara Karakter -->
+          <div class="md:col-span-7 pillow-white p-4 space-y-3">
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="selectStyle('3D Anime, Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2.5 text-center border-2 border-[#584CF4]">
+              <button type="button" onclick="selectStyle('3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting', this)" class="style-btn pillow-white p-2 text-center border-2 border-[#584CF4]">
                 <p class="text-xs font-bold text-[#584CF4]">3D Anime</p>
               </button>
-              <button type="button" onclick="selectStyle('Cinematic live action film, 8k, dramatic shadows', this)" class="style-btn pillow-white p-2.5 text-center">
-                <p class="text-xs font-bold">Cinematic</p>
-              </button>
-              <button type="button" onclick="selectStyle('Japanese 2D anime style, crisp cel shading', this)" class="style-btn pillow-white p-2.5 text-center">
+              <button type="button" onclick="selectStyle('Japanese 2D anime style, crisp cel shading, expressive face', this)" class="style-btn pillow-white p-2 text-center">
                 <p class="text-xs font-bold">2D Anime</p>
+              </button>
+              <button type="button" onclick="selectStyle('Cinematic live action film, 8k, dramatic shadows', this)" class="style-btn pillow-white p-2 text-center">
+                <p class="text-xs font-bold">Cinematic</p>
               </button>
             </div>
 
@@ -456,51 +466,79 @@
               </div>
             </div>
 
-            <div class="space-y-1.5">
+            <!-- Storyboard Opsional -->
+            <div class="space-y-1">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold flex items-center gap-1.5">
                   <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#584CF4]"></i>
-                  <span>Foto Storyboard (Opsional)</span>
+                  <span>Foto Karakter / Storyboard (Opsional)</span>
                 </label>
-                <span id="storyboardBadge" class="hidden text-[10.5px] font-bold text-emerald-600">Image-to-Video Aktif</span>
+                <span id="storyboardBadge" class="hidden text-[10.5px] font-bold text-emerald-600">Aktif</span>
               </div>
 
-              <div id="storyboardDropzone" onclick="document.getElementById('storyboardFileInput').click()" class="input-box rounded-2xl p-3 cursor-pointer flex items-center justify-between gap-3 hover:opacity-90 transition">
+              <div onclick="document.getElementById('storyboardFileInput').click()" class="input-box rounded-2xl p-2.5 cursor-pointer flex items-center justify-between gap-3 hover:opacity-90 transition">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div id="storyboardThumbWrap" class="w-11 h-11 rounded-xl bg-indigo-500/15 text-[#584CF4] flex items-center justify-center shrink-0 overflow-hidden">
-                    <i id="storyboardDefaultIcon" data-lucide="image" class="w-5 h-5"></i>
-                    <img id="storyboardPreviewImg" class="hidden w-full h-full object-cover" alt="Preview Storyboard" />
+                  <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-[#584CF4] flex items-center justify-center shrink-0 overflow-hidden">
+                    <i id="storyboardDefaultIcon" data-lucide="image" class="w-4 h-4"></i>
+                    <img id="storyboardPreviewImg" class="hidden w-full h-full object-cover" alt="Preview" />
                   </div>
                   <div class="min-w-0">
-                    <p id="storyboardFileName" class="text-xs font-bold truncate">Unggah Foto Storyboard / Karakter</p>
-                    <p id="storyboardFileHint" class="text-[11px] text-muted truncate">Ketuk untuk pilih gambar JPG/PNG/WEBP</p>
+                    <p id="storyboardFileName" class="text-xs font-bold truncate">Unggah Foto Karakter / Adegan</p>
+                    <p id="storyboardFileHint" class="text-[10.5px] text-muted truncate">JPG/PNG/WEBP untuk dianimasikan</p>
                   </div>
                 </div>
-                <button type="button" id="btnRemoveStoryboard" onclick="removeStoryboard(event)" class="hidden p-1.5 rounded-full bg-rose-500/15 text-rose-500 hover:bg-rose-500/25" title="Hapus Foto">
-                  <i data-lucide="x" class="w-4 h-4"></i>
+                <button type="button" id="btnRemoveStoryboard" onclick="removeStoryboard(event)" class="hidden p-1.5 rounded-full bg-rose-500/15 text-rose-500">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
               <input type="file" id="storyboardFileInput" accept="image/*" class="hidden" onchange="handleStoryboardUpload(this)" />
             </div>
 
-            <div class="space-y-1.5">
+            <!-- Naskah Adegan Visual -->
+            <div class="space-y-1">
               <div class="flex justify-between items-center">
-                <label class="text-xs font-bold">Naskah Adegan / Gerakan</label>
-                <button type="button" onclick="enhancePrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya Prompt</button>
+                <label class="text-xs font-bold">1. Naskah Gerakan Animasi</label>
+                <button type="button" onclick="enhancePrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya</button>
               </div>
-              <textarea id="promptInput" rows="3" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Tulis naskah adegan atau gerakan dari foto storyboard di atas..."></textarea>
+              <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Anak SMA berdiri di atap sekolah saat senja, jaket tertiup angin, berbicara penuh semangat..."></textarea>
+            </div>
+
+            <!-- Dialog Suara Karakter AI (Langsung Tanpa CapCut) -->
+            <div class="space-y-1.5 pt-1 border-t divider-line">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-[#584CF4]"></i>
+                  <span>2. Suara Dialog Karakter (AI Indonesia)</span>
+                </label>
+                <button type="button" onclick="previewVoiceOnly()" class="text-[11px] font-bold text-emerald-600">▶ Tes Suara</button>
+              </div>
+
+              <textarea id="voiceScriptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Tulis kalimat yang diucapkan karakter... (Contoh: Jangan pernah menyerah, mimpi besar dimulai dari langkah kecil hari ini!)"></textarea>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="voicePresetSelect" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
+                  <option value="1.0">Suara: Narator / Normal</option>
+                  <option value="0.88">Suara: Cowok Berat / Heroik</option>
+                  <option value="1.15">Suara: Remaja / Ceria</option>
+                  <option value="1.28">Suara: Komedi Cepat</option>
+                </select>
+
+                <select id="bgmSelect" class="input-box rounded-xl px-2.5 py-2 text-[11.5px] font-bold focus:outline-none">
+                  <option value="">Musik Latar: Tanpa BGM</option>
+                </select>
+              </div>
             </div>
 
             <button id="btnRender" onclick="startVideoRender()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              <span id="btnRenderText">Render Video AI MP4</span>
+              <span id="btnRenderText">Buat Animasi Bersuara</span>
             </button>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           TAB 2B: STUDIO MUSIK AI MP3
+           TAB 2B: STUDIO MUSIK AI (MP3 + VIDEO YOUTUBE 16:9)
            ========================================================= -->
       <section id="tab-music" class="hidden fade-in space-y-4">
         <div class="flex items-center justify-between">
@@ -516,18 +554,29 @@
         <div class="space-y-4 md:grid md:grid-cols-12 md:gap-6 md:space-y-0 md:items-start">
           <div class="md:col-span-5 pillow-white p-4 space-y-3">
             <div class="flex items-center gap-3.5">
-              <div id="musicCoverBox" class="pastel-thumb w-14 h-14 bg-gradient-to-br from-[#8B7DF8] to-[#584CF4] shrink-0 flex items-center justify-center text-white">
-                <i data-lucide="disc" class="w-7 h-7"></i>
+              <div id="musicCoverBox" class="pastel-thumb w-14 h-14 bg-gradient-to-br from-[#8B7DF8] to-[#584CF4] shrink-0 flex items-center justify-center text-white overflow-hidden">
+                <i id="musicCoverIcon" data-lucide="disc" class="w-7 h-7"></i>
+                <img id="musicCoverImg" class="hidden w-full h-full object-cover" alt="Cover" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 id="musicTrackTitle" class="text-sm font-extrabold truncate">Siap Membuat Lagu AI</h3>
-                <p id="musicTrackSub" class="text-[11px] text-muted truncate">Pilih genre, vokal/instrumental & tulis tema lagu</p>
+                <p id="musicTrackSub" class="text-[11px] text-muted truncate">Hasil MP3 & Video Musik YouTube (16:9)</p>
               </div>
-              <button id="btnDownloadAudio" onclick="downloadMediaFile(currentAudioUrl, 'music')" class="hidden pillow-white p-2.5 text-[#584CF4]" title="Simpan MP3">
+            </div>
+
+            <audio id="audioPlayer" controls class="w-full h-10 rounded-xl"></audio>
+
+            <div id="musicDownloadActions" class="hidden space-y-2 pt-1">
+              <button onclick="downloadMediaFile(currentAudioUrl, 'music')" class="spring-btn w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-xs font-extrabold flex items-center justify-center gap-1.5">
                 <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Simpan Audio MP3</span>
+              </button>
+
+              <button id="btnExportMusicVideo" onclick="exportMusicAsYoutubeVideo()" class="spring-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+                <span id="btnYtMusicText">Simpan Video Musik (YouTube 16:9)</span>
               </button>
             </div>
-            <audio id="audioPlayer" controls class="w-full h-10 rounded-xl"></audio>
           </div>
 
           <div class="md:col-span-7 pillow-white p-4 space-y-3.5">
@@ -566,7 +615,7 @@
                 <label class="text-xs font-bold">Tema / Ide Lagu</label>
                 <button type="button" onclick="enhanceMusicPrompt()" class="text-[11px] font-bold text-[#584CF4]">✨ Perkaya Ide</button>
               </div>
-              <textarea id="musicPromptInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Contoh: Lagu santai malam hari sambil ngopi dan ngoding di kamar..."></textarea>
+              <textarea id="musicPromptInput" rows="2" class="input-box w-full rounded-2xl p-3 text-xs focus:outline-none" placeholder="Contoh: Lagu santai malam hari sambil ngopi dan mengejar mimpi..."></textarea>
             </div>
 
             <div id="customLyricsBox" class="space-y-1.5">
@@ -576,7 +625,7 @@
 
             <button id="btnGenerateMusic" onclick="startMusicGenerate()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
               <i data-lucide="music" class="w-4 h-4"></i>
-              <span id="btnMusicText">Buat Musik AI MP3</span>
+              <span id="btnMusicText">Buat Musik AI (MP3 & YouTube)</span>
             </button>
           </div>
         </div>
@@ -591,7 +640,10 @@
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
           <h2 class="text-base md:text-lg font-extrabold">Your Projects</h2>
-          <button onclick="clearGallery()" class="text-xs font-bold text-rose-500">Hapus Semua</button>
+          <div class="flex items-center gap-3">
+            <button onclick="openSheet('importTaskSheet')" class="text-xs font-bold text-[#584CF4]">+ Impor ID Kie.ai</button>
+            <button onclick="clearGallery()" class="text-xs font-bold text-rose-500">Hapus</button>
+          </div>
         </div>
         <div id="galleryList" class="space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0"></div>
       </section>
@@ -665,7 +717,7 @@
             <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
           </button>
 
-          <button onclick="alert('GALAXORA AI Studio PWA (Storyboard Video & Musik AI) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
+          <button onclick="alert('GALAXORA AI Studio PWA (Animasi Bersuara & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <i data-lucide="info" class="w-5 h-5 opacity-75"></i>
               <span class="text-sm font-semibold">About App</span>
@@ -710,6 +762,24 @@
       </div>
     </nav>
 
+  </div>
+
+  <!-- MODAL IMPOR ID TUGAS KIE.AI -->
+  <div id="importTaskSheet" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="pillow-white w-full max-w-[395px] rounded-b-none md:rounded-[26px] p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">Impor Video dari ID Tugas Kie.ai</h3>
+        <button onclick="closeSheet('importTaskSheet')" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-muted">Tempel ID Tugas dari menu Riwayat Kie.ai untuk memasukkannya ke Studio & Galeri.</p>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-muted">ID Tugas Kie.ai</label>
+        <input id="importTaskIdInput" type="text" class="input-box w-full rounded-xl px-3 py-2.5 text-xs focus:outline-none" placeholder="Contoh: 86dca3ab8db33874993bad1ed4d1f1a1" />
+      </div>
+      <button onclick="importKieTaskById()" class="spring-btn w-full py-3 rounded-full bg-[#584CF4] text-white text-xs font-bold shadow-lg shadow-indigo-500/30">
+        Ambil & Buka Video
+      </button>
+    </div>
   </div>
 
   <!-- BOTTOM SHEET SERVER & EDIT PROFIL -->
@@ -760,11 +830,13 @@
   <script>
     lucide.createIcons();
 
-    let selectedStyle = '3D Anime, Unreal Engine 5, vibrant lighting';
+    let selectedStyle = '3D Anime movie style, Pixar and Unreal Engine 5, vibrant lighting';
     let selectedRatio = '9:16';
     let storyboardBase64 = '';
     let currentVideoUrl = '';
+    let currentVoiceUrl = '';
     let currentAudioUrl = '';
+    let currentMusicCoverUrl = '';
     let selectedMusicGenre = 'Modern Pop, catchy melody, Indonesian & English vibe';
     let isMusicInstrumental = false;
     let gateMode = 'login';
@@ -878,6 +950,7 @@
 
       if (tabName === 'gallery') renderGalleryList();
       if (tabName === 'home') renderHomeProjects();
+      if (tabName === 'studio') populateBgmSelector();
     }
 
     function openSheet(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -918,16 +991,15 @@
         document.getElementById('notifStatusLabel').textContent = 'Aktif';
         showToast('Notifikasi Push Aktif');
         const reg = await navigator.serviceWorker.ready;
-        reg.showNotification('GALAXORA AI Studio', { body: 'Notifikasi aktif! Siap memberi kabar saat video atau musik selesai.' });
+        reg.showNotification('GALAXORA AI Studio', { body: 'Notifikasi aktif! Siap memberi kabar saat animasi atau musik selesai.' });
       }
     }
 
-    // UNDUH LANGSUNG KE GALERI HP / PC
     async function downloadMediaFile(url, type = 'video') {
       if (!url) return;
       const ext = type === 'music' ? 'mp3' : 'mp4';
       const fileName = `GALAXORA_${type === 'music' ? 'Music' : 'Video'}_${Date.now()}.${ext}`;
-      showToast(`Menyimpan ${ext.toUpperCase()} ke Galeri...`, true);
+      showToast(`Menyimpan ${ext.toUpperCase()}...`, true);
 
       try {
         const res = await fetch(url);
@@ -948,6 +1020,291 @@
         a.target = '_blank';
         a.click();
         showToast('Membuka file untuk diunduh...');
+      }
+    }
+
+    // SUARA KARAKTER AI (TTS INDONESIA) & SINKRONISASI VIDEO
+    function populateBgmSelector() {
+      const sel = document.getElementById('bgmSelect');
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'music');
+      sel.innerHTML = '<option value="">Musik Latar: Tanpa BGM</option>' +
+        list.map((m) => `<option value="${m.url}">BGM: ${m.prompt}</option>`).join('');
+    }
+
+    async function buildVoiceoverUrl(scriptText) {
+      const clean = (scriptText || '').trim();
+      if (!clean) return '';
+      const res = await fetch(`/api/tts?text=${encodeURIComponent(clean)}&lang=id`);
+      if (!res.ok) throw new Error('Gagal membuat suara dialog.');
+      const blob = await res.blob();
+      return URL.createObjectURL(blob);
+    }
+
+    async function previewVoiceOnly() {
+      const script = document.getElementById('voiceScriptInput').value.trim();
+      if (!script) {
+        showToast('Tulis kalimat dialog suara dulu');
+        return;
+      }
+      try {
+        showToast('Menyiapkan suara karakter AI...', true);
+        const url = await buildVoiceoverUrl(script);
+        currentVoiceUrl = url;
+        const rate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+        const voiceEl = document.getElementById('voiceTrackPlayer');
+        voiceEl.src = url;
+        voiceEl.playbackRate = rate;
+        await voiceEl.play();
+        showToast('Memutar pratinjau suara');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function bindSynchronizedPlayback() {
+      const videoEl = document.getElementById('videoPlayer');
+      const voiceEl = document.getElementById('voiceTrackPlayer');
+      const bgmEl = document.getElementById('bgmTrackPlayer');
+
+      videoEl.onplay = () => {
+        const rate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+        if (currentVoiceUrl) {
+          voiceEl.src = currentVoiceUrl;
+          voiceEl.playbackRate = rate;
+          voiceEl.currentTime = 0;
+          voiceEl.play().catch(() => {});
+        }
+        const selectedBgm = document.getElementById('bgmSelect').value;
+        if (selectedBgm) {
+          bgmEl.src = selectedBgm;
+          bgmEl.volume = 0.25;
+          bgmEl.play().catch(() => {});
+        }
+      };
+
+      videoEl.onpause = () => {
+        voiceEl.pause();
+        bgmEl.pause();
+      };
+    }
+
+    // GABUNGKAN VIDEO + SUARA DIALOG + MUSIK LATAR MENJADI 1 FILE VIDEO DI BROWSER
+    async function exportVideoWithAudio() {
+      if (!currentVideoUrl) return;
+      const btn = document.getElementById('btnExportMergedVideo');
+      const label = document.getElementById('btnMergedText');
+      btn.disabled = true;
+      label.textContent = 'Menggabungkan Video & Suara...';
+      showToast('Merender video bersuara, mohon tunggu...', true);
+
+      try {
+        const script = document.getElementById('voiceScriptInput').value.trim();
+        if (script && !currentVoiceUrl) {
+          currentVoiceUrl = await buildVoiceoverUrl(script);
+        }
+
+        const proxiedVideoUrl = `/api/tts?proxyUrl=${encodeURIComponent(currentVideoUrl)}`;
+        const tempVideo = document.createElement('video');
+        tempVideo.crossOrigin = 'anonymous';
+        tempVideo.src = proxiedVideoUrl;
+        tempVideo.muted = true;
+        tempVideo.playsInline = true;
+
+        await new Promise((resolve, reject) => {
+          tempVideo.onloadedmetadata = resolve;
+          tempVideo.onerror = () => reject(new Error('Gagal memuat aliran video untuk digabung.'));
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = tempVideo.videoWidth || 720;
+        canvas.height = tempVideo.videoHeight || 1280;
+        const ctx = canvas.getContext('2d');
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = audioCtx.createMediaStreamDestination();
+
+        let voiceEl = null;
+        if (currentVoiceUrl) {
+          voiceEl = new Audio(currentVoiceUrl);
+          voiceEl.playbackRate = parseFloat(document.getElementById('voicePresetSelect').value || '1.0');
+          const vSrc = audioCtx.createMediaElementSource(voiceEl);
+          vSrc.connect(dest);
+        }
+
+        let bgmEl = null;
+        const selectedBgm = document.getElementById('bgmSelect').value;
+        if (selectedBgm) {
+          bgmEl = new Audio(`/api/tts?proxyUrl=${encodeURIComponent(selectedBgm)}`);
+          bgmEl.crossOrigin = 'anonymous';
+          const bSrc = audioCtx.createMediaElementSource(bgmEl);
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.25;
+          bSrc.connect(gain);
+          gain.connect(dest);
+        }
+
+        const stream = new MediaStream([
+          ...canvas.captureStream(30).getVideoTracks(),
+          ...dest.stream.getAudioTracks(),
+        ]);
+
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+        const durationMs = Math.max((tempVideo.duration || 5) * 1000, voiceEl ? 6000 : 5000);
+        tempVideo.loop = true;
+
+        recorder.start();
+        await tempVideo.play();
+        if (voiceEl) await voiceEl.play().catch(() => {});
+        if (bgmEl) await bgmEl.play().catch(() => {});
+
+        let stopped = false;
+        const drawLoop = () => {
+          if (stopped) return;
+          ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+          requestAnimationFrame(drawLoop);
+        };
+        drawLoop();
+
+        await new Promise((r) => setTimeout(r, durationMs));
+        stopped = true;
+        recorder.stop();
+        tempVideo.pause();
+        if (voiceEl) voiceEl.pause();
+        if (bgmEl) bgmEl.pause();
+
+        await new Promise((r) => { recorder.onstop = r; });
+        const outBlob = new Blob(chunks, { type: 'video/webm' });
+        const outUrl = URL.createObjectURL(outBlob);
+        const a = document.createElement('a');
+        a.href = outUrl;
+        a.download = `GALAXORA_Animasi_Bersuara_${Date.now()}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Video Animasi Bersuara Tersimpan!');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Simpan Video + Suara (Lengkap)';
+      }
+    }
+
+    // EXPORT MUSIK MENJADI VIDEO YOUTUBE 16:9
+    async function exportMusicAsYoutubeVideo() {
+      if (!currentAudioUrl) return;
+      const btn = document.getElementById('btnExportMusicVideo');
+      const label = document.getElementById('btnYtMusicText');
+      btn.disabled = true;
+      label.textContent = 'Merender Video YouTube 16:9...';
+      showToast('Membuat video musik YouTube...', true);
+
+      try {
+        const title = document.getElementById('musicTrackTitle').textContent || 'GALAXORA AI Music';
+        const canvas = document.createElement('canvas');
+        canvas.width = 1280;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+
+        let coverImg = null;
+        if (currentMusicCoverUrl) {
+          coverImg = new Image();
+          coverImg.crossOrigin = 'anonymous';
+          coverImg.src = `/api/tts?proxyUrl=${encodeURIComponent(currentMusicCoverUrl)}`;
+          await new Promise((r) => { coverImg.onload = r; coverImg.onerror = r; });
+        }
+
+        const audioEl = new Audio(`/api/tts?proxyUrl=${encodeURIComponent(currentAudioUrl)}`);
+        audioEl.crossOrigin = 'anonymous';
+        await new Promise((resolve, reject) => {
+          audioEl.onloadedmetadata = resolve;
+          audioEl.onerror = () => reject(new Error('Gagal memuat audio MP3.'));
+        });
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const srcNode = audioCtx.createMediaElementSource(audioEl);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        const dest = audioCtx.createMediaStreamDestination();
+        srcNode.connect(analyser);
+        analyser.connect(dest);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        const stream = new MediaStream([
+          ...canvas.captureStream(30).getVideoTracks(),
+          ...dest.stream.getAudioTracks(),
+        ]);
+
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+        recorder.start();
+        await audioEl.play();
+
+        let running = true;
+        audioEl.onended = () => { running = false; };
+
+        const renderFrame = () => {
+          if (!running) return;
+          const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+          grad.addColorStop(0, '#131836');
+          grad.addColorStop(1, '#2D266B');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1280, 720);
+
+          if (coverImg && coverImg.complete && coverImg.naturalWidth > 0) {
+            ctx.drawImage(coverImg, 120, 160, 360, 360);
+          } else {
+            ctx.fillStyle = '#584CF4';
+            ctx.fillRect(120, 160, 360, 360);
+          }
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 44px sans-serif';
+          ctx.fillText(title.slice(0, 28), 530, 260);
+          ctx.fillStyle = '#A5B4FC';
+          ctx.font = '24px sans-serif';
+          ctx.fillText('GALAXORA AI Music Studio • YouTube Edition', 530, 310);
+
+          analyser.getByteFrequencyData(dataArray);
+          for (let i = 0; i < 24; i++) {
+            const barH = Math.max(12, (dataArray[i] / 255) * 140);
+            ctx.fillStyle = '#8677FA';
+            ctx.fillRect(530 + i * 26, 520 - barH, 16, barH);
+          }
+          requestAnimationFrame(renderFrame);
+        };
+        renderFrame();
+
+        await new Promise((r) => {
+          const checkEnd = setInterval(() => {
+            if (!running || audioEl.ended) {
+              clearInterval(checkEnd);
+              r();
+            }
+          }, 500);
+        });
+
+        recorder.stop();
+        await new Promise((r) => { recorder.onstop = r; });
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `GALAXORA_YouTube_Music_${Date.now()}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Video Musik YouTube Tersimpan!');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Simpan Video Musik (YouTube 16:9)';
       }
     }
 
@@ -975,18 +1332,17 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           storyboardBase64 = canvas.toDataURL('image/jpeg', 0.85);
 
           document.getElementById('storyboardPreviewImg').src = storyboardBase64;
           document.getElementById('storyboardPreviewImg').classList.remove('hidden');
           document.getElementById('storyboardDefaultIcon').classList.add('hidden');
           document.getElementById('storyboardFileName').textContent = file.name;
-          document.getElementById('storyboardFileHint').textContent = 'Siap dianimasikan menjadi video MP4';
+          document.getElementById('storyboardFileHint').textContent = 'Siap dianimasikan menjadi video';
           document.getElementById('storyboardBadge').classList.remove('hidden');
           document.getElementById('btnRemoveStoryboard').classList.remove('hidden');
-          showToast('Foto storyboard terpasang');
+          showToast('Foto karakter terpasang');
         };
         img.src = e.target.result;
       };
@@ -999,13 +1355,13 @@
       document.getElementById('storyboardFileInput').value = '';
       document.getElementById('storyboardPreviewImg').classList.add('hidden');
       document.getElementById('storyboardDefaultIcon').classList.remove('hidden');
-      document.getElementById('storyboardFileName').textContent = 'Unggah Foto Storyboard / Karakter';
-      document.getElementById('storyboardFileHint').textContent = 'Ketuk untuk pilih gambar JPG/PNG/WEBP';
+      document.getElementById('storyboardFileName').textContent = 'Unggah Foto Karakter / Adegan';
+      document.getElementById('storyboardFileHint').textContent = 'JPG/PNG/WEBP untuk dianimasikan';
       document.getElementById('storyboardBadge').classList.add('hidden');
       document.getElementById('btnRemoveStoryboard').classList.add('hidden');
     }
 
-    // VIDEO RENDER (POLLING HINGGA 5 MENIT)
+    // RENDER VIDEO ANIMASI + SUARA DIALOG
     function selectStyle(style, btn) {
       selectedStyle = style;
       document.querySelectorAll('.style-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
@@ -1020,36 +1376,55 @@
 
     function enhancePrompt() {
       const box = document.getElementById('promptInput');
-      const base = box.value.trim() || (storyboardBase64 ? 'Animate this storyboard scene smoothly' : '');
+      const base = box.value.trim() || (storyboardBase64 ? 'Animate this character talking expressively' : '');
       if (!base) {
-        showToast('Isi naskah atau unggah foto dulu');
+        showToast('Isi naskah gerakan dulu');
         return;
       }
-      box.value = `${base}, ${selectedStyle}, smooth cinematic camera, ultra detailed 60fps`;
-      showToast('Prompt video diperkaya');
+      box.value = `${base}, ${selectedStyle}, expressive lip and facial movement, smooth camera, 60fps`;
+      showToast('Prompt animasi diperkaya');
+    }
+
+    function showVideoResultInStudio(videoUrl, titleLabel) {
+      currentVideoUrl = videoUrl;
+      const player = document.getElementById('videoPlayer');
+      document.getElementById('videoPlaceholder').classList.add('hidden');
+      player.src = videoUrl;
+      player.classList.remove('hidden');
+      document.getElementById('videoActionButtons').classList.remove('hidden');
+      bindSynchronizedPlayback();
+      player.play().catch(() => {});
+      saveToGallery('video', titleLabel, videoUrl);
     }
 
     async function startVideoRender() {
       const rawPrompt = document.getElementById('promptInput').value.trim();
+      const voiceScript = document.getElementById('voiceScriptInput').value.trim();
       const endpoint = document.getElementById('serverUrlInput').value.trim();
       const userKey = document.getElementById('byokInput').value.trim();
       const btn = document.getElementById('btnRender');
       const btnText = document.getElementById('btnRenderText');
 
       if (!rawPrompt && !storyboardBase64) {
-        showToast('Isi naskah adegan atau unggah foto storyboard');
+        showToast('Isi naskah gerakan atau unggah foto karakter');
         return;
       }
 
       const finalPrompt = rawPrompt
         ? `${rawPrompt}, ${selectedStyle}`
-        : `Animate this storyboard scene smoothly with natural character movement, ${selectedStyle}`;
+        : `Animate this character speaking naturally with expressive motion, ${selectedStyle}`;
 
       btn.disabled = true;
-      btnText.textContent = storyboardBase64 ? 'Memproses Storyboard...' : 'Merender Video...';
-      showToast(storyboardBase64 ? 'Mengunggah storyboard ke AI...' : 'Mengirim video ke Kie.ai...', true);
+      btnText.textContent = 'Merender Animasi & Suara...';
+      showToast('Menyiapkan visual & suara karakter...', true);
 
       try {
+        if (voiceScript) {
+          currentVoiceUrl = await buildVoiceoverUrl(voiceScript);
+        } else {
+          currentVoiceUrl = '';
+        }
+
         const firstRes = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1067,12 +1442,6 @@
         const taskId = firstData.taskId;
 
         if (!finalUrl && taskId) {
-          localStorage.setItem('galaxora_last_video_task', JSON.stringify({
-            taskId,
-            prompt: rawPrompt || 'Video Storyboard AI',
-            endpoint
-          }));
-
           for (let i = 1; i <= 60; i++) {
             await new Promise((r) => setTimeout(r, 5000));
             const pollRes = await fetch(endpoint, {
@@ -1084,38 +1453,61 @@
             if (!pollRes.ok) throw new Error(pollData?.error || 'Render gagal.');
             if (pollData.success && (pollData.videoUrl || pollData.url)) {
               finalUrl = pollData.videoUrl || pollData.url;
-              localStorage.removeItem('galaxora_last_video_task');
               break;
             }
-            const labelStatus = pollData.status === 'queuing' ? 'Antre di server' : 'Merender video';
+            const labelStatus = pollData.status === 'queuing' ? 'Antre di server' : 'Merender animasi';
             showToast(`${labelStatus}... (${i * 5} dtk)`, true);
           }
         }
 
         if (!finalUrl) {
-          throw new Error('Masih diproses di server Kie.ai. Cek tab Riwayat Kie.ai beberapa saat lagi.');
+          throw new Error('Masih diproses di server. Coba Impor ID beberapa saat lagi.');
         }
 
-        currentVideoUrl = finalUrl;
-        const player = document.getElementById('videoPlayer');
-        document.getElementById('videoPlaceholder').classList.add('hidden');
-        player.src = finalUrl;
-        player.classList.remove('hidden');
-        document.getElementById('btnDownloadVideo').classList.remove('hidden');
-
-        const titleLabel = rawPrompt || 'Video Storyboard AI';
-        saveToGallery('video', titleLabel, finalUrl);
-        showToast('Video MP4 Selesai!');
+        const titleLabel = voiceScript ? voiceScript.slice(0, 36) : (rawPrompt || 'Animasi AI');
+        showVideoResultInStudio(finalUrl, titleLabel);
+        showToast('Animasi Bersuara Selesai!');
 
         if ('Notification' in window && Notification.permission === 'granted') {
           const reg = await navigator.serviceWorker.ready;
-          reg.showNotification('Video GALAXORA Selesai!', { body: titleLabel.slice(0, 50) });
+          reg.showNotification('Animasi GALAXORA Selesai!', { body: titleLabel });
         }
       } catch (err) {
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        btnText.textContent = 'Render Video AI MP4';
+        btnText.textContent = 'Buat Animasi Bersuara';
+      }
+    }
+
+    // IMPOR VIDEO DARI ID TUGAS KIE.AI
+    async function importKieTaskById() {
+      const taskId = document.getElementById('importTaskIdInput').value.trim();
+      const endpoint = document.getElementById('serverUrlInput').value.trim();
+      if (!taskId) {
+        showToast('Tempel ID Tugas Kie.ai terlebih dahulu');
+        return;
+      }
+
+      try {
+        showToast('Mengambil video dari Kie.ai...', true);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ taskId })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Gagal mengambil tugas.');
+        if (!data.success || !data.videoUrl) {
+          throw new Error('Video masih diproses atau ID tidak ditemukan.');
+        }
+
+        closeSheet('importTaskSheet');
+        switchTab('studio');
+        showVideoResultInStudio(data.videoUrl, `Kie.ai (${taskId.slice(0, 8)})`);
+        showToast('Video berhasil diimpor ke GALAXORA!');
+      } catch (err) {
+        showToast(err.message);
       }
     }
 
@@ -1177,6 +1569,7 @@
         if (!firstRes.ok) throw new Error(firstData?.error || 'Gagal memulai generate musik.');
 
         let finalAudioUrl = firstData.audioUrl;
+        let coverUrl = firstData.imageUrl || '';
         let trackTitle = firstData.title || rawPrompt.slice(0, 36);
         const taskId = firstData.taskId;
 
@@ -1193,6 +1586,7 @@
             if (!pollRes.ok) throw new Error(pollData?.error || 'Generate musik gagal.');
             if (pollData.success && pollData.audioUrl) {
               finalAudioUrl = pollData.audioUrl;
+              coverUrl = pollData.imageUrl || '';
               trackTitle = pollData.title || trackTitle;
               break;
             }
@@ -1202,16 +1596,23 @@
         if (!finalAudioUrl) throw new Error('Waktu tunggu habis.');
 
         currentAudioUrl = finalAudioUrl;
+        currentMusicCoverUrl = coverUrl;
         const audioEl = document.getElementById('audioPlayer');
         audioEl.src = finalAudioUrl;
         audioEl.play().catch(() => {});
 
+        if (coverUrl) {
+          document.getElementById('musicCoverImg').src = coverUrl;
+          document.getElementById('musicCoverImg').classList.remove('hidden');
+          document.getElementById('musicCoverIcon').classList.add('hidden');
+        }
+
         document.getElementById('musicTrackTitle').textContent = trackTitle;
-        document.getElementById('musicTrackSub').textContent = isMusicInstrumental ? 'Instrumental • MP3' : 'Vocal Track • MP3';
-        document.getElementById('btnDownloadAudio').classList.remove('hidden');
+        document.getElementById('musicTrackSub').textContent = isMusicInstrumental ? 'Instrumental • Siap MP3 & YouTube' : 'Vocal Track • Siap MP3 & YouTube';
+        document.getElementById('musicDownloadActions').classList.remove('hidden');
 
         saveToGallery('music', trackTitle, finalAudioUrl);
-        showToast('Musik AI MP3 Selesai!');
+        showToast('Musik AI Selesai!');
 
         if ('Notification' in window && Notification.permission === 'granted') {
           const reg = await navigator.serviceWorker.ready;
@@ -1221,7 +1622,7 @@
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        btnText.textContent = 'Buat Musik AI MP3';
+        btnText.textContent = 'Buat Musik AI (MP3 & YouTube)';
       }
     }
 
@@ -1229,7 +1630,7 @@
     function saveToGallery(type, title, url) {
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
       list.unshift({ type, prompt: title, url, time: new Date().toLocaleTimeString('id-ID') });
-      localStorage.setItem('galaxora_gallery', JSON.stringify(list.slice(0, 25)));
+      localStorage.setItem('galaxora_gallery', JSON.stringify(list.slice(0, 30)));
     }
 
     function renderHomeProjects() {
@@ -1248,7 +1649,7 @@
               <p class="text-[11.5px] text-muted">${item.type === 'music' ? 'MP3 Audio' : 'MP4 Video'} • ${item.time}</p>
             </div>
           </a>
-          <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="pillow-white p-2.5 text-[#584CF4] shrink-0" title="Simpan ke Galeri">
+          <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="pillow-white p-2.5 text-[#584CF4] shrink-0" title="Simpan">
             <i data-lucide="download" class="w-4 h-4"></i>
           </button>
         </div>
@@ -1260,7 +1661,7 @@
       const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]');
       const box = document.getElementById('galleryList');
       if (!list.length) {
-        box.innerHTML = '<div class="md:col-span-2 pillow-white p-6 text-center text-xs text-muted">Belum ada video MP4 atau musik MP3 yang dibuat.</div>';
+        box.innerHTML = '<div class="md:col-span-2 pillow-white p-6 text-center text-xs text-muted">Belum ada video atau musik yang dibuat. Ketuk "+ Impor ID Kie.ai" untuk mengambil video lama.</div>';
         return;
       }
       box.innerHTML = list.map((item) => `
@@ -1276,7 +1677,7 @@
           </a>
           <div class="flex items-center gap-1.5 shrink-0">
             <a href="${item.url}" target="_blank" class="px-3 py-1.5 rounded-full bg-indigo-500/15 text-[#584CF4] text-xs font-bold">Putar</a>
-            <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="p-2 rounded-full bg-emerald-500/15 text-emerald-600" title="Simpan ke Galeri">
+            <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="p-2 rounded-full bg-emerald-500/15 text-emerald-600" title="Simpan">
               <i data-lucide="download" class="w-4 h-4"></i>
             </button>
           </div>
