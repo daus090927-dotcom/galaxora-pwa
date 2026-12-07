@@ -1,4 +1,35 @@
 // api/generate-music.js
+async function generateWithHuggingFace(hfToken, promptText) {
+  const endpoint = 'https://router.huggingface.co/hf-inference/models/facebook/musicgen-small';
+  const fetchAudio = () =>
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${hfToken.trim()}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ inputs: promptText }),
+    });
+
+  let hfRes = await fetchAudio();
+
+  // Jika model Hugging Face baru bangun (cold start 503), tunggu 6 detik lalu coba ulang
+  if (hfRes.status === 503) {
+    await new Promise((r) => setTimeout(r, 6000));
+    hfRes = await fetchAudio();
+  }
+
+  if (!hfRes.ok) {
+    const errText = await hfRes.text();
+    throw new Error(`Hugging Face sibuk (${hfRes.status}): ${errText.slice(0, 120)}`);
+  }
+
+  const contentType = hfRes.headers.get('content-type') || 'audio/wav';
+  const arrayBuf = await hfRes.arrayBuffer();
+  const base64Audio = Buffer.from(arrayBuf).toString('base64');
+  return `data:${contentType};base64,${base64Audio}`;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -19,7 +50,7 @@ export default async function handler(req, res) {
       taskId,
     } = req.body || {};
 
-    // JALUR 1: BYOK fal.ai
+    // JALUR 1: BYOK fal.ai (API Key pribadi pengguna)
     if (userFalKey && userFalKey.trim()) {
       const falRes = await fetch('https://fal.run/fal-ai/ace-step', {
         method: 'POST',
@@ -43,15 +74,31 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         audioUrl,
-        title: (prompt || 'Galaxora Track').slice(0, 36),
+        title: (prompt || 'Galaxora AI Track').slice(0, 36),
       });
     }
 
-    // JALUR 2: SERVER KIE.AI (SUNO AI)
+    const cleanPrompt = (prompt || '').trim();
+    const hfToken = process.env.HF_TOKEN;
     const kieApiKey = process.env.KIE_API_KEY;
+
+    // JALUR 2: HUGGING FACE GRATIS (Otomatis untuk Mode Instrumental atau jika tanpa Kie.ai)
+    if (!taskId && hfToken && (Boolean(instrumental) || !kieApiKey)) {
+      if (!cleanPrompt) {
+        return res.status(400).json({ error: 'Isi tema atau ide lagu terlebih dahulu.' });
+      }
+      const audioUrl = await generateWithHuggingFace(hfToken, `${cleanPrompt}, ${genre}`);
+      return res.status(200).json({
+        success: true,
+        audioUrl,
+        title: cleanPrompt.slice(0, 36),
+      });
+    }
+
+    // JALUR 3: KIE.AI (SUNO V4 - Lagu Bervokal + Sampul Album)
     if (!kieApiKey) {
       return res.status(500).json({
-        error: 'KIE_API_KEY belum diatur di Environment Variables Vercel.',
+        error: 'Isi HF_TOKEN (gratis) atau KIE_API_KEY di Environment Variables Vercel.',
       });
     }
 
@@ -98,7 +145,6 @@ export default async function handler(req, res) {
       });
     }
 
-    const cleanPrompt = (prompt || '').trim();
     if (!cleanPrompt) {
       return res.status(400).json({ error: 'Isi tema atau ide lagu terlebih dahulu.' });
     }
@@ -122,8 +168,18 @@ export default async function handler(req, res) {
     const createJson = await createRes.json();
 
     if (!createRes.ok || createJson?.code !== 200 || !createJson?.data?.taskId) {
+      const msg = createJson?.msg || createJson?.message || '';
+      // Cadangan otomatis ke Hugging Face Gratis jika kredit Kie.ai habis
+      if (hfToken && /credit|balance|insufficient|quota/i.test(msg)) {
+        const fallbackAudio = await generateWithHuggingFace(hfToken, `${cleanPrompt}, ${genre}`);
+        return res.status(200).json({
+          success: true,
+          audioUrl: fallbackAudio,
+          title: cleanPrompt.slice(0, 36),
+        });
+      }
       return res.status(createRes.status || 400).json({
-        error: createJson?.msg || createJson?.message || 'Gagal memulai pembuatan musik AI.',
+        error: msg || 'Gagal memulai pembuatan musik AI.',
       });
     }
 
