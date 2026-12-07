@@ -885,6 +885,7 @@
     let storyboardBase64 = '';
     let currentVideoUrl = '';
     let currentVoiceUrl = '';
+    let lastVoiceScript = '';
     let recordedMicUrl = '';
     let micRecorder = null;
     let isRecordingMic = false;
@@ -896,14 +897,14 @@
     let deferredPrompt = null;
 
     const VOICE_PROFILES = {
-      male_hero: { mode: 'ai', role: 'male_hero', rate: 1.04, shiftPitch: false },
-      male_villain: { mode: 'ai', role: 'male_villain', rate: 0.9, shiftPitch: true },
-      male_comic: { mode: 'ai', role: 'male_comic', rate: 1.16, shiftPitch: false },
-      female_cheer: { mode: 'ai', role: 'female_cheer', rate: 1.08, shiftPitch: false },
-      female_calm: { mode: 'ai', role: 'female_calm', rate: 0.96, shiftPitch: false },
+      male_hero: { mode: 'ai', role: 'male_hero', rate: 1.03, shiftPitch: false },
+      male_villain: { mode: 'ai', role: 'male_villain', rate: 0.94, shiftPitch: true },
+      male_comic: { mode: 'ai', role: 'male_comic', rate: 1.12, shiftPitch: false },
+      female_cheer: { mode: 'ai', role: 'female_cheer', rate: 1.05, shiftPitch: false },
+      female_calm: { mode: 'ai', role: 'female_calm', rate: 0.98, shiftPitch: false },
       mic_raw: { mode: 'mic', rate: 1.0, shiftPitch: false },
-      mic_deep: { mode: 'mic', rate: 0.84, shiftPitch: true },
-      mic_anime: { mode: 'mic', rate: 1.18, shiftPitch: true },
+      mic_deep: { mode: 'mic', rate: 0.92, shiftPitch: true },
+      mic_anime: { mode: 'mic', rate: 1.06, shiftPitch: true },
     };
 
     function initAuthSession() {
@@ -982,7 +983,7 @@
       document.getElementById('toastMessage').textContent = msg;
       toast.classList.remove('hidden');
       if (!sticky) {
-        setTimeout(() => toast.classList.add('hidden'), 3400);
+        setTimeout(() => toast.classList.add('hidden'), 3600);
       }
     }
 
@@ -1045,8 +1046,9 @@
       localStorage.setItem('galaxora_music_server', document.getElementById('musicServerUrlInput').value.trim());
       localStorage.setItem('galaxora_eleven_byok', document.getElementById('elevenByokInput').value.trim());
       localStorage.setItem('galaxora_byok', document.getElementById('byokInput').value.trim());
+      currentVoiceUrl = '';
       closeSheet('serverSheet');
-      showToast('Konfigurasi server tersimpan');
+      showToast('Konfigurasi server & suara tersimpan');
     }
 
     async function enablePushNotifications() {
@@ -1088,7 +1090,6 @@
       }
     }
 
-    // GENERATOR EFEK SUARA ANIME (SFX) VIA WEB AUDIO API (BEBAS CORS & LANGSUNG TERGABUNG KE VIDEO)
     function playAnimeSfx(sfxType, audioCtx, destinationNode, durationSec = 5.5) {
       if (!sfxType || sfxType === 'none') return;
       const now = audioCtx.currentTime;
@@ -1097,9 +1098,7 @@
         const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
         const noise = audioCtx.createBufferSource();
         noise.buffer = buffer;
 
@@ -1112,7 +1111,7 @@
 
         const gain = audioCtx.createGain();
         gain.gain.setValueAtTime(0.01, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.8);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.8);
         gain.gain.linearRampToValueAtTime(0.01, now + durationSec);
 
         noise.connect(filter);
@@ -1126,10 +1125,8 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(140, now);
         osc.frequency.exponentialRampToValueAtTime(34, now + 1.8);
-
         gain.gain.setValueAtTime(0.55, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
-
         osc.connect(gain);
         gain.connect(destinationNode);
         osc.start(now);
@@ -1143,27 +1140,22 @@
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(195, t);
           osc.frequency.exponentialRampToValueAtTime(38, t + 0.28);
-
           gain.gain.setValueAtTime(0.65, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-
           osc.connect(gain);
           gain.connect(destinationNode);
           osc.start(t);
           osc.stop(t + 0.32);
         });
       } else if (sfxType === 'sparkle') {
-        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
-        notes.forEach((freq, i) => {
+        [1046.5, 1318.5, 1567.98, 2093.0].forEach((freq, i) => {
           const t = now + i * 0.09;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t);
-
           gain.gain.setValueAtTime(0.22, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-
           osc.connect(gain);
           gain.connect(destinationNode);
           osc.start(t);
@@ -1185,10 +1177,12 @@
 
     function syncLiveSubtitleText() {
       const text = document.getElementById('voiceScriptInput').value.trim();
+      if (text) lastVoiceScript = text;
+      const activeText = text || lastVoiceScript;
       const overlay = document.getElementById('liveSubtitleOverlay');
       const label = document.getElementById('liveSubtitleText');
-      if (text && currentVideoUrl) {
-        label.textContent = text;
+      if (activeText && currentVideoUrl) {
+        label.textContent = activeText;
         overlay.classList.remove('hidden');
       } else {
         overlay.classList.add('hidden');
@@ -1219,7 +1213,7 @@
           currentVoiceUrl = recordedMicUrl;
           const sel = document.getElementById('voiceCharacterSelect');
           if (!sel.value.startsWith('mic_')) {
-            sel.value = 'mic_raw';
+            sel.value = 'mic_anime';
           }
           showToast('Rekaman suara karakter siap!');
         };
@@ -1252,11 +1246,12 @@
         if (!recordedMicUrl) {
           throw new Error('Klik tombol "Rekam Mic" dulu untuk merekam suaramu.');
         }
-        return { url: recordedMicUrl, rate: profile.rate, shiftPitch: profile.shiftPitch };
+        return { url: recordedMicUrl, rate: profile.rate, shiftPitch: profile.shiftPitch, engine: 'mic-recording' };
       }
 
       const script = document.getElementById('voiceScriptInput').value.trim();
-      if (!script) return { url: '', rate: 1.0, shiftPitch: false };
+      if (!script) return { url: '', rate: 1.0, shiftPitch: false, engine: 'none' };
+      lastVoiceScript = script;
 
       const userElevenKey = document.getElementById('elevenByokInput').value.trim();
       const query = new URLSearchParams({
@@ -1268,16 +1263,17 @@
 
       const res = await fetch(`/api/tts?${query.toString()}`);
       if (!res.ok) throw new Error('Gagal membuat suara karakter AI.');
+      const engine = res.headers.get('X-Voice-Engine') || 'unknown';
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       currentVoiceUrl = url;
-      return { url, rate: profile.rate, shiftPitch: profile.shiftPitch };
+      return { url, rate: profile.rate, shiftPitch: profile.shiftPitch, engine };
     }
 
     async function previewVoiceOnly() {
       try {
         showToast('Menyiapkan suara karakter...', true);
-        const { url, rate, shiftPitch } = await prepareCharacterVoiceUrl();
+        const { url, rate, shiftPitch, engine } = await prepareCharacterVoiceUrl();
         if (!url) {
           showToast('Tulis kalimat dialog atau rekam mic dulu');
           return;
@@ -1287,7 +1283,12 @@
         voiceEl.preservesPitch = !shiftPitch;
         voiceEl.playbackRate = rate;
         await voiceEl.play();
-        showToast('Memutar suara karakter');
+
+        if (engine === 'google-fallback') {
+          showToast('⚠️ Kunci ElevenLabs/HF kosong: masih memakai cadangan Google. Isi API Key atau gunakan Rekam Mic.');
+        } else {
+          showToast(`Memutar suara (${engine})`);
+        }
       } catch (err) {
         showToast(err.message);
       }
@@ -1367,7 +1368,6 @@
       ctx.restore();
     }
 
-    // GABUNGKAN VIDEO + SUARA KARAKTER + SFX ANIME + BGM + SUBTITEL ANIME
     async function exportVideoWithAudio() {
       if (!currentVideoUrl) return;
       const btn = document.getElementById('btnExportMergedVideo');
@@ -1377,7 +1377,7 @@
       showToast('Menggabungkan animasi, suara, SFX & subtitel...', true);
 
       try {
-        const script = document.getElementById('voiceScriptInput').value.trim();
+        const script = document.getElementById('voiceScriptInput').value.trim() || lastVoiceScript;
         const profileKey = document.getElementById('voiceCharacterSelect').value;
         const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.male_hero;
 
