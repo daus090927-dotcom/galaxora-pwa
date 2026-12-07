@@ -4,10 +4,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
+  if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method tidak diizinkan. Gunakan POST.' });
   }
@@ -21,9 +18,7 @@ export default async function handler(req, res) {
       taskId,
     } = req.body || {};
 
-    // =========================================================================
-    // JALUR 1: BYOK (Jika pengguna mengisi Personal API Key fal.ai sendiri)
-    // =========================================================================
+    // JALUR 1: BYOK fal.ai
     if (userFalKey && userFalKey.trim()) {
       const finalPrompt = (prompt || '').trim() || 'Animate this storyboard scene smoothly with cinematic motion';
       const hasImage = Boolean(storyboardImage && storyboardImage.trim());
@@ -58,9 +53,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // =========================================================================
-    // JALUR 2: SERVER KIE.AI (Text-to-Video & Storyboard Image-to-Video)
-    // =========================================================================
+    // JALUR 2: SERVER KIE.AI
     const kieApiKey = process.env.KIE_API_KEY;
     if (!kieApiKey) {
       return res.status(500).json({
@@ -73,12 +66,9 @@ export default async function handler(req, res) {
       'Content-Type': 'application/json',
     };
 
-    // Fungsi bantuan upload foto storyboard base64 ke Kie.ai agar mendapat URL publik
     const uploadStoryboardToKie = async (imgData) => {
       if (!imgData) return null;
-      if (imgData.startsWith('http://') || imgData.startsWith('https://')) {
-        return imgData;
-      }
+      if (imgData.startsWith('http://') || imgData.startsWith('https://')) return imgData;
 
       const uploadRes = await fetch('https://kieai.redpandaai.co/api/file-base64-upload', {
         method: 'POST',
@@ -112,8 +102,8 @@ export default async function handler(req, res) {
       const info = statusJson?.data || {};
       const state = (info.state || info.status || '').toLowerCase();
 
-      if (state === 'success' || state === 'completed') {
-        let resultObj = info.resultJson;
+      if (state === 'success' || state === 'completed' || state === 'succeed') {
+        let resultObj = info.resultJson || info.response || {};
         if (typeof resultObj === 'string') {
           try {
             resultObj = JSON.parse(resultObj);
@@ -124,6 +114,7 @@ export default async function handler(req, res) {
         const videoUrl =
           resultObj?.resultUrls?.[0] ||
           resultObj?.videoUrl ||
+          resultObj?.video_url ||
           resultObj?.url ||
           info?.videoUrl;
 
@@ -140,15 +131,13 @@ export default async function handler(req, res) {
         };
       }
 
-      return { done: false };
+      return { done: false, rawState: state || 'processing' };
     };
 
-    // A. Polling status taskId
+    // A. Cek status taskId yang sudah berjalan
     if (taskId) {
       const check = await checkKieTaskStatus(taskId);
-      if (check.error) {
-        return res.status(500).json({ error: check.error });
-      }
+      if (check.error) return res.status(500).json({ error: check.error });
       if (check.done && check.videoUrl) {
         return res.status(200).json({
           success: true,
@@ -158,12 +147,12 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({
         success: false,
-        status: 'processing',
+        status: check.rawState,
         taskId,
       });
     }
 
-    // B. Permintaan render BARU (dengan atau tanpa foto storyboard)
+    // B. Buat tugas baru dan langsung kembalikan taskId ke browser
     const hasStoryboard = Boolean(storyboardImage && storyboardImage.trim());
     const cleanPrompt =
       (prompt || '').trim() ||
@@ -182,9 +171,7 @@ export default async function handler(req, res) {
 
     if (hasStoryboard) {
       const hostedStoryboardUrl = await uploadStoryboardToKie(storyboardImage.trim());
-      if (hostedStoryboardUrl) {
-        inputPayload.image_urls = [hostedStoryboardUrl];
-      }
+      if (hostedStoryboardUrl) inputPayload.image_urls = [hostedStoryboardUrl];
     }
 
     const createRes = await fetch('https://api.kie.ai/api/v1/jobs/createTask', {
@@ -204,27 +191,10 @@ export default async function handler(req, res) {
       });
     }
 
-    const newTaskId = createJson.data.taskId;
-
-    for (let i = 0; i < 7; i++) {
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      const check = await checkKieTaskStatus(newTaskId);
-      if (check.error) {
-        return res.status(500).json({ error: check.error });
-      }
-      if (check.done && check.videoUrl) {
-        return res.status(200).json({
-          success: true,
-          videoUrl: check.videoUrl,
-          taskId: newTaskId,
-        });
-      }
-    }
-
     return res.status(200).json({
       success: false,
-      status: 'processing',
-      taskId: newTaskId,
+      status: 'queuing',
+      taskId: createJson.data.taskId,
     });
   } catch (err) {
     return res.status(500).json({

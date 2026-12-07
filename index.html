@@ -1005,7 +1005,7 @@
       document.getElementById('btnRemoveStoryboard').classList.add('hidden');
     }
 
-    // VIDEO RENDER
+    // VIDEO RENDER (POLLING HINGGA 5 MENIT)
     function selectStyle(style, btn) {
       selectedStyle = style;
       document.querySelectorAll('.style-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
@@ -1067,8 +1067,13 @@
         const taskId = firstData.taskId;
 
         if (!finalUrl && taskId) {
-          for (let i = 1; i <= 24; i++) {
-            showToast(`Merender video... (${i * 5} dtk)`, true);
+          localStorage.setItem('galaxora_last_video_task', JSON.stringify({
+            taskId,
+            prompt: rawPrompt || 'Video Storyboard AI',
+            endpoint
+          }));
+
+          for (let i = 1; i <= 60; i++) {
             await new Promise((r) => setTimeout(r, 5000));
             const pollRes = await fetch(endpoint, {
               method: 'POST',
@@ -1079,12 +1084,17 @@
             if (!pollRes.ok) throw new Error(pollData?.error || 'Render gagal.');
             if (pollData.success && (pollData.videoUrl || pollData.url)) {
               finalUrl = pollData.videoUrl || pollData.url;
+              localStorage.removeItem('galaxora_last_video_task');
               break;
             }
+            const labelStatus = pollData.status === 'queuing' ? 'Antre di server' : 'Merender video';
+            showToast(`${labelStatus}... (${i * 5} dtk)`, true);
           }
         }
 
-        if (!finalUrl) throw new Error('Waktu tunggu habis.');
+        if (!finalUrl) {
+          throw new Error('Masih diproses di server Kie.ai. Cek tab Riwayat Kie.ai beberapa saat lagi.');
+        }
 
         currentVideoUrl = finalUrl;
         const player = document.getElementById('videoPlayer');
@@ -1171,7 +1181,7 @@
         const taskId = firstData.taskId;
 
         if (!finalAudioUrl && taskId) {
-          for (let i = 1; i <= 24; i++) {
+          for (let i = 1; i <= 48; i++) {
             showToast(`Membuat musik... (${i * 5} dtk)`, true);
             await new Promise((r) => setTimeout(r, 5000));
             const pollRes = await fetch(endpoint, {
