@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Galaxora AI — Studio Video Animasi & Musik AI</title>
+  <title>Galaxora AI — Studio Video Animasi, Editor & Musik AI</title>
 
   <meta name="application-name" content="Galaxora AI" />
   <meta name="apple-mobile-web-app-title" content="Galaxora AI" />
@@ -12,22 +12,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#584CF4" />
 
-  <meta name="description" content="Galaxora AI adalah studio kreator all-in-one untuk membuat video animasi 3D & 2D bersuara bahasa Indonesia, animasi foto storyboard, dan musik AI siap upload YouTube." />
-  <meta name="keywords" content="Galaxora AI, buat video animasi AI, teks ke video AI, musik AI MP3, studio animasi bersuara, generator video YouTube, aplikasi AI PWA" />
+  <meta name="description" content="Galaxora AI adalah studio kreator all-in-one untuk membuat video animasi bersuara bahasa Indonesia, editor video timeline multi-klip, dan musik AI siap upload YouTube." />
+  <meta name="keywords" content="Galaxora AI, buat video animasi AI, editor video online, musik AI MP3, studio animasi bersuara, aplikasi AI PWA" />
   <meta name="author" content="daus" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://galaxora-pwa.vercel.app/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Galaxora AI" />
-  <meta property="og:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
-  <meta property="og:description" content="Bikin video animasi bersuara karakter Indonesia dan lagu musik YouTube langsung dari HP atau PC dalam satu aplikasi." />
+  <meta property="og:title" content="Galaxora AI — Studio Video Animasi, Editor & Musik AI" />
+  <meta property="og:description" content="Bikin video animasi bersuara, edit multi-klip & subtitel langsung di dalam satu aplikasi." />
   <meta property="og:url" content="https://galaxora-pwa.vercel.app/" />
   <meta property="og:locale" content="id_ID" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Galaxora AI — Studio Video Animasi & Musik AI" />
-  <meta name="twitter:description" content="Studio video animasi bersuara & musik AI siap upload YouTube oleh daus." />
 
   <link rel="manifest" href="/manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -185,7 +181,7 @@
       <div>
         <p class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Galaxora AI Studio</p>
         <h1 class="text-2xl font-extrabold mt-1" id="gateTitle">Welcome <span class="text-sky-400">Back</span></h1>
-        <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video bersuara, musik & notifikasi.</p>
+        <p class="text-xs text-slate-400 mt-1">Masuk sekali untuk mengaktifkan studio video bersuara, editor & musik.</p>
       </div>
 
       <div id="gateNameBox" class="hidden space-y-1">
@@ -224,7 +220,7 @@
   </div>
 
   <!-- WADAH UTAMA -->
-  <div class="app-window w-full max-w-[395px] md:max-w-[1060px] mx-auto min-h-screen md:min-h-[700px] md:rounded-[34px] md:flex md:overflow-hidden relative">
+  <div class="app-window w-full max-w-[395px] md:max-w-[1100px] mx-auto min-h-screen md:min-h-[720px] md:rounded-[34px] md:flex md:overflow-hidden relative">
 
     <div id="floatingToast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 pillow-white px-4 py-2 flex items-center gap-2 text-xs font-bold shadow-xl">
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
@@ -254,6 +250,11 @@
             <span>Studio Video AI</span>
           </button>
 
+          <button onclick="switchTab('editor')" id="side-editor" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
+            <i data-lucide="scissors" class="w-4 h-4"></i>
+            <span>Editor Video Pro</span>
+          </button>
+
           <button onclick="switchTab('music')" id="side-music" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
             <i data-lucide="music" class="w-4 h-4"></i>
             <span>Studio Musik AI</span>
@@ -262,11 +263,6 @@
           <button onclick="switchTab('gallery')" id="side-gallery" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
             <i data-lucide="folder-heart" class="w-4 h-4"></i>
             <span>Your Projects</span>
-          </button>
-
-          <button onclick="enablePushNotifications()" id="side-alerts" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span>Notifications</span>
           </button>
 
           <button onclick="switchTab('profile')" id="side-profile" class="side-nav-item w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-muted hover:opacity-90 transition">
@@ -299,7 +295,7 @@
 
         <div class="hidden md:block">
           <h1 class="text-2xl font-extrabold tracking-tight">Welcome back, <span id="pcUserName">Daus</span></h1>
-          <p class="text-xs text-muted mt-0.5">Galaxora AI Studio — video animasi bersuara, SFX & musik YouTube.</p>
+          <p class="text-xs text-muted mt-0.5">Galaxora AI Studio — video animasi bersuara, editor timeline & musik YouTube.</p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -321,18 +317,18 @@
         <div class="md:hidden">
           <p class="text-[17px] font-semibold tracking-tight opacity-85">Good morning,</p>
           <h1 class="text-[34px] leading-[1.12] font-extrabold tracking-tight mt-0.5" id="homeUserName">Daus</h1>
-          <p class="text-[13px] text-muted font-medium mt-1.5">Your next AI video & music is waiting.</p>
+          <p class="text-[13px] text-muted font-medium mt-1.5">Your next AI video, editor & music is waiting.</p>
         </div>
 
         <div class="space-y-6 md:grid md:grid-cols-12 md:gap-5 md:space-y-0 items-stretch">
-          <div onclick="switchTab('studio')" class="md:col-span-5 pillow-lavender px-5 py-4 flex items-center justify-between cursor-pointer">
+          <div onclick="switchTab('editor')" class="md:col-span-5 pillow-lavender px-5 py-4 flex items-center justify-between cursor-pointer">
             <div class="flex items-center gap-4">
               <div class="text-[#584CF4]">
-                <i data-lucide="calendar" class="w-9 h-9 stroke-[2.1]"></i>
+                <i data-lucide="scissors" class="w-9 h-9 stroke-[2.1]"></i>
               </div>
               <div>
-                <h2 class="text-[16px] font-extrabold leading-snug">Today</h2>
-                <p class="text-[13px] text-muted font-medium" id="homeTaskCount">Animasi Bersuara & Musik AI</p>
+                <h2 class="text-[16px] font-extrabold leading-snug">Editor Video Pro</h2>
+                <p class="text-[13px] text-muted font-medium" id="homeTaskCount">Potong, Sambung Klip, Filter & Teks</p>
               </div>
             </div>
             <i data-lucide="chevron-right" class="w-5 h-5 text-muted"></i>
@@ -348,18 +344,18 @@
                 <p class="text-[11.5px] font-semibold opacity-85">New video</p>
               </button>
 
+              <button onclick="switchTab('editor')" class="space-y-2">
+                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center text-[#584CF4]">
+                  <i data-lucide="scissors" class="w-6 h-6 md:w-5 md:h-5 stroke-[2.2]"></i>
+                </div>
+                <p class="text-[11.5px] font-semibold opacity-85">Edit video</p>
+              </button>
+
               <button onclick="switchTab('music')" class="space-y-2">
                 <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center text-[#584CF4]">
                   <i data-lucide="music" class="w-6 h-6 md:w-5 md:h-5 stroke-[2.2]"></i>
                 </div>
                 <p class="text-[11.5px] font-semibold opacity-85">New music</p>
-              </button>
-
-              <button onclick="switchTab('gallery')" class="space-y-2">
-                <div class="pillow-white aspect-square md:aspect-auto md:py-3.5 w-full flex items-center justify-center opacity-80">
-                  <i data-lucide="calendar" class="w-6 h-6 md:w-5 md:h-5 stroke-[2]"></i>
-                </div>
-                <p class="text-[11.5px] font-semibold opacity-85">Gallery</p>
               </button>
 
               <button onclick="openSheet('importTaskSheet')" class="space-y-2">
@@ -392,14 +388,14 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
             </div>
 
-            <div onclick="switchTab('music')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
+            <div onclick="switchTab('editor')" class="pillow-white p-3.5 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-3.5">
                 <div class="pastel-thumb w-11 h-11 bg-[#85C3FA] shrink-0 flex items-center justify-center text-white">
-                  <i data-lucide="music" class="w-5 h-5 stroke-[2.2]"></i>
+                  <i data-lucide="scissors" class="w-5 h-5 stroke-[2.2]"></i>
                 </div>
                 <div>
-                  <h4 class="text-[14px] font-bold">Musik MP3 & YouTube MP4</h4>
-                  <p class="text-[11.5px] text-muted">Visualizer Siap Upload</p>
+                  <h4 class="text-[14px] font-bold">Timeline Editor Bawaan</h4>
+                  <p class="text-[11.5px] text-muted">Sambung Klip, Filter & Teks</p>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
@@ -430,8 +426,8 @@
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
           <h2 class="text-base md:text-lg font-extrabold">Studio Video Animasi</h2>
-          <button onclick="switchTab('music')" class="pillow-white px-3.5 h-10 flex items-center gap-1.5 text-xs font-bold text-[#584CF4]">
-            <i data-lucide="music" class="w-3.5 h-3.5"></i> Studio Musik
+          <button onclick="switchTab('editor')" class="pillow-white px-3.5 h-10 flex items-center gap-1.5 text-xs font-bold text-[#584CF4]">
+            <i data-lucide="scissors" class="w-3.5 h-3.5"></i> Editor Pro
           </button>
         </div>
 
@@ -456,6 +452,11 @@
             </div>
 
             <div id="videoActionButtons" class="hidden space-y-2">
+              <button onclick="sendCurrentStudioVideoToEditor()" class="spring-btn w-full py-2.5 rounded-xl bg-amber-500/15 text-amber-700 text-xs font-extrabold flex items-center justify-center gap-1.5">
+                <i data-lucide="scissors" class="w-4 h-4"></i>
+                <span>Lanjut Edit di Timeline (Potong / Sambung / Filter)</span>
+              </button>
+
               <button id="btnExportMergedVideo" onclick="downloadOrExportMergedVideo()" class="spring-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md">
                 <i data-lucide="film" class="w-4 h-4"></i>
                 <span id="btnMergedText">Simpan Video + Suara + SFX + Subtitel</span>
@@ -525,7 +526,6 @@
               <textarea id="promptInput" rows="2" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Contoh: Close-up wajah anak SMA menatap tajam ke kamera saat senja, rambut tertiup angin, berbicara penuh semangat..."></textarea>
             </div>
 
-            <!-- DIALOG KARAKTER + EFEK SUARA ANIME (SFX) -->
             <div class="space-y-2 pt-1.5 border-t divider-line">
               <div class="flex items-center justify-between flex-wrap gap-1.5">
                 <label class="text-xs font-bold flex items-center gap-1.5">
@@ -578,6 +578,251 @@
             <button id="btnRender" onclick="startVideoRender()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
               <span id="btnRenderText">Buat Animasi Bersuara</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2C: EDITOR VIDEO PRO (ALA CAPCUT DI DALAM APLIKASI)
+           ========================================================= -->
+      <section id="tab-editor" class="hidden fade-in space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="md:hidden pillow-white w-10 h-10 flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-base md:text-lg font-extrabold flex items-center gap-2">
+            <span>Editor Video Pro</span>
+            <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-[#584CF4] font-bold">Multi-Klip</span>
+          </h2>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setEditorAspectRatio('16:9', this)" class="ed-ratio-btn pillow-white px-2.5 py-1.5 text-[11px] font-bold text-[#584CF4]">16:9</button>
+            <button onclick="setEditorAspectRatio('9:16', this)" class="ed-ratio-btn pillow-white px-2.5 py-1.5 text-[11px] font-semibold">9:16</button>
+            <button onclick="setEditorAspectRatio('1:1', this)" class="ed-ratio-btn pillow-white px-2.5 py-1.5 text-[11px] font-semibold">1:1</button>
+          </div>
+        </div>
+
+        <div class="space-y-4 md:grid md:grid-cols-12 md:gap-5 md:space-y-0 md:items-start">
+          <!-- KOLOM KIRI: LAYAR PRATINJAU & TIMELINE KLIP -->
+          <div class="md:col-span-6 pillow-white p-3.5 space-y-3">
+            <div class="relative w-full aspect-video max-h-[260px] md:max-h-[300px] rounded-[18px] bg-[#0F121D] overflow-hidden flex items-center justify-center">
+              <canvas id="editorCanvas" width="1280" height="720" class="w-full h-full object-contain"></canvas>
+              <video id="editorPreviewVideo" class="hidden" playsinline crossorigin="anonymous"></video>
+              <audio id="editorPreviewBgm" class="hidden" loop crossorigin="anonymous"></audio>
+
+              <div id="editorEmptyOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 text-white space-y-2 bg-[#141724]">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-500/25 flex items-center justify-center text-indigo-300">
+                  <i data-lucide="scissors" class="w-5 h-5"></i>
+                </div>
+                <p class="text-xs font-bold">Timeline Editor Masih Kosong</p>
+                <p class="text-[11px] text-slate-400">Tambah klip dari galeri atau unggah video MP4/WebM dari HP/PC untuk mulai mengedit.</p>
+              </div>
+            </div>
+
+            <!-- KONTROL PLAYBACK & SCRUBBER -->
+            <div class="flex items-center gap-3 px-1">
+              <button type="button" onclick="toggleEditorPlayback()" class="spring-btn w-9 h-9 rounded-full bg-[#584CF4] text-white flex items-center justify-center shrink-0 shadow">
+                <i id="editorPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+              </button>
+              <input id="editorTimeScrubber" type="range" min="0" max="100" value="0" step="0.1" oninput="scrubEditorTimeline(this.value)" class="flex-1 accent-[#584CF4] h-1.5 rounded-lg cursor-pointer" />
+              <span id="editorTimeLabel" class="text-[11px] font-bold text-muted tabular-nums shrink-0">00:00 / 00:00</span>
+            </div>
+
+            <!-- TRACK TIMELINE MULTI-KLIP (ALA CAPCUT) -->
+            <div class="space-y-2 pt-2 border-t divider-line">
+              <div class="flex items-center justify-between flex-wrap gap-1.5">
+                <span class="text-[11.5px] font-extrabold text-muted">Timeline Klip (<span id="editorClipCount">0</span>)</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="addLatestGalleryVideoToEditor()" class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-[#584CF4] text-[11px] font-bold">
+                    + Ambil dari Galeri
+                  </button>
+                  <button type="button" onclick="document.getElementById('editorUploadVideoInput').click()" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-bold">
+                    + Unggah Klip
+                  </button>
+                  <input type="file" id="editorUploadVideoInput" accept="video/*" multiple class="hidden" onchange="handleEditorVideoUpload(this)" />
+                </div>
+              </div>
+
+              <!-- BARIS KLIP VIDEO -->
+              <div id="editorTimelineTrack" class="flex items-center gap-2 overflow-x-auto pb-1.5 min-h-[58px]">
+                <div class="text-[11px] text-muted italic px-2">Belum ada klip di timeline...</div>
+              </div>
+
+              <!-- TRACK TEKS & AUDIO RINGKAS -->
+              <div class="grid grid-cols-2 gap-1.5 text-[10.5px]">
+                <div class="input-box rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 truncate">
+                  <i data-lucide="type" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                  <span id="trackTextPreview" class="truncate font-semibold text-muted">Teks: Kosong</span>
+                </div>
+                <div class="input-box rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 truncate">
+                  <i data-lucide="music" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+                  <span id="trackAudioPreview" class="truncate font-semibold text-muted">Audio: Asli + Tanpa BGM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PANEL ALAT EDIT (POTONG, FILTER, TEKS, AUDIO) -->
+          <div class="md:col-span-6 pillow-white p-4 space-y-3.5">
+            <!-- MENU TAB ALAT ALA CAPCUT -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="switchEditorTool('trim', this)" class="ed-tool-btn pillow-white py-2 px-1.5 text-center border-2 border-[#584CF4] text-[#584CF4]">
+                <i data-lucide="scissors" class="w-4 h-4 mx-auto mb-0.5"></i>
+                <p class="text-[10.5px] font-bold">Potong</p>
+              </button>
+              <button type="button" onclick="switchEditorTool('filter', this)" class="ed-tool-btn pillow-white py-2 px-1.5 text-center">
+                <i data-lucide="sparkles" class="w-4 h-4 mx-auto mb-0.5"></i>
+                <p class="text-[10.5px] font-bold">Filter</p>
+              </button>
+              <button type="button" onclick="switchEditorTool('text', this)" class="ed-tool-btn pillow-white py-2 px-1.5 text-center">
+                <i data-lucide="type" class="w-4 h-4 mx-auto mb-0.5"></i>
+                <p class="text-[10.5px] font-bold">Teks</p>
+              </button>
+              <button type="button" onclick="switchEditorTool('audio', this)" class="ed-tool-btn pillow-white py-2 px-1.5 text-center">
+                <i data-lucide="volume-2" class="w-4 h-4 mx-auto mb-0.5"></i>
+                <p class="text-[10.5px] font-bold">Audio</p>
+              </button>
+            </div>
+
+            <!-- ALAT 1: POTONG (TRIM), KECEPATAN & ZOOM -->
+            <div id="ed-panel-trim" class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Pengaturan Klip Terpilih</span>
+                <span id="edSelectedClipName" class="text-[11px] font-bold text-[#584CF4] truncate max-w-[160px]">Belum ada klip</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-muted">Mulai Detik (Trim Awal)</label>
+                  <input id="edTrimStart" type="number" min="0" step="0.1" value="0" onchange="updateActiveClipProps()" class="input-box w-full rounded-xl px-3 py-2 text-xs font-bold focus:outline-none" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-muted">Akhir Detik (Trim Akhir)</label>
+                  <input id="edTrimEnd" type="number" min="0.5" step="0.1" value="5" onchange="updateActiveClipProps()" class="input-box w-full rounded-xl px-3 py-2 text-xs font-bold focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span class="text-muted">Kecepatan Putar (Speed)</span>
+                  <span id="edSpeedLabel" class="text-[#584CF4]">1.0x Normal</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button type="button" onclick="setClipSpeed(0.5)" class="input-box py-1.5 rounded-lg text-[11px] font-bold">0.5x</button>
+                  <button type="button" onclick="setClipSpeed(0.75)" class="input-box py-1.5 rounded-lg text-[11px] font-bold">0.75x</button>
+                  <button type="button" onclick="setClipSpeed(1.0)" class="input-box py-1.5 rounded-lg text-[11px] font-bold text-[#584CF4]">1.0x</button>
+                  <button type="button" onclick="setClipSpeed(1.5)" class="input-box py-1.5 rounded-lg text-[11px] font-bold">1.5x</button>
+                  <button type="button" onclick="setClipSpeed(2.0)" class="input-box py-1.5 rounded-lg text-[11px] font-bold">2.0x</button>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span class="text-muted">Zoom Kamera (Close-Up)</span>
+                  <span id="edZoomLabel" class="text-[#584CF4]">100%</span>
+                </div>
+                <input id="edZoomRange" type="range" min="100" max="150" value="100" oninput="updateActiveClipProps()" class="w-full accent-[#584CF4]" />
+              </div>
+            </div>
+
+            <!-- ALAT 2: FILTER & WARNA ANIME -->
+            <div id="ed-panel-filter" class="hidden space-y-3">
+              <span class="text-xs font-extrabold block">Preset Warna & Nuansa Anime</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setClipFilter('none', 'Normal')" class="input-box p-2 rounded-xl text-[11px] font-bold">Normal</button>
+                <button type="button" onclick="setClipFilter('saturate(1.45) contrast(1.12)', 'Anime Vibrant')" class="input-box p-2 rounded-xl text-[11px] font-bold text-[#584CF4]">Anime Vibrant</button>
+                <button type="button" onclick="setClipFilter('sepia(0.35) saturate(1.4) brightness(1.05)', 'Senja Hangat')" class="input-box p-2 rounded-xl text-[11px] font-bold text-amber-600">Senja Hangat</button>
+                <button type="button" onclick="setClipFilter('brightness(0.82) contrast(1.28) hue-rotate(195deg)', 'Malam Dramatis')" class="input-box p-2 rounded-xl text-[11px] font-bold text-sky-600">Malam Gelap</button>
+                <button type="button" onclick="setClipFilter('grayscale(1) contrast(1.2)', 'Flashback B&W')" class="input-box p-2 rounded-xl text-[11px] font-bold">Flashback B&W</button>
+                <button type="button" onclick="setClipFilter('contrast(1.35) saturate(1.2)', 'Action Tajam')" class="input-box p-2 rounded-xl text-[11px] font-bold text-rose-500">Action Tajam</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-muted">Kecerahan (<span id="edBrightVal">100</span>%)</label>
+                  <input id="edBrightness" type="range" min="60" max="150" value="100" oninput="renderEditorPreviewFrame()" class="w-full accent-[#584CF4]" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-muted">Kontras (<span id="edContrastVal">100</span>%)</label>
+                  <input id="edContrast" type="range" min="60" max="160" value="100" oninput="renderEditorPreviewFrame()" class="w-full accent-[#584CF4]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ALAT 3: TEKS & SUBTITEL KUSTOM -->
+            <div id="ed-panel-text" class="hidden space-y-2.5">
+              <label class="text-xs font-extrabold block">Teks / Subtitel Layar</label>
+              <textarea id="edOverlayText" rows="2" oninput="updateEditorOverlayText()" class="input-box w-full rounded-2xl p-2.5 text-xs focus:outline-none" placeholder="Ketik teks subtitel atau judul adegan di sini..."></textarea>
+
+              <div class="grid grid-cols-3 gap-2">
+                <select id="edTextPosition" onchange="renderEditorPreviewFrame()" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="bottom">Posisi: Bawah</option>
+                  <option value="center">Posisi: Tengah</option>
+                  <option value="top">Posisi: Atas</option>
+                </select>
+
+                <select id="edTextColor" onchange="renderEditorPreviewFrame()" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="#FFFFFF">Warna: Putih</option>
+                  <option value="#FACC15">Warna: Kuning</option>
+                  <option value="#38BDF8">Warna: Cyan Neon</option>
+                  <option value="#F43F5E">Warna: Merah Aksi</option>
+                </select>
+
+                <select id="edTextSize" onchange="renderEditorPreviewFrame()" class="input-box rounded-xl px-2 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="0.036">Ukuran: Normal</option>
+                  <option value="0.052">Ukuran: Besar</option>
+                  <option value="0.026">Ukuran: Kecil</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ALAT 4: AUDIO MIXER, BGM & SFX -->
+            <div id="ed-panel-audio" class="hidden space-y-2.5">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span class="text-muted">Volume Suara Klip Asli</span>
+                  <span id="edOrigVolLabel" class="text-[#584CF4]">100%</span>
+                </div>
+                <input id="edOrigVolume" type="range" min="0" max="100" value="100" oninput="syncEditorAudioLabels()" class="w-full accent-[#584CF4]" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="edBgmSelect" onchange="syncEditorAudioLabels()" class="input-box rounded-xl px-2.5 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="">BGM: Tanpa Musik</option>
+                </select>
+
+                <button type="button" onclick="document.getElementById('edUploadBgmInput').click()" class="input-box rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#584CF4] truncate">
+                  + Unggah MP3 BGM
+                </button>
+                <input type="file" id="edUploadBgmInput" accept="audio/*" class="hidden" onchange="handleEditorBgmUpload(this)" />
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span class="text-muted">Volume Musik Latar (BGM)</span>
+                  <span id="edBgmVolLabel" class="text-[#584CF4]">30%</span>
+                </div>
+                <input id="edBgmVolume" type="range" min="0" max="100" value="30" oninput="syncEditorAudioLabels()" class="w-full accent-[#584CF4]" />
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select id="edSfxSelect" onchange="syncEditorAudioLabels()" class="input-box flex-1 rounded-xl px-2.5 py-2 text-[11px] font-bold focus:outline-none">
+                  <option value="none">SFX: Tanpa Efek</option>
+                  <option value="wind">SFX: Angin Senja</option>
+                  <option value="boom">SFX: Dramatic Boom</option>
+                  <option value="punch">SFX: Pukulan Aksi</option>
+                  <option value="sparkle">SFX: Komedi / Kejutan</option>
+                </select>
+                <button type="button" onclick="previewEditorSfx()" class="px-3 py-2 rounded-xl bg-indigo-500/15 text-[#584CF4] text-[11px] font-bold shrink-0">
+                  🔊 Tes
+                </button>
+              </div>
+            </div>
+
+            <!-- TOMBOL EXPORT HASIL EDIT -->
+            <button id="btnExportEditedVideo" onclick="exportEditedTimeline()" class="spring-btn w-full py-3.5 rounded-full bg-gradient-to-r from-[#7364F8] to-[#584CF4] text-white font-bold text-xs shadow-lg shadow-indigo-500/35 flex items-center justify-center gap-2">
+              <i data-lucide="film" class="w-4 h-4"></i>
+              <span id="btnExportEditedText">Export & Simpan Video Hasil Edit</span>
             </button>
           </div>
         </div>
@@ -763,7 +1008,7 @@
             <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
           </button>
 
-          <button onclick="alert('Galaxora AI Studio PWA (Animasi Bersuara, SFX & Musik YouTube) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
+          <button onclick="alert('Galaxora AI Studio PWA (Animasi Bersuara, Editor Timeline & Musik) • by. daus')" class="w-full py-3.5 px-1 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <i data-lucide="info" class="w-5 h-5 opacity-75"></i>
               <span class="text-sm font-semibold">About App</span>
@@ -791,14 +1036,14 @@
           <span class="text-[10.5px] font-bold">Home</span>
         </button>
 
-        <button onclick="switchTab('gallery')" id="nav-gallery" class="nav-item flex flex-col items-center gap-1 text-muted">
-          <i data-lucide="search" class="w-5 h-5 stroke-[2]"></i>
-          <span class="text-[10.5px] font-semibold">Search</span>
+        <button onclick="switchTab('editor')" id="nav-editor" class="nav-item flex flex-col items-center gap-1 text-muted">
+          <i data-lucide="scissors" class="w-5 h-5 stroke-[2]"></i>
+          <span class="text-[10.5px] font-semibold">Editor</span>
         </button>
 
-        <button onclick="enablePushNotifications()" id="nav-alerts" class="nav-item flex flex-col items-center gap-1 text-muted">
-          <i data-lucide="bell" class="w-5 h-5 stroke-[2]"></i>
-          <span class="text-[10.5px] font-semibold">Notifications</span>
+        <button onclick="switchTab('gallery')" id="nav-gallery" class="nav-item flex flex-col items-center gap-1 text-muted">
+          <i data-lucide="folder-heart" class="w-5 h-5 stroke-[2]"></i>
+          <span class="text-[10.5px] font-semibold">Gallery</span>
         </button>
 
         <button onclick="switchTab('profile')" id="nav-profile" class="nav-item flex flex-col items-center gap-1 text-muted">
@@ -902,6 +1147,14 @@
     let gateMode = 'login';
     let deferredPrompt = null;
 
+    // STATE EDITOR VIDEO PRO (ALA CAPCUT)
+    let editorClips = [];
+    let activeClipIndex = 0;
+    let editorAspect = '16:9';
+    let isEditorPlaying = false;
+    let editorRafId = null;
+    let editorCustomBgmUrl = '';
+
     const VOICE_PROFILES = {
       male_hero: { mode: 'ai', role: 'male_hero', rate: 1.02, shiftPitch: false },
       male_villain: { mode: 'ai', role: 'male_villain', rate: 0.9, shiftPitch: true },
@@ -994,7 +1247,10 @@
     }
 
     function switchTab(tabName) {
-      ['home', 'studio', 'music', 'gallery', 'profile'].forEach((t) => {
+      if (isEditorPlaying && tabName !== 'editor') {
+        stopEditorPlayback();
+      }
+      ['home', 'studio', 'editor', 'music', 'gallery', 'profile'].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
       });
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
@@ -1022,6 +1278,7 @@
       if (tabName === 'gallery') renderGalleryList();
       if (tabName === 'home') renderHomeProjects();
       if (tabName === 'studio') populateBgmSelector();
+      if (tabName === 'editor') populateEditorBgmSelector();
     }
 
     function openSheet(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -1334,14 +1591,14 @@
       };
     }
 
-    function drawAnimeSubtitleOnCanvas(ctx, text, width, height) {
+    function drawStyledTextOnCanvas(ctx, text, width, height, pos = 'bottom', color = '#FFFFFF', sizeRatio = 0.036) {
       const clean = (text || '').trim();
       if (!clean) return;
-      const fontSize = Math.max(22, Math.round(width * 0.036));
+      const fontSize = Math.max(22, Math.round(width * Number(sizeRatio)));
       ctx.save();
       ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
+      ctx.textBaseline = 'middle';
 
       const maxLineWidth = width * 0.86;
       const words = clean.split(/\s+/);
@@ -1360,20 +1617,27 @@
       if (currentLine) lines.push(currentLine);
 
       const lineHeight = fontSize * 1.28;
-      let y = height - Math.round(height * 0.06) - (lines.length - 1) * lineHeight;
+      const blockHeight = lines.length * lineHeight;
+      let startY;
+      if (pos === 'top') {
+        startY = Math.round(height * 0.1) + fontSize * 0.5;
+      } else if (pos === 'center') {
+        startY = height / 2 - blockHeight / 2 + fontSize * 0.5;
+      } else {
+        startY = height - Math.round(height * 0.08) - blockHeight + fontSize * 0.5;
+      }
 
       for (const line of lines) {
         ctx.lineWidth = Math.max(4, Math.round(fontSize * 0.16));
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.92)';
-        ctx.strokeText(line, width / 2, y);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(line, width / 2, y);
-        y += lineHeight;
+        ctx.strokeText(line, width / 2, startY);
+        ctx.fillStyle = color;
+        ctx.fillText(line, width / 2, startY);
+        startY += lineHeight;
       }
       ctx.restore();
     }
 
-    // GABUNGKAN VISUAL/GAMBAR + SUARA + SFX + BGM + SUBTITEL MENJADI SATU VIDEO UTUH
     async function buildMergedVideoBlob(visualUrl, useImageMotion = false) {
       const script = document.getElementById('voiceScriptInput').value.trim() || lastVoiceScript;
       const profileKey = document.getElementById('voiceCharacterSelect').value;
@@ -1493,7 +1757,7 @@
             drawH
           );
         }
-        drawAnimeSubtitleOnCanvas(ctx, script, canvas.width, canvas.height);
+        drawStyledTextOnCanvas(ctx, script, canvas.width, canvas.height, 'bottom', '#FFFFFF', 0.036);
         requestAnimationFrame(drawLoop);
       };
       requestAnimationFrame(drawLoop);
@@ -1627,7 +1891,6 @@
       saveToGallery('video', titleLabel, videoUrl);
     }
 
-    // PEMBUATAN OTOMATIS: VISUAL + SUARA + SFX + SUBTITEL LANGSUNG MENYATU
     async function startVideoRender() {
       const rawPrompt = document.getElementById('promptInput').value.trim();
       const voiceScript = document.getElementById('voiceScriptInput').value.trim();
@@ -1703,7 +1966,6 @@
         rawVisualVideoUrl = finalUrl || '';
         const titleLabel = voiceScript ? voiceScript.slice(0, 36) : (rawPrompt || 'Animasi AI');
 
-        // Langsung gabungkan video + suara karakter + SFX + BGM + subtitel menjadi 1 file utuh
         btnText.textContent = 'Menyatukan Suara & Subtitel...';
         showToast('Menyatukan suara karakter, SFX & subtitel...', true);
 
@@ -1754,6 +2016,545 @@
       }
     }
 
+    // =========================================================
+    // LOGIKA EDITOR VIDEO PRO (ALA CAPCUT DI DALAM APLIKASI)
+    // =========================================================
+    function setEditorAspectRatio(ratio, btn) {
+      editorAspect = ratio;
+      document.querySelectorAll('.ed-ratio-btn').forEach((b) => {
+        b.classList.remove('text-[#584CF4]', 'font-bold');
+        b.classList.add('font-semibold');
+      });
+      btn.classList.remove('font-semibold');
+      btn.classList.add('text-[#584CF4]', 'font-bold');
+
+      const canvas = document.getElementById('editorCanvas');
+      if (ratio === '9:16') {
+        canvas.width = 720;
+        canvas.height = 1280;
+      } else if (ratio === '1:1') {
+        canvas.width = 960;
+        canvas.height = 960;
+      } else {
+        canvas.width = 1280;
+        canvas.height = 720;
+      }
+      renderEditorPreviewFrame();
+    }
+
+    function switchEditorTool(toolName, btn) {
+      ['trim', 'filter', 'text', 'audio'].forEach((t) => {
+        document.getElementById(`ed-panel-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`ed-panel-${toolName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.ed-tool-btn').forEach((b) => {
+        b.classList.remove('border-2', 'border-[#584CF4]', 'text-[#584CF4]');
+      });
+      btn.classList.add('border-2', 'border-[#584CF4]', 'text-[#584CF4]');
+    }
+
+    function populateEditorBgmSelector() {
+      const sel = document.getElementById('edBgmSelect');
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'music');
+      let options = '<option value="">BGM: Tanpa Musik</option>';
+      if (editorCustomBgmUrl) {
+        options += `<option value="${editorCustomBgmUrl}" selected>BGM: File Audio Lokal</option>`;
+      }
+      options += list.map((m) => `<option value="${m.url}">BGM: ${m.prompt}</option>`).join('');
+      sel.innerHTML = options;
+      syncEditorAudioLabels();
+    }
+
+    function handleEditorBgmUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      editorCustomBgmUrl = URL.createObjectURL(file);
+      populateEditorBgmSelector();
+      showToast(`BGM terpasang: ${file.name}`);
+    }
+
+    function syncEditorAudioLabels() {
+      const origVol = document.getElementById('edOrigVolume').value;
+      const bgmVol = document.getElementById('edBgmVolume').value;
+      const bgmText = document.getElementById('edBgmSelect').selectedOptions[0]?.textContent || 'Tanpa Musik';
+      const sfxText = document.getElementById('edSfxSelect').selectedOptions[0]?.textContent || 'Tanpa Efek';
+
+      document.getElementById('edOrigVolLabel').textContent = `${origVol}%`;
+      document.getElementById('edBgmVolLabel').textContent = `${bgmVol}%`;
+      document.getElementById('trackAudioPreview').textContent = `Vol ${origVol}% • ${bgmText.replace('BGM: ', '')} • ${sfxText.replace('SFX: ', '')}`;
+    }
+
+    function previewEditorSfx() {
+      const sfx = document.getElementById('edSfxSelect').value;
+      if (sfx === 'none') {
+        showToast('Pilih efek suara (SFX) dulu');
+        return;
+      }
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      playAnimeSfx(sfx, ctx, ctx.destination, 2.5);
+    }
+
+    function updateEditorOverlayText() {
+      const txt = document.getElementById('edOverlayText').value.trim();
+      document.getElementById('trackTextPreview').textContent = txt ? `Teks: "${txt}"` : 'Teks: Kosong';
+      renderEditorPreviewFrame();
+    }
+
+    function getPlayableVideoUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('blob:') || url.startsWith('data:')) return url;
+      return `/api/tts?proxyUrl=${encodeURIComponent(url)}`;
+    }
+
+    async function addVideoClipToEditor(url, title = 'Klip Video') {
+      if (!url) return;
+      showToast('Memuat klip ke timeline...', true);
+      const playableUrl = getPlayableVideoUrl(url);
+
+      const probe = document.createElement('video');
+      probe.crossOrigin = 'anonymous';
+      probe.src = playableUrl;
+      probe.preload = 'metadata';
+
+      const duration = await new Promise((resolve) => {
+        probe.onloadedmetadata = () => resolve(probe.duration && isFinite(probe.duration) ? probe.duration : 5);
+        probe.onerror = () => resolve(5);
+      });
+
+      editorClips.push({
+        id: Date.now() + Math.random(),
+        name: title,
+        url: playableUrl,
+        duration,
+        trimStart: 0,
+        trimEnd: Number(duration.toFixed(1)),
+        speed: 1.0,
+        filter: 'none',
+        filterLabel: 'Normal',
+        zoom: 100,
+      });
+
+      activeClipIndex = editorClips.length - 1;
+      document.getElementById('editorEmptyOverlay').classList.add('hidden');
+      renderEditorTimelineUI();
+      await loadActiveClipIntoPreview(true);
+      showToast(`Ditambahkan ke timeline: ${title}`);
+    }
+
+    function sendCurrentStudioVideoToEditor() {
+      const url = currentVideoUrl || rawVisualVideoUrl;
+      if (!url) return;
+      switchTab('editor');
+      addVideoClipToEditor(url, 'Hasil Studio AI');
+    }
+
+    function addLatestGalleryVideoToEditor() {
+      const list = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'video');
+      if (!list.length) {
+        showToast('Belum ada video di Galeri. Buat video dulu atau unggah file lokal.');
+        return;
+      }
+      addVideoClipToEditor(list[0].url, list[0].prompt);
+    }
+
+    function handleEditorVideoUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      files.forEach((f) => {
+        const blobUrl = URL.createObjectURL(f);
+        addVideoClipToEditor(blobUrl, f.name.replace(/\.[^/.]+$/, ''));
+      });
+      input.value = '';
+    }
+
+    function renderEditorTimelineUI() {
+      const track = document.getElementById('editorTimelineTrack');
+      document.getElementById('editorClipCount').textContent = editorClips.length;
+
+      if (!editorClips.length) {
+        document.getElementById('editorEmptyOverlay').classList.remove('hidden');
+        track.innerHTML = '<div class="text-[11px] text-muted italic px-2">Belum ada klip di timeline...</div>';
+        document.getElementById('edSelectedClipName').textContent = 'Belum ada klip';
+        return;
+      }
+
+      track.innerHTML = editorClips.map((clip, idx) => {
+        const isActive = idx === activeClipIndex;
+        const dur = Math.max(0.5, (clip.trimEnd - clip.trimStart) / clip.speed).toFixed(1);
+        return `
+          <div onclick="selectEditorClip(${idx})" class="shrink-0 w-36 p-2 rounded-2xl cursor-pointer transition ${isActive ? 'bg-[#584CF4] text-white shadow-md' : 'input-box'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10.5px] font-extrabold truncate">#${idx + 1} ${clip.name}</span>
+              <button type="button" onclick="removeEditorClip(event, ${idx})" class="opacity-80 hover:opacity-100 p-0.5" title="Hapus Klip">
+                <i data-lucide="trash-2" class="w-3 h-3"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-1.5 text-[9.5px] opacity-85">
+              <span>${dur}d • ${clip.speed}x</span>
+              <div class="flex items-center gap-1">
+                ${idx > 0 ? `<button type="button" onclick="moveEditorClip(event, ${idx}, -1)" class="px-1 rounded bg-black/15">◀</button>` : ''}
+                ${idx < editorClips.length - 1 ? `<button type="button" onclick="moveEditorClip(event, ${idx}, 1)" class="px-1 rounded bg-black/15">▶</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+
+      const active = editorClips[activeClipIndex];
+      if (active) {
+        document.getElementById('edSelectedClipName').textContent = `#${activeClipIndex + 1} ${active.name}`;
+        document.getElementById('edTrimStart').value = active.trimStart;
+        document.getElementById('edTrimEnd').value = active.trimEnd;
+        document.getElementById('edSpeedLabel').textContent = `${active.speed}x`;
+        document.getElementById('edZoomRange').value = active.zoom;
+        document.getElementById('edZoomLabel').textContent = `${active.zoom}%`;
+      }
+    }
+
+    async function selectEditorClip(idx) {
+      stopEditorPlayback();
+      activeClipIndex = idx;
+      renderEditorTimelineUI();
+      await loadActiveClipIntoPreview(true);
+    }
+
+    function moveEditorClip(e, idx, dir) {
+      e.stopPropagation();
+      const target = idx + dir;
+      if (target < 0 || target >= editorClips.length) return;
+      const temp = editorClips[idx];
+      editorClips[idx] = editorClips[target];
+      editorClips[target] = temp;
+      activeClipIndex = target;
+      renderEditorTimelineUI();
+    }
+
+    function removeEditorClip(e, idx) {
+      e.stopPropagation();
+      stopEditorPlayback();
+      editorClips.splice(idx, 1);
+      if (activeClipIndex >= editorClips.length) {
+        activeClipIndex = Math.max(0, editorClips.length - 1);
+      }
+      renderEditorTimelineUI();
+      if (editorClips.length) loadActiveClipIntoPreview(true);
+    }
+
+    function updateActiveClipProps() {
+      const clip = editorClips[activeClipIndex];
+      if (!clip) return;
+      const startVal = Math.max(0, Number(document.getElementById('edTrimStart').value) || 0);
+      const endVal = Math.min(clip.duration, Math.max(startVal + 0.3, Number(document.getElementById('edTrimEnd').value) || clip.duration));
+      clip.trimStart = Number(startVal.toFixed(1));
+      clip.trimEnd = Number(endVal.toFixed(1));
+      clip.zoom = Number(document.getElementById('edZoomRange').value) || 100;
+      document.getElementById('edZoomLabel').textContent = `${clip.zoom}%`;
+      renderEditorTimelineUI();
+      renderEditorPreviewFrame();
+    }
+
+    function setClipSpeed(speedVal) {
+      const clip = editorClips[activeClipIndex];
+      if (!clip) return;
+      clip.speed = speedVal;
+      document.getElementById('edSpeedLabel').textContent = `${speedVal}x`;
+      renderEditorTimelineUI();
+    }
+
+    function setClipFilter(filterCss, label) {
+      const clip = editorClips[activeClipIndex];
+      if (!clip) return;
+      clip.filter = filterCss;
+      clip.filterLabel = label;
+      renderEditorPreviewFrame();
+      showToast(`Filter dipasang: ${label}`);
+    }
+
+    async function loadActiveClipIntoPreview(seekToStart = false) {
+      const clip = editorClips[activeClipIndex];
+      if (!clip) return;
+      const vid = document.getElementById('editorPreviewVideo');
+      if (vid.src !== clip.url) {
+        vid.src = clip.url;
+        await new Promise((r) => { vid.onloadeddata = r; vid.onerror = r; });
+      }
+      vid.playbackRate = clip.speed;
+      if (seekToStart) {
+        vid.currentTime = clip.trimStart;
+        await new Promise((r) => { vid.onseeked = r; setTimeout(r, 120); });
+      }
+      renderEditorPreviewFrame();
+    }
+
+    function renderEditorPreviewFrame() {
+      const canvas = document.getElementById('editorCanvas');
+      const ctx = canvas.getContext('2d');
+      const vid = document.getElementById('editorPreviewVideo');
+      const clip = editorClips[activeClipIndex];
+
+      ctx.fillStyle = '#0F121D';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (clip && vid.readyState >= 2) {
+        const bright = document.getElementById('edBrightness').value;
+        const contrast = document.getElementById('edContrast').value;
+        document.getElementById('edBrightVal').textContent = bright;
+        document.getElementById('edContrastVal').textContent = contrast;
+
+        const baseFilter = clip.filter && clip.filter !== 'none' ? clip.filter : '';
+        ctx.save();
+        ctx.filter = `${baseFilter} brightness(${bright}%) contrast(${contrast}%)`.trim();
+
+        const zoomScale = (clip.zoom || 100) / 100;
+        const vw = vid.videoWidth || canvas.width;
+        const vh = vid.videoHeight || canvas.height;
+        const fitScale = Math.min(canvas.width / vw, canvas.height / vh) * zoomScale;
+        const drawW = vw * fitScale;
+        const drawH = vh * fitScale;
+
+        ctx.drawImage(
+          vid,
+          (canvas.width - drawW) / 2,
+          (canvas.height - drawH) / 2,
+          drawW,
+          drawH
+        );
+        ctx.restore();
+      }
+
+      const overlayTxt = document.getElementById('edOverlayText').value.trim();
+      const pos = document.getElementById('edTextPosition').value;
+      const color = document.getElementById('edTextColor').value;
+      const sizeRatio = document.getElementById('edTextSize').value;
+      drawStyledTextOnCanvas(ctx, overlayTxt, canvas.width, canvas.height, pos, color, sizeRatio);
+
+      if (clip) {
+        const cur = Math.max(0, vid.currentTime - clip.trimStart);
+        const tot = Math.max(0.5, clip.trimEnd - clip.trimStart);
+        document.getElementById('editorTimeScrubber').value = Math.min(100, (cur / tot) * 100);
+        document.getElementById('editorTimeLabel').textContent = `00:0${Math.floor(cur)} / 00:0${Math.floor(tot)}`;
+      }
+    }
+
+    function scrubEditorTimeline(percent) {
+      const clip = editorClips[activeClipIndex];
+      if (!clip) return;
+      const vid = document.getElementById('editorPreviewVideo');
+      const targetTime = clip.trimStart + ((Number(percent) / 100) * (clip.trimEnd - clip.trimStart));
+      vid.currentTime = targetTime;
+      setTimeout(renderEditorPreviewFrame, 60);
+    }
+
+    async function toggleEditorPlayback() {
+      if (!editorClips.length) {
+        showToast('Tambahkan minimal 1 klip ke timeline dulu');
+        return;
+      }
+      if (isEditorPlaying) {
+        stopEditorPlayback();
+        return;
+      }
+
+      isEditorPlaying = true;
+      document.getElementById('editorPlayIcon').setAttribute('data-lucide', 'pause');
+      lucide.createIcons();
+
+      const vid = document.getElementById('editorPreviewVideo');
+      const bgmEl = document.getElementById('editorPreviewBgm');
+      vid.volume = Number(document.getElementById('edOrigVolume').value) / 100;
+
+      const selectedBgm = document.getElementById('edBgmSelect').value;
+      if (selectedBgm) {
+        bgmEl.src = getPlayableVideoUrl(selectedBgm);
+        bgmEl.volume = Number(document.getElementById('edBgmVolume').value) / 100;
+        bgmEl.play().catch(() => {});
+      }
+
+      const selectedSfx = document.getElementById('edSfxSelect').value;
+      if (selectedSfx && selectedSfx !== 'none') {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        playAnimeSfx(selectedSfx, ctx, ctx.destination, 4);
+      }
+
+      await loadActiveClipIntoPreview(vid.currentTime >= editorClips[activeClipIndex].trimEnd);
+      await vid.play().catch(() => {});
+
+      const stepLoop = async () => {
+        if (!isEditorPlaying) return;
+        const clip = editorClips[activeClipIndex];
+        if (!clip) {
+          stopEditorPlayback();
+          return;
+        }
+        renderEditorPreviewFrame();
+
+        if (vid.currentTime >= clip.trimEnd || vid.ended) {
+          if (activeClipIndex < editorClips.length - 1) {
+            activeClipIndex++;
+            renderEditorTimelineUI();
+            await loadActiveClipIntoPreview(true);
+            await vid.play().catch(() => {});
+          } else {
+            activeClipIndex = 0;
+            renderEditorTimelineUI();
+            await loadActiveClipIntoPreview(true);
+            stopEditorPlayback();
+            return;
+          }
+        }
+        editorRafId = requestAnimationFrame(stepLoop);
+      };
+      editorRafId = requestAnimationFrame(stepLoop);
+    }
+
+    function stopEditorPlayback() {
+      isEditorPlaying = false;
+      if (editorRafId) cancelAnimationFrame(editorRafId);
+      document.getElementById('editorPreviewVideo').pause();
+      document.getElementById('editorPreviewBgm').pause();
+      document.getElementById('editorPlayIcon').setAttribute('data-lucide', 'play');
+      lucide.createIcons();
+    }
+
+    async function exportEditedTimeline() {
+      if (!editorClips.length) {
+        showToast('Tambahkan minimal 1 klip video ke timeline dulu');
+        return;
+      }
+      stopEditorPlayback();
+
+      const btn = document.getElementById('btnExportEditedVideo');
+      const label = document.getElementById('btnExportEditedText');
+      btn.disabled = true;
+      label.textContent = 'Merender Hasil Edit Multi-Klip...';
+      showToast('Merender semua klip, filter, teks & audio...', true);
+
+      try {
+        const previewCanvas = document.getElementById('editorCanvas');
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = previewCanvas.width;
+        exportCanvas.height = previewCanvas.height;
+        const ctx = exportCanvas.getContext('2d');
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = audioCtx.createMediaStreamDestination();
+
+        const exportVid = document.createElement('video');
+        exportVid.crossOrigin = 'anonymous';
+        exportVid.playsInline = true;
+        exportVid.volume = Number(document.getElementById('edOrigVolume').value) / 100;
+        const vidAudioSrc = audioCtx.createMediaElementSource(exportVid);
+        vidAudioSrc.connect(dest);
+
+        let bgmEl = null;
+        const selectedBgm = document.getElementById('edBgmSelect').value;
+        if (selectedBgm) {
+          bgmEl = new Audio(getPlayableVideoUrl(selectedBgm));
+          bgmEl.crossOrigin = 'anonymous';
+          bgmEl.loop = true;
+          const bSrc = audioCtx.createMediaElementSource(bgmEl);
+          const gain = audioCtx.createGain();
+          gain.gain.value = Number(document.getElementById('edBgmVolume').value) / 100;
+          bSrc.connect(gain);
+          gain.connect(dest);
+        }
+
+        const stream = new MediaStream([
+          ...exportCanvas.captureStream(30).getVideoTracks(),
+          ...dest.stream.getAudioTracks(),
+        ]);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+        const bright = document.getElementById('edBrightness').value;
+        const contrast = document.getElementById('edContrast').value;
+        const overlayTxt = document.getElementById('edOverlayText').value.trim();
+        const pos = document.getElementById('edTextPosition').value;
+        const color = document.getElementById('edTextColor').value;
+        const sizeRatio = document.getElementById('edTextSize').value;
+
+        recorder.start();
+        if (bgmEl) await bgmEl.play().catch(() => {});
+
+        const totalEstSec = editorClips.reduce((acc, c) => acc + Math.max(0.5, (c.trimEnd - c.trimStart) / c.speed), 0);
+        const selectedSfx = document.getElementById('edSfxSelect').value;
+        playAnimeSfx(selectedSfx, audioCtx, dest, totalEstSec);
+
+        for (let i = 0; i < editorClips.length; i++) {
+          const clip = editorClips[i];
+          label.textContent = `Merender Klip ${i + 1}/${editorClips.length}...`;
+
+          exportVid.src = clip.url;
+          await new Promise((r) => { exportVid.onloadeddata = r; exportVid.onerror = r; });
+          exportVid.playbackRate = clip.speed;
+          exportVid.currentTime = clip.trimStart;
+          await new Promise((r) => { exportVid.onseeked = r; setTimeout(r, 120); });
+          await exportVid.play().catch(() => {});
+
+          await new Promise((resolveClip) => {
+            let clipDone = false;
+            const drawClipLoop = () => {
+              if (clipDone) return;
+              ctx.fillStyle = '#0F121D';
+              ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+              const baseFilter = clip.filter && clip.filter !== 'none' ? clip.filter : '';
+              ctx.save();
+              ctx.filter = `${baseFilter} brightness(${bright}%) contrast(${contrast}%)`.trim();
+              const zoomScale = (clip.zoom || 100) / 100;
+              const vw = exportVid.videoWidth || exportCanvas.width;
+              const vh = exportVid.videoHeight || exportCanvas.height;
+              const fitScale = Math.min(exportCanvas.width / vw, exportCanvas.height / vh) * zoomScale;
+              const drawW = vw * fitScale;
+              const drawH = vh * fitScale;
+              ctx.drawImage(exportVid, (exportCanvas.width - drawW) / 2, (exportCanvas.height - drawH) / 2, drawW, drawH);
+              ctx.restore();
+
+              drawStyledTextOnCanvas(ctx, overlayTxt, exportCanvas.width, exportCanvas.height, pos, color, sizeRatio);
+
+              if (exportVid.currentTime >= clip.trimEnd || exportVid.ended) {
+                clipDone = true;
+                exportVid.pause();
+                resolveClip();
+                return;
+              }
+              requestAnimationFrame(drawClipLoop);
+            };
+            drawClipLoop();
+          });
+        }
+
+        if (bgmEl) bgmEl.pause();
+        recorder.stop();
+        await new Promise((r) => { recorder.onstop = r; });
+
+        const finalBlob = new Blob(chunks, { type: 'video/webm' });
+        const finalUrl = URL.createObjectURL(finalBlob);
+        const titleLabel = overlayTxt ? overlayTxt.slice(0, 32) : `Editan (${editorClips.length} Klip)`;
+        saveToGallery('video', titleLabel, finalUrl);
+
+        const a = document.createElement('a');
+        a.href = finalUrl;
+        a.download = `Galaxora_AI_Edited_${Date.now()}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        showToast('Video Hasil Edit Tersimpan ke Galeri & Perangkat!');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Export & Simpan Video Hasil Edit';
+      }
+    }
+
+    // =========================================================
+    // STUDIO MUSIK AI
+    // =========================================================
     function selectMusicGenre(genre, btn) {
       selectedMusicGenre = genre;
       document.querySelectorAll('.genre-btn').forEach((b) => b.classList.remove('border-2', 'border-[#584CF4]'));
@@ -1857,11 +2658,6 @@
 
         saveToGallery('music', trackTitle, finalAudioUrl);
         showToast('Musik AI Selesai!');
-
-        if ('Notification' in window && Notification.permission === 'granted') {
-          const reg = await navigator.serviceWorker.ready;
-          reg.showNotification('Musik Galaxora AI Selesai!', { body: trackTitle });
-        }
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -2010,12 +2806,20 @@
               <p class="text-[11.5px] text-muted">${item.type === 'music' ? 'MP3 Audio' : 'MP4 Video'} • ${item.time}</p>
             </div>
           </a>
-          <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="pillow-white p-2.5 text-[#584CF4] shrink-0" title="Simpan">
-            <i data-lucide="download" class="w-4 h-4"></i>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${item.type === 'video' ? `<button onclick="openItemInEditor('${item.url}', '${item.prompt.replace(/'/g, '')}')" class="pillow-white p-2 text-amber-600" title="Edit di Timeline"><i data-lucide="scissors" class="w-4 h-4"></i></button>` : ''}
+            <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="pillow-white p-2 text-[#584CF4]" title="Simpan">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       `).join('');
       lucide.createIcons();
+    }
+
+    function openItemInEditor(url, title) {
+      switchTab('editor');
+      addVideoClipToEditor(url, title);
     }
 
     function renderGalleryList() {
@@ -2037,6 +2841,7 @@
             </div>
           </a>
           <div class="flex items-center gap-1.5 shrink-0">
+            ${item.type === 'video' ? `<button onclick="openItemInEditor('${item.url}', '${item.prompt.replace(/'/g, '')}')" class="px-2.5 py-1.5 rounded-full bg-amber-500/15 text-amber-700 text-xs font-bold">Edit</button>` : ''}
             <a href="${item.url}" target="_blank" class="px-3 py-1.5 rounded-full bg-indigo-500/15 text-[#584CF4] text-xs font-bold">Putar</a>
             <button onclick="downloadMediaFile('${item.url}', '${item.type}')" class="p-2 rounded-full bg-emerald-500/15 text-emerald-600" title="Simpan">
               <i data-lucide="download" class="w-4 h-4"></i>
