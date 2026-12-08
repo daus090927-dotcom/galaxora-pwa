@@ -1,9 +1,9 @@
-// capcut-editor.js — Mesin Editor Video Multi-Track Identik CapCut + AI Auto-Subtitle
+// capcut-editor.js — Mesin Editor Video Identik CapCut dengan Pustaka Musik, SFX, Efek Layar & Filter Bawaan
 (function () {
   const hostSection = document.getElementById('tab-editor');
   if (!hostSection) return;
 
-  hostSection.className = 'hidden fade-in h-screen md:h-[750px] flex flex-col bg-[#0A0B0E] text-white select-none';
+  hostSection.className = 'hidden fade-in h-screen md:h-[760px] flex flex-col bg-[#0A0B0E] text-white select-none';
   hostSection.innerHTML = `
     <!-- 1. TOP BAR CAPCUT -->
     <div class="h-12 px-3.5 bg-[#0A0B0E] border-b border-white/[0.07] flex items-center justify-between shrink-0">
@@ -11,7 +11,7 @@
         <button type="button" onclick="switchTab('home')" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-200" title="Tutup Editor">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <span class="text-xs font-extrabold tracking-tight text-slate-300 hidden sm:inline">Galaxora Cut</span>
+        <span class="text-xs font-extrabold tracking-tight text-slate-300 hidden sm:inline">Galaxora Cut Studio</span>
       </div>
 
       <div class="flex items-center gap-1.5">
@@ -33,18 +33,19 @@
     </div>
 
     <!-- 2. PREVIEW VIEWPORT (DIRECT DRAG, SNAP & BOUNDING BOX) -->
-    <div class="flex-1 min-h-0 bg-[#050608] relative flex items-center justify-center p-2.5 overflow-hidden">
+    <div class="flex-1 min-h-0 bg-[#050608] relative flex items-center justify-center p-2 overflow-hidden">
       <div class="relative w-full h-full max-w-[820px] flex items-center justify-center">
         <canvas id="editorCanvas" width="1280" height="720" class="max-w-full max-h-full rounded-md shadow-2xl border border-white/[0.06] bg-black touch-none cursor-move"></canvas>
         <video id="editorPreviewVideo" class="hidden" playsinline crossorigin="anonymous"></video>
         <audio id="editorPreviewBgm" class="hidden" loop crossorigin="anonymous"></audio>
+        <audio id="editorAssetPreviewPlayer" class="hidden"></audio>
 
         <div id="editorEmptyOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-[#0A0B0E]/95 rounded-xl">
           <button type="button" onclick="openPickerModal()" class="w-12 h-12 rounded-2xl bg-[#00E5FF] text-slate-950 flex items-center justify-center shadow-lg shadow-cyan-500/25 mb-2.5 hover:scale-105 transition">
             <i data-lucide="plus" class="w-6 h-6 stroke-[2.8]"></i>
           </button>
           <p class="text-sm font-extrabold text-white">Proyek Baru</p>
-          <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Ambil video dari galeri Galaxora AI atau unggah video dari perangkat untuk mengedit ala CapCut.</p>
+          <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Ambil video dari galeri Galaxora AI atau unggah klip dari perangkat untuk mulai mengedit.</p>
           <div class="flex items-center gap-2 mt-3">
             <button type="button" onclick="openPickerModal()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-cyan-300">
               Pilih Galeri
@@ -89,16 +90,14 @@
     </div>
 
     <!-- 4. MAGNETIC MULTI-TRACK TIMELINE (FIXED CENTER WHITE PLAYHEAD) -->
-    <div class="h-[205px] md:h-[220px] bg-[#111319] relative flex flex-col overflow-hidden shrink-0">
-      <!-- Garis Putih Tetap di Tengah -->
+    <div class="h-[195px] md:h-[210px] bg-[#111319] relative flex flex-col overflow-hidden shrink-0">
       <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
         <div class="w-3 h-2.5 bg-white rounded-b-sm shadow"></div>
         <div class="w-[2px] flex-1 bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"></div>
       </div>
 
-      <!-- Time Ruler Bar -->
       <div class="h-5 bg-[#0D0F14] border-b border-white/[0.06] flex items-center justify-between px-3 text-[9px] font-bold text-slate-500 shrink-0">
-        <span>Geser timeline kiri/kanan di bawah garis putih</span>
+        <span>Geser timeline di bawah garis putih</span>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="ccZoomTimeline(-14)" class="px-1.5 rounded bg-white/10 text-white">-</button>
           <span id="tlZoomLabel">100%</span>
@@ -106,13 +105,12 @@
         </div>
       </div>
 
-      <!-- Scrollable Tracks -->
-      <div id="timelineScrollBox" onscroll="ccOnTimelineScroll()" class="flex-1 overflow-x-auto overflow-y-auto no-scrollbar py-2 space-y-1.5 relative">
+      <div id="timelineScrollBox" onscroll="ccOnTimelineScroll()" class="flex-1 overflow-x-auto overflow-y-auto no-scrollbar py-1.5 space-y-1.5 relative">
         <div id="timelineInnerStage" class="relative min-w-full" style="padding-left: 50%; padding-right: 50%;">
-          <div id="timelineRulerTicks" class="h-4 flex items-end border-b border-white/10 mb-1.5 text-[9px] text-slate-400 font-mono"></div>
+          <div id="timelineRulerTicks" class="h-4 flex items-end border-b border-white/10 mb-1 text-[9px] text-slate-400 font-mono"></div>
 
           <!-- Track 1: Filmstrip Video -->
-          <div class="flex items-center h-[54px] mb-1.5">
+          <div class="flex items-center h-[52px] mb-1">
             <div id="editorVideoTrackRow" class="flex items-center"></div>
             <button type="button" onclick="openPickerModal()" class="ml-2 w-9 h-11 rounded-lg bg-white text-black flex items-center justify-center shrink-0 shadow hover:scale-105 transition" title="Tambah Klip">
               <i data-lucide="plus" class="w-5 h-5 stroke-[2.8]"></i>
@@ -121,28 +119,28 @@
           </div>
 
           <!-- Track 2: Overlay PIP -->
-          <div id="editorOverlayTrackRow" class="relative h-6 mb-1 bg-indigo-950/35 rounded"></div>
+          <div id="editorOverlayTrackRow" class="relative h-5 mb-1 bg-indigo-950/35 rounded"></div>
           <input type="file" id="editorUploadOverlayInput" accept="image/*" class="hidden" onchange="ccHandleOverlayUpload(this)" />
 
           <!-- Track 3: Multi-Text & Sticker -->
-          <div id="editorTextTrackRow" class="relative h-6 mb-1 bg-amber-950/35 rounded"></div>
+          <div id="editorTextTrackRow" class="relative h-5 mb-1 bg-amber-950/35 rounded"></div>
 
           <!-- Track 4: Audio, BGM, SFX & Voiceover -->
-          <div id="editorAudioTrackRow" class="relative h-6 bg-teal-950/35 rounded"></div>
+          <div id="editorAudioTrackRow" class="relative h-5 bg-teal-950/35 rounded"></div>
         </div>
       </div>
     </div>
 
-    <!-- 5. CONTEXTUAL PARAMETER PANEL (MUNCUL SAAT ALAT DETAIL DIBUKA) -->
-    <div id="capcutSubDrawer" class="hidden bg-[#151821] border-t border-white/10 px-3.5 py-2.5 space-y-2 shrink-0 max-h-[195px] overflow-y-auto">
+    <!-- 5. CONTEXTUAL ASSET & PARAMETER DRAWER (PUSTAKA LENGKAP ALA CAPCUT) -->
+    <div id="capcutSubDrawer" class="hidden bg-[#151821] border-t border-white/10 px-3.5 py-2.5 space-y-2 shrink-0 max-h-[235px] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <span id="capcutDrawerTitle" class="text-xs font-extrabold text-cyan-400">Pengaturan</span>
+        <span id="capcutDrawerTitle" class="text-xs font-extrabold text-cyan-400">Pustaka CapCut</span>
         <button type="button" onclick="ccCloseDrawer()" class="p-1 rounded bg-white/10 text-slate-300 hover:text-white">
           <i data-lucide="chevron-down" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Detail Kecepatan & Kurva -->
+      <!-- A. PANEL KECEPATAN & TRIM -->
       <div id="cc-panel-speed" class="hidden space-y-2">
         <div class="grid grid-cols-5 gap-1.5 text-center">
           <button type="button" onclick="ccSetSpeed(0.5)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.5x Slow</button>
@@ -167,68 +165,176 @@
         </div>
       </div>
 
-      <!-- Detail Audio & Auto-Ducking -->
+      <!-- B. PUSTAKA MUSIK BAWAAN, SFX & VOICEOVER (3 SUB-TAB) -->
       <div id="cc-panel-audio" class="hidden space-y-2">
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" onclick="ccAddSelectedBgm()" class="py-1.5 px-2 rounded-lg bg-teal-400 text-slate-950 text-[10.5px] font-extrabold truncate">+ Tambah BGM</button>
-          <button type="button" onclick="document.getElementById('edUploadBgmInput').click()" class="py-1.5 px-2 rounded-lg bg-white/10 text-teal-300 text-[10.5px] font-bold truncate">+ File MP3</button>
-          <button type="button" id="btnEdRecordVo" onclick="ccToggleRecordVo()" class="py-1.5 px-2 rounded-lg bg-rose-500/25 text-rose-300 text-[10.5px] font-bold truncate">🎙️ Rekam VO</button>
-          <input type="file" id="edUploadBgmInput" accept="audio/*" class="hidden" onchange="ccHandleUploadBgm(this)" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="edBgmSelect" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
-            <option value="" class="text-slate-900">Pilih Musik Galeri...</option>
-          </select>
-          <div class="flex gap-1">
-            <select id="edSfxSelect" class="flex-1 rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
-              <option value="boom" class="text-slate-900">SFX: Dramatic Boom</option>
-              <option value="punch" class="text-slate-900">SFX: Pukulan Aksi</option>
-              <option value="wind" class="text-slate-900">SFX: Angin Senja</option>
-              <option value="sparkle" class="text-slate-900">SFX: Sparkle Komedi</option>
-            </select>
-            <button type="button" onclick="ccAddSfxBlock()" class="px-2.5 rounded-lg bg-amber-400 text-slate-950 text-[10.5px] font-extrabold">+ SFX</button>
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex gap-1 bg-white/5 p-1 rounded-lg">
+            <button type="button" onclick="ccSwitchAudioTab('bgm', this)" class="aud-subtab px-2.5 py-1 rounded-md bg-teal-400 text-slate-950 text-[10.5px] font-extrabold">🎵 Musik Bawaan</button>
+            <button type="button" onclick="ccSwitchAudioTab('sfx', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🔊 Efek Suara (SFX)</button>
+            <button type="button" onclick="ccSwitchAudioTab('custom', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🎙️ Galeri & Mic</button>
           </div>
-        </div>
-        <div class="flex items-center justify-between gap-3 text-[10.5px]">
-          <div class="flex items-center gap-2 flex-1">
-            <span class="text-slate-400 shrink-0">Vol Klip (<span id="edOrigVolLabel">100</span>%)</span>
-            <input id="edOrigVolume" type="range" min="0" max="100" value="100" oninput="document.getElementById('edOrigVolLabel').textContent = this.value" class="flex-1 accent-teal-400" />
-          </div>
-          <label class="flex items-center gap-1.5 font-bold text-cyan-300 cursor-pointer shrink-0">
+          <label class="flex items-center gap-1 text-[10px] font-bold text-cyan-300 cursor-pointer shrink-0">
             <input id="edAutoDuckCheck" type="checkbox" checked class="accent-cyan-400" />
-            <span>Auto-Ducking BGM</span>
+            <span>Auto-Duck</span>
           </label>
         </div>
+
+        <!-- Sub-Tab 1: 6 Musik Bawaan CapCut -->
+        <div id="aud-tab-bgm" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">⚔️ Anime Battle Epic</p>
+              <p class="text-[9.5px] text-slate-400">Aksi • 140 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('anime_battle')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('anime_battle', 'Anime Battle Epic')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">🌅 Lo-Fi Senja Chill</p>
+              <p class="text-[9.5px] text-slate-400">Santai • 80 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('lofi_sunset')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('lofi_sunset', 'Lo-Fi Senja Chill')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">🕵️ Misteri Detektif</p>
+              <p class="text-[9.5px] text-slate-400">Tegang • 105 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('detective_mystery')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('detective_mystery', 'Misteri Detektif')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">🎹 Piano Sedih & Haru</p>
+              <p class="text-[9.5px] text-slate-400">Drama • 70 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('sad_piano')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('sad_piano', 'Piano Sedih')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">🔥 Phonk Jedag-Jedug</p>
+              <p class="text-[9.5px] text-slate-400">Bass • 130 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('phonk_action')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('phonk_action', 'Phonk Jedag-Jedug')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">😂 Komedi & Lucu</p>
+              <p class="text-[9.5px] text-slate-400">Ceria • 120 BPM</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="ccPreviewBuiltInBgm('comedy_fun')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+              <button type="button" onclick="ccUseBuiltInBgm('comedy_fun', 'Komedi Lucu')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: 8 Efek Suara SFX Bawaan -->
+        <div id="aud-tab-sfx" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button type="button" onclick="ccAddSfxDirect('slash', '⚔️ Pedang Slash')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-cyan-300">⚔️ Pedang Slash</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('boom', '💥 Ledakan Boom')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-amber-300">💥 Ledakan Boom</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('punch', '👊 Pukulan Berat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-rose-400">👊 Pukulan Berat</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('whoosh', '💨 Whoosh Cepat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-sky-300">💨 Whoosh Cepat</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('sparkle', '✨ Kejutan Sparkle')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-emerald-300">✨ Kejutan Sparkle</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('bonk', '🔨 Bonk Komedi')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-yellow-300">🔨 Bonk Komedi</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('wind', '🍃 Angin Malam')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-teal-300">🍃 Angin Malam</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+          <button type="button" onclick="ccAddSfxDirect('heartbeat', '💓 Detak Jantung')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+            <p class="text-[10.5px] font-extrabold text-pink-400">💓 Detak Jantung</p>
+            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+          </button>
+        </div>
+
+        <!-- Sub-Tab 3: Galeri Musik AI, MP3 Lokal & Rekam Voiceover -->
+        <div id="aud-tab-custom" class="hidden space-y-2">
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="ccAddSelectedBgm()" class="py-1.5 px-2 rounded-lg bg-teal-400 text-slate-950 text-[10.5px] font-extrabold truncate">+ Musik Galeri</button>
+            <button type="button" onclick="document.getElementById('edUploadBgmInput').click()" class="py-1.5 px-2 rounded-lg bg-white/10 text-teal-300 text-[10.5px] font-bold truncate">+ File MP3</button>
+            <button type="button" id="btnEdRecordVo" onclick="ccToggleRecordVo()" class="py-1.5 px-2 rounded-lg bg-rose-500/25 text-rose-300 text-[10.5px] font-bold truncate">🎙️ Rekam VO</button>
+            <input type="file" id="edUploadBgmInput" accept="audio/*" class="hidden" onchange="ccHandleUploadBgm(this)" />
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="edBgmSelect" class="flex-1 rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
+              <option value="" class="text-slate-900">Pilih Musik dari Studio AI...</option>
+            </select>
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-400 shrink-0">
+              <span>Vol Klip (<span id="edOrigVolLabel">100</span>%)</span>
+              <input id="edOrigVolume" type="range" min="0" max="100" value="100" oninput="document.getElementById('edOrigVolLabel').textContent = this.value" class="w-16 accent-teal-400" />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Detail Teks & AI Auto-Subtitle -->
+      <!-- C. TEMPLATE TEKS & AI AUTO-SUBTITLE -->
       <div id="cc-panel-text" class="hidden space-y-2">
         <div class="flex gap-1.5">
-          <input id="edOverlayText" type="text" oninput="ccUpdateTextValue(this.value)" class="flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-white focus:outline-none" placeholder="Ketik dialog subtitel (atau tempel paragraf untuk Auto-Subtitel)..." />
+          <input id="edOverlayText" type="text" oninput="ccUpdateTextValue(this.value)" class="flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-white focus:outline-none" placeholder="Ketik teks subtitel atau tempel paragraf untuk Auto-Sub..." />
           <button type="button" onclick="ccAddTextBlock()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">+ Teks</button>
-          <button type="button" onclick="ccAutoSplitSubtitles()" class="px-2.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10.5px] font-extrabold shrink-0" title="Pecah otomatis jadi beberapa subtitel berurutan">✨ Auto-Sub</button>
+          <button type="button" onclick="ccAutoSplitSubtitles()" class="px-2.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">✨ Auto-Sub</button>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <select id="edTextStyle" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
-            <option value="outline" class="text-slate-900">Gaya: Anime Outline</option>
-            <option value="box" class="text-slate-900">Gaya: Box Hitam</option>
-            <option value="yellow_box" class="text-slate-900">Gaya: Label Kuning</option>
-            <option value="neon" class="text-slate-900">Gaya: Neon Glow</option>
+        <div class="grid grid-cols-4 gap-1.5">
+          <select id="edTextStyle" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
+            <option value="outline" class="text-slate-900">Anime Outline</option>
+            <option value="box" class="text-slate-900">Box Hitam</option>
+            <option value="yellow_box" class="text-slate-900">Label Kuning</option>
+            <option value="neon" class="text-slate-900">Neon Glow</option>
           </select>
-          <select id="edTextColor" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
-            <option value="#FFFFFF" class="text-slate-900">Warna: Putih</option>
-            <option value="#FACC15" class="text-slate-900">Warna: Kuning</option>
-            <option value="#00E5FF" class="text-slate-900">Warna: Cyan</option>
-            <option value="#FB7185" class="text-slate-900">Warna: Merah</option>
+          <select id="edTextColor" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
+            <option value="#FFFFFF" class="text-slate-900">Putih</option>
+            <option value="#FACC15" class="text-slate-900">Kuning</option>
+            <option value="#00E5FF" class="text-slate-900">Cyan</option>
+            <option value="#FB7185" class="text-slate-900">Merah</option>
           </select>
-          <button type="button" onclick="ccDeleteSelected()" class="rounded-lg bg-rose-500/20 text-rose-300 text-[10.5px] font-bold">Hapus Teks</button>
+          <button type="button" onclick="ccApplyTextPreset('Episode 1: Kebangkitan', 'yellow_box', '#0F172A', 0.2)" class="rounded-lg bg-amber-400/20 text-amber-300 text-[10px] font-bold truncate px-1">
+            + Judul Eps
+          </button>
+          <button type="button" onclick="ccDeleteSelected()" class="rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-bold">Hapus</button>
         </div>
       </div>
 
-      <!-- Detail Overlay PIP & Stiker -->
+      <!-- D. STIKER & OVERLAY PIP -->
       <div id="cc-panel-overlay" class="hidden space-y-2">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="document.getElementById('editorUploadOverlayInput').click()" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white text-[10.5px] font-extrabold">+ Tambah Gambar Overlay (PIP)</button>
+          <button type="button" onclick="document.getElementById('editorUploadOverlayInput').click()" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white text-[10.5px] font-extrabold">+ Unggah Overlay PIP</button>
           <span class="text-[10px] text-slate-400">Geser & cubit sudut di layar</span>
         </div>
         <div class="grid grid-cols-5 gap-1.5 text-center">
@@ -240,7 +346,20 @@
         </div>
       </div>
 
-      <!-- Detail Transisi -->
+      <!-- E. EFEK LAYAR VIDEO BAWAAN CAPCUT (VIDEO EFFECTS) -->
+      <div id="cc-panel-vfx" class="hidden space-y-2">
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <button type="button" onclick="ccSetVideoEffect('none', 'Tanpa Efek')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold">🚫 None</button>
+          <button type="button" onclick="ccSetVideoEffect('speedlines', 'Garis Aksi Anime')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-cyan-300">⚡ Speed Lines</button>
+          <button type="button" onclick="ccSetVideoEffect('rain', 'Hujan Dramatis')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-sky-300">🌧️ Hujan</button>
+          <button type="button" onclick="ccSetVideoEffect('particles', 'Partikel Cahaya')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-amber-300">✨ Partikel</button>
+          <button type="button" onclick="ccSetVideoEffect('cinema', 'Bar Sinematik')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-emerald-300">🎬 Bar 21:9</button>
+          <button type="button" onclick="ccSetVideoEffect('glitch', 'Glitch RGB')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-rose-400">📺 Glitch</button>
+          <button type="button" onclick="ccSetVideoEffect('vignette', 'Vignette Gelap')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-purple-300">🌑 Vignette</button>
+        </div>
+      </div>
+
+      <!-- F. TRANSISI -->
       <div id="cc-panel-trans" class="hidden space-y-2">
         <div class="grid grid-cols-6 gap-1.5 text-center">
           <button type="button" onclick="ccSetTransition('none', 'None')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">None</button>
@@ -252,15 +371,18 @@
         </div>
       </div>
 
-      <!-- Detail Filter & Adjust -->
+      <!-- G. 9 FILTER WARNA BAWAAN CAPCUT + SESUAIKAN -->
       <div id="cc-panel-filter" class="hidden space-y-2">
-        <div class="grid grid-cols-6 gap-1 text-center">
-          <button type="button" onclick="ccSetFilter('none', 'Asli')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold">Asli</button>
-          <button type="button" onclick="ccSetFilter('saturate(1.48) contrast(1.14)', 'Anime')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-cyan-300">Anime</button>
-          <button type="button" onclick="ccSetFilter('sepia(0.35) saturate(1.42) brightness(1.05)', 'Senja')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-amber-300">Senja</button>
-          <button type="button" onclick="ccSetFilter('brightness(0.8) contrast(1.3) hue-rotate(195deg)', 'Malam')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-sky-300">Malam</button>
-          <button type="button" onclick="ccSetFilter('grayscale(1) contrast(1.22)', 'B&W')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold">B&W</button>
-          <button type="button" onclick="ccSetFilter('contrast(1.38) saturate(1.25)', 'Tajam')" class="p-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-rose-400">Tajam</button>
+        <div class="grid grid-cols-5 sm:grid-cols-9 gap-1 text-center">
+          <button type="button" onclick="ccSetFilter('none', 'Asli')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">Asli</button>
+          <button type="button" onclick="ccSetFilter('saturate(1.5) contrast(1.15)', 'Anime Vivid')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-cyan-300">Anime</button>
+          <button type="button" onclick="ccSetFilter('sepia(0.35) saturate(1.45) brightness(1.06)', 'Senja Emas')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-amber-300">Senja</button>
+          <button type="button" onclick="ccSetFilter('brightness(0.78) contrast(1.32) hue-rotate(195deg)', 'Malam Misteri')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-sky-300">Malam</button>
+          <button type="button" onclick="ccSetFilter('saturate(1.7) hue-rotate(285deg) contrast(1.2)', 'Cyberpunk')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-fuchsia-400">Neon</button>
+          <button type="button" onclick="ccSetFilter('brightness(1.08) contrast(0.92) saturate(1.2)', 'Pastel')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-pink-300">Pastel</button>
+          <button type="button" onclick="ccSetFilter('grayscale(1) contrast(1.25)', 'Flashback B&W')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">B&W</button>
+          <button type="button" onclick="ccSetFilter('sepia(0.55) contrast(1.15)', 'Film Retro')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-orange-300">Retro</button>
+          <button type="button" onclick="ccSetFilter('contrast(1.42) saturate(1.28)', 'Action Tajam')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-rose-400">Tajam</button>
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div>
@@ -278,7 +400,7 @@
         </div>
       </div>
 
-      <!-- Detail Rasio & Kanvas -->
+      <!-- H. RASIO & KANVAS -->
       <div id="cc-panel-ratio" class="hidden space-y-2">
         <div class="grid grid-cols-5 gap-1.5 text-center">
           <button type="button" onclick="ccSetAspect('9:16')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">9:16 TikTok</button>
@@ -295,7 +417,185 @@
   `;
 
   // =========================================================
-  // ENGINE TIMELINE NON-DESTRUKTIF & TOOLBAR KONTEKSTUAL
+  // GENERATOR MUSIK LATAR & SFX BAWAAN (100% OFFLINE & BEBAS CORS)
+  // =========================================================
+  const builtInBgmCache = {};
+
+  function audioBufferToWavBlob(buffer) {
+    const numChannels = buffer.numberOfChannels;
+    const sampleRate = buffer.sampleRate;
+    const numSamples = buffer.length;
+    const dataLength = numSamples * numChannels * 2;
+    const wavBuffer = new ArrayBuffer(44 + dataLength);
+    const view = new DataView(wavBuffer);
+
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataLength, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * numChannels * 2, true);
+    view.setUint16(32, numChannels * 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataLength, true);
+
+    let offset = 44;
+    for (let i = 0; i < numSamples; i++) {
+      for (let ch = 0; ch < numChannels; ch++) {
+        const sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+        offset += 2;
+      }
+    }
+    return new Blob([wavBuffer], { type: 'audio/wav' });
+  }
+
+  async function getBuiltInBgmUrl(presetId) {
+    if (builtInBgmCache[presetId]) return builtInBgmCache[presetId];
+
+    const duration = 8;
+    const sampleRate = 44100;
+    const offline = new OfflineAudioContext(2, sampleRate * duration, sampleRate);
+
+    const presets = {
+      anime_battle: { step: 0.22, wave: 'sawtooth', bass: [110, 110, 130.8, 146.8], lead: [440, 523.2, 659.2, 587.3, 440, 659.2, 784, 659.2], drum: true },
+      lofi_sunset: { step: 0.5, wave: 'sine', bass: [130.8, 110, 87.3, 98], lead: [523.2, 659.2, 784, 659.2, 493.8, 587.3, 659.2, 523.2], drum: false },
+      detective_mystery: { step: 0.35, wave: 'triangle', bass: [98, 98, 103.8, 98], lead: [392, 466.1, 415.3, 392, 587.3, 554.3, 466.1, 392], drum: true },
+      sad_piano: { step: 0.65, wave: 'sine', bass: [110, 87.3, 130.8, 98], lead: [440, 523.2, 659.2, 523.2, 392, 493.8, 587.3, 493.8], drum: false },
+      phonk_action: { step: 0.25, wave: 'square', bass: [65.4, 65.4, 77.7, 87.3], lead: [523.2, 523.2, 622.2, 523.2, 784, 622.2, 523.2, 466.1], drum: true },
+      comedy_fun: { step: 0.28, wave: 'triangle', bass: [130.8, 164.8, 196, 164.8], lead: [523.2, 659.2, 784, 1046.5, 784, 659.2, 587.3, 523.2], drum: true },
+    };
+
+    const cfg = presets[presetId] || presets.lofi_sunset;
+    const totalSteps = Math.floor(duration / cfg.step);
+
+    for (let i = 0; i < totalSteps; i++) {
+      const t = i * cfg.step;
+      const noteFreq = cfg.lead[i % cfg.lead.length];
+      const bassFreq = cfg.bass[Math.floor(i / 4) % cfg.bass.length];
+
+      // Lead Melody
+      const osc = offline.createOscillator();
+      const gain = offline.createGain();
+      osc.type = cfg.wave;
+      osc.frequency.setValueAtTime(noteFreq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + cfg.step * 0.92);
+      osc.connect(gain);
+      gain.connect(offline.destination);
+      osc.start(t);
+      osc.stop(t + cfg.step);
+
+      // Bassline
+      if (i % 2 === 0) {
+        const bOsc = offline.createOscillator();
+        const bGain = offline.createGain();
+        bOsc.type = 'sine';
+        bOsc.frequency.setValueAtTime(bassFreq, t);
+        bGain.gain.setValueAtTime(0.18, t);
+        bGain.gain.exponentialRampToValueAtTime(0.001, t + cfg.step * 1.8);
+        bOsc.connect(bGain);
+        bGain.connect(offline.destination);
+        bOsc.start(t);
+        bOsc.stop(t + cfg.step * 1.9);
+      }
+
+      // Kick Drum
+      if (cfg.drum && i % 2 === 0) {
+        const kOsc = offline.createOscillator();
+        const kGain = offline.createGain();
+        kOsc.type = 'sine';
+        kOsc.frequency.setValueAtTime(125, t);
+        kOsc.frequency.exponentialRampToValueAtTime(36, t + 0.14);
+        kGain.gain.setValueAtTime(0.24, t);
+        kGain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        kOsc.connect(kGain);
+        kGain.connect(offline.destination);
+        kOsc.start(t);
+        kOsc.stop(t + 0.17);
+      }
+    }
+
+    const rendered = await offline.startRendering();
+    const url = URL.createObjectURL(audioBufferToWavBlob(rendered));
+    builtInBgmCache[presetId] = url;
+    return url;
+  }
+
+  // Perluas fungsi SFX global agar mendukung 8 efek suara bawaan CapCut
+  const origPlayAnimeSfx = window.playAnimeSfx;
+  window.playAnimeSfx = function (sfxType, audioCtx, destinationNode, durationSec = 1.8) {
+    if (!sfxType || sfxType === 'none') return;
+    const now = audioCtx.currentTime;
+
+    if (sfxType === 'slash') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1600, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.24);
+      gain.gain.setValueAtTime(0.35, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(destinationNode);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    } else if (sfxType === 'whoosh') {
+      const len = Math.floor(audioCtx.sampleRate * 0.45);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(250, now);
+      flt.frequency.exponentialRampToValueAtTime(1400, now + 0.22);
+      flt.frequency.exponentialRampToValueAtTime(300, now + 0.45);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.01, now);
+      g.gain.linearRampToValueAtTime(0.35, now + 0.2);
+      g.gain.linearRampToValueAtTime(0.001, now + 0.45);
+      src.connect(flt); flt.connect(g); g.connect(destinationNode);
+      src.start(now); src.stop(now + 0.45);
+    } else if (sfxType === 'bonk') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+      gain.gain.setValueAtTime(0.55, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.connect(gain); gain.connect(destinationNode);
+      osc.start(now); osc.stop(now + 0.26);
+    } else if (sfxType === 'heartbeat') {
+      [0, 0.28, 0.9, 1.18].forEach((off) => {
+        const t = now + off;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(85, t);
+        osc.frequency.exponentialRampToValueAtTime(35, t + 0.18);
+        g.gain.setValueAtTime(0.55, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        osc.connect(g); g.connect(destinationNode);
+        osc.start(t); osc.stop(t + 0.2);
+      });
+    } else if (origPlayAnimeSfx) {
+      origPlayAnimeSfx(sfxType, audioCtx, destinationNode, durationSec);
+    }
+  };
+
+  // =========================================================
+  // STATE NON-DESTRUKTIF CAPCUT MULTI-TRACK TIMELINE ENGINE
   // =========================================================
   const state = {
     clips: [],
@@ -304,10 +604,11 @@
     overlays: [],
     audios: [],
     sel: { kind: 'clip', id: null },
-    toolbarMode: 'root', // 'root' | 'clip'
+    toolbarMode: 'root',
     playhead: 0,
     pxPerSec: 70,
     bgMode: 'blur',
+    videoEffect: 'none', // 'none' | 'speedlines' | 'rain' | 'particles' | 'cinema' | 'glitch' | 'vignette'
     playing: false,
     rafId: null,
     lastTs: 0,
@@ -338,11 +639,11 @@
         </button>
         <button type="button" onclick="ccOpenDrawer('speed', 'Kecepatan & Trim Klip')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-300 shrink-0">
           <i data-lucide="gauge" class="w-4 h-4"></i>
-          <span class="text-[9.5px] font-bold">Kecepatan (${spd})</span>
+          <span class="text-[9.5px] font-bold">Speed (${spd})</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('audio', 'Volume & Audio')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-300 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('audio', 'Pustaka Musik & Audio')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-300 shrink-0">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
-          <span class="text-[9.5px] font-bold">Volume</span>
+          <span class="text-[9.5px] font-bold">Audio</span>
         </button>
         <button type="button" onclick="ccToggleKeyframe()" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-amber-300 shrink-0">
           <i data-lucide="diamond" class="w-4 h-4"></i>
@@ -363,31 +664,35 @@
       `;
     } else {
       bar.innerHTML = `
-        <button type="button" onclick="ccSetToolbarMode('clip')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccSetToolbarMode('clip')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="scissors" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Edit</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('audio', 'Audio, BGM, SFX & Voiceover')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('audio', 'Pustaka Musik & Efek Suara')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="music" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Audio</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('text', 'Teks & AI Auto-Subtitle')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('text', 'Teks & AI Auto-Subtitle')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="type" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Teks</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('overlay', 'Overlay PIP & Stiker')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('overlay', 'Stiker & Overlay PIP')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="layers" class="w-4 h-4"></i>
-          <span class="text-[9.5px] font-semibold">Overlay</span>
+          <span class="text-[9.5px] font-semibold">Stiker</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('trans', 'Transisi Antar Klip')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('vfx', 'Efek Layar Video')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span class="text-[9.5px] font-semibold">Efek</span>
+        </button>
+        <button type="button" onclick="ccOpenDrawer('trans', 'Transisi Antar Klip')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="zap" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Transisi</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('filter', 'Filter & Sesuaikan Warna')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('filter', 'Filter Warna & Adjust')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="sliders" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Filter</span>
         </button>
-        <button type="button" onclick="ccOpenDrawer('ratio', 'Rasio & Kanvas')" class="flex flex-col items-center justify-center gap-0.5 px-2.5 text-slate-200 hover:text-cyan-400 shrink-0">
+        <button type="button" onclick="ccOpenDrawer('ratio', 'Rasio & Kanvas')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="crop" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Rasio</span>
         </button>
@@ -402,8 +707,8 @@
   };
 
   window.ccOpenDrawer = function (panelKey, titleText) {
-    document.getElementById('capcutDrawerTitle').textContent = titleText || 'Pengaturan';
-    ['speed', 'audio', 'text', 'overlay', 'trans', 'filter', 'ratio'].forEach((k) => {
+    document.getElementById('capcutDrawerTitle').textContent = titleText || 'Pustaka CapCut';
+    ['speed', 'audio', 'text', 'overlay', 'vfx', 'trans', 'filter', 'ratio'].forEach((k) => {
       document.getElementById(`cc-panel-${k}`).classList.add('hidden');
     });
     document.getElementById(`cc-panel-${panelKey}`).classList.remove('hidden');
@@ -414,6 +719,102 @@
     document.getElementById('capcutSubDrawer').classList.add('hidden');
   };
 
+  window.ccSwitchAudioTab = function (tabKey, btn) {
+    ['bgm', 'sfx', 'custom'].forEach((t) => {
+      document.getElementById(`aud-tab-${t}`).classList.add('hidden');
+    });
+    document.getElementById(`aud-tab-${tabKey}`).classList.remove('hidden');
+    document.querySelectorAll('.aud-subtab').forEach((b) => {
+      b.classList.remove('bg-teal-400', 'text-slate-950', 'font-extrabold');
+      b.classList.add('text-slate-300', 'font-bold');
+    });
+    if (btn) {
+      btn.classList.remove('text-slate-300', 'font-bold');
+      btn.classList.add('bg-teal-400', 'text-slate-950', 'font-extrabold');
+    }
+  };
+
+  window.ccPreviewBuiltInBgm = async function (presetId) {
+    showToast('Menyiapkan musik bawaan...', true);
+    const url = await getBuiltInBgmUrl(presetId);
+    const player = document.getElementById('editorAssetPreviewPlayer');
+    player.src = url;
+    player.volume = 0.5;
+    await player.play().catch(() => {});
+    showToast('Memutar musik bawaan');
+  };
+
+  window.ccUseBuiltInBgm = async function (presetId, label) {
+    const player = document.getElementById('editorAssetPreviewPlayer');
+    if (player) player.pause();
+    showToast('Memasang musik ke timeline...', true);
+    const url = await getBuiltInBgmUrl(presetId);
+    pushHistory();
+    const tot = Math.max(5, getTotalDuration());
+    const aud = {
+      id: 'aud_' + Date.now(),
+      name: label,
+      kind: 'bgm',
+      url,
+      start: Number(state.playhead.toFixed(1)),
+      end: Number(tot.toFixed(1)),
+      volume: 0.35,
+    };
+    state.audios.push(aud);
+    state.sel = { kind: 'audio', id: aud.id };
+    renderTimeline();
+    showToast(`Musik "${label}" terpasang di track Audio!`);
+  };
+
+  window.ccAddSfxDirect = function (sfxType, label) {
+    pushHistory();
+    const tot = Math.max(5, getTotalDuration());
+    const aud = {
+      id: 'sfx_' + Date.now(),
+      name: label,
+      kind: 'sfx',
+      sfxType,
+      start: Number(state.playhead.toFixed(1)),
+      end: Number(Math.min(tot, state.playhead + 1.5).toFixed(1)),
+      volume: 0.9,
+    };
+    state.audios.push(aud);
+    state.sel = { kind: 'audio', id: aud.id };
+    renderTimeline();
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    window.playAnimeSfx(sfxType, ctx, ctx.destination, 1.5);
+    showToast(`Efek ${label} dipasang di detik ${aud.start}d!`);
+  };
+
+  window.ccSetVideoEffect = function (fxType, label) {
+    pushHistory();
+    state.videoEffect = fxType;
+    ccRenderPreview();
+    showToast(`Efek Layar: ${label}`);
+  };
+
+  window.ccApplyTextPreset = function (sampleText, styleMode, color, yPos) {
+    pushHistory();
+    const tot = Math.max(5, getTotalDuration());
+    const txt = {
+      id: 'txt_' + Date.now(),
+      text: sampleText,
+      start: Number(state.playhead.toFixed(1)),
+      end: Number(Math.min(tot, state.playhead + 2.5).toFixed(1)),
+      x: 0.5,
+      y: yPos || 0.2,
+      scale: 1.15,
+      color,
+      styleMode,
+    };
+    state.texts.push(txt);
+    state.sel = { kind: 'text', id: txt.id };
+    document.getElementById('edOverlayText').value = txt.text;
+    renderTimeline();
+    ccRenderPreview();
+    showToast('Template judul ditambahkan!');
+  };
+
   function pushHistory() {
     const snap = JSON.stringify({
       clips: state.clips,
@@ -421,6 +822,7 @@
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
       audios: state.audios,
+      videoEffect: state.videoEffect,
     });
     state.undo.push(snap);
     if (state.undo.length > 25) state.undo.shift();
@@ -433,6 +835,7 @@
     state.texts = data.texts || [];
     state.stickers = data.stickers || [];
     state.audios = data.audios || [];
+    state.videoEffect = data.videoEffect || 'none';
     state.overlays = (data.overlays || []).map((o) => {
       const img = new Image();
       img.src = o.imgData;
@@ -450,6 +853,7 @@
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
       audios: state.audios,
+      videoEffect: state.videoEffect,
     }));
     applySnapshot(state.undo.pop());
     showToast('Undo');
@@ -463,6 +867,7 @@
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
       audios: state.audios,
+      videoEffect: state.videoEffect,
     }));
     applySnapshot(state.redo.pop());
     showToast('Redo');
@@ -503,7 +908,6 @@
     const innerStage = document.getElementById('timelineInnerStage');
     if (innerStage) innerStage.style.width = `${stageW}px`;
 
-    // Ruler
     const secCount = Math.max(5, Math.ceil(totalDur + 1));
     let rulerHtml = '';
     for (let s = 0; s <= secCount; s++) {
@@ -511,7 +915,6 @@
     }
     document.getElementById('timelineRulerTicks').innerHTML = rulerHtml;
 
-    // Video Filmstrip Row
     const videoRow = document.getElementById('editorVideoTrackRow');
     videoRow.innerHTML = state.clips.map((clip, idx) => {
       const dur = Math.max(0.3, (clip.trimEnd - clip.trimStart) / clip.speed);
@@ -545,7 +948,6 @@
       `;
     }).join('');
 
-    // Overlay Row
     const ovRow = document.getElementById('editorOverlayTrackRow');
     ovRow.style.width = `${stageW}px`;
     ovRow.innerHTML = state.overlays.map((ov) => {
@@ -553,7 +955,7 @@
       const wPx = Math.max(36, Math.round((ov.end - ov.start) * state.pxPerSec));
       const isSel = state.sel.kind === 'overlay' && state.sel.id === ov.id;
       return `
-        <div onclick="ccSelectItem('overlay','${ov.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-indigo-500/90 text-white px-1 flex items-center justify-between text-[9.5px] font-bold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
+        <div onclick="ccSelectItem('overlay','${ov.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-indigo-500/90 text-white px-1 flex items-center justify-between text-[9px] font-bold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
           <span onpointerdown="ccStartTrimDrag(event,'overlay','${ov.id}','left')" class="w-2 h-full bg-white/50 rounded-l cursor-ew-resize shrink-0"></span>
           <span class="truncate px-1">🖼️ ${ov.name}</span>
           <span onpointerdown="ccStartTrimDrag(event,'overlay','${ov.id}','right')" class="w-2 h-full bg-white/50 rounded-r cursor-ew-resize shrink-0"></span>
@@ -561,7 +963,6 @@
       `;
     }).join('');
 
-    // Text & Sticker Row
     const txtRow = document.getElementById('editorTextTrackRow');
     txtRow.style.width = `${stageW}px`;
     const mergedTextLayers = [
@@ -573,7 +974,7 @@
       const wPx = Math.max(38, Math.round((item.end - item.start) * state.pxPerSec));
       const isSel = state.sel.kind === item._k && state.sel.id === item.id;
       return `
-        <div onclick="ccSelectItem('${item._k}','${item.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-amber-500/90 text-slate-950 px-1 flex items-center justify-between text-[9.5px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
+        <div onclick="ccSelectItem('${item._k}','${item.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-amber-500/90 text-slate-950 px-1 flex items-center justify-between text-[9px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
           <span onpointerdown="ccStartTrimDrag(event,'${item._k}','${item.id}','left')" class="w-2 h-full bg-white/60 rounded-l cursor-ew-resize shrink-0"></span>
           <span class="truncate px-1">${item._lbl}</span>
           <span onpointerdown="ccStartTrimDrag(event,'${item._k}','${item.id}','right')" class="w-2 h-full bg-white/60 rounded-r cursor-ew-resize shrink-0"></span>
@@ -581,7 +982,6 @@
       `;
     }).join('');
 
-    // Audio Row
     const audRow = document.getElementById('editorAudioTrackRow');
     audRow.style.width = `${stageW}px`;
     audRow.innerHTML = state.audios.map((aud) => {
@@ -589,7 +989,7 @@
       const wPx = Math.max(38, Math.round((aud.end - aud.start) * state.pxPerSec));
       const isSel = state.sel.kind === 'audio' && state.sel.id === aud.id;
       return `
-        <div onclick="ccSelectItem('audio','${aud.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-teal-400/90 text-slate-950 px-1 flex items-center justify-between text-[9.5px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
+        <div onclick="ccSelectItem('audio','${aud.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-teal-400/90 text-slate-950 px-1 flex items-center justify-between text-[9px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
           <span onpointerdown="ccStartTrimDrag(event,'audio','${aud.id}','left')" class="w-2 h-full bg-white/60 rounded-l cursor-ew-resize shrink-0"></span>
           <span class="truncate px-1">🎵 ${aud.name}</span>
           <span onpointerdown="ccStartTrimDrag(event,'audio','${aud.id}','right')" class="w-2 h-full bg-white/60 rounded-r cursor-ew-resize shrink-0"></span>
@@ -620,9 +1020,9 @@
         ccOpenDrawer('text', 'Edit Teks & Subtitel');
       }
     } else if (kind === 'sticker' || kind === 'overlay') {
-      ccOpenDrawer('overlay', 'Overlay PIP & Stiker');
+      ccOpenDrawer('overlay', 'Stiker & Overlay PIP');
     } else if (kind === 'audio') {
-      ccOpenDrawer('audio', 'Audio, BGM, SFX & Voiceover');
+      ccOpenDrawer('audio', 'Pustaka Musik & Efek Suara');
     }
     renderTimeline();
     ccRenderPreview();
@@ -723,9 +1123,7 @@
   }
 
   function getInterpolatedKf(clip, localElapsed) {
-    if (!clip.keyframes || !clip.keyframes.length) {
-      return { zoom: clip.zoom || 100, posX: 0, posY: 0 };
-    }
+    if (!clip.keyframes || !clip.keyframes.length) return { zoom: clip.zoom || 100, posX: 0, posY: 0 };
     if (clip.keyframes.length === 1) return clip.keyframes[0];
     const kfs = clip.keyframes;
     if (localElapsed <= kfs[0].time) return kfs[0];
@@ -741,6 +1139,68 @@
       }
     }
     return { zoom: clip.zoom || 100, posX: 0, posY: 0 };
+  }
+
+  // RENDER EFEK LAYAR BAWAAN CAPCUT (SPEED LINES, HUJAN, PARTIKEL, BAR 21:9, GLITCH, VIGNETTE)
+  function drawScreenVideoEffect(ctx, fxType, t, cw, ch) {
+    if (!fxType || fxType === 'none') return;
+    ctx.save();
+
+    if (fxType === 'speedlines') {
+      const cx = cw / 2;
+      const cy = ch / 2;
+      const maxR = Math.hypot(cx, cy);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      for (let i = 0; i < 42; i++) {
+        const angle = (i / 42) * Math.PI * 2 + Math.sin(t * 18 + i) * 0.03;
+        const innerR = maxR * (0.58 + ((i * 7 + Math.floor(t * 24)) % 10) * 0.022);
+        ctx.lineWidth = (i % 3) + 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * innerR, cy + Math.sin(angle) * innerR);
+        ctx.lineTo(cx + Math.cos(angle) * maxR, cy + Math.sin(angle) * maxR);
+        ctx.stroke();
+      }
+    } else if (fxType === 'rain') {
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.52)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 65; i++) {
+        const rx = ((i * 97 + t * 240) % (cw + 100)) - 50;
+        const ry = ((i * 53 + t * 980) % (ch + 100)) - 50;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 10, ry + 32);
+        ctx.stroke();
+      }
+    } else if (fxType === 'particles') {
+      for (let i = 0; i < 28; i++) {
+        const px = ((i * 137 + Math.sin(t * 1.4 + i) * 45) % cw + cw) % cw;
+        const py = ((ch - ((t * 55 + i * 71) % ch)) + ch) % ch;
+        const r = 2.5 + (i % 4) * 1.6;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.75)' : 'rgba(56, 189, 248, 0.75)';
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (fxType === 'cinema') {
+      const barH = Math.round(ch * 0.11);
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, cw, barH);
+      ctx.fillRect(0, ch - barH, cw, barH);
+    } else if (fxType === 'glitch') {
+      const bandY = ((t * 420) % ch);
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.22)';
+      ctx.fillRect(0, bandY, cw, 18);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
+      ctx.fillRect(0, (bandY + 90) % ch, cw, 12);
+    } else if (fxType === 'vignette') {
+      const grad = ctx.createRadialGradient(cw / 2, ch / 2, cw * 0.25, cw / 2, ch / 2, cw * 0.72);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.78)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+    }
+
+    ctx.restore();
   }
 
   function drawFrameComposited(ctx, vid, t, cw, ch, isExporting) {
@@ -802,9 +1262,11 @@
       }
     }
 
+    // Efek Layar Video CapCut
+    drawScreenVideoEffect(ctx, state.videoEffect, t, cw, ch);
+
     let activeBox = null;
 
-    // Overlays
     state.overlays.forEach((ov) => {
       if (t >= ov.start && t <= ov.end && ov.imgObj && ov.imgObj.complete) {
         const w = cw * (ov.scale || 0.42);
@@ -818,7 +1280,6 @@
       }
     });
 
-    // Stickers
     state.stickers.forEach((st) => {
       if (t >= st.start && t <= st.end) {
         const res = drawStickerLayerOnCanvas(ctx, st, cw, ch);
@@ -828,7 +1289,6 @@
       }
     });
 
-    // Texts
     state.texts.forEach((txt) => {
       if (t >= txt.start && t <= txt.end) {
         const res = drawTextLayerOnCanvas(ctx, txt, cw, ch);
@@ -949,9 +1409,6 @@
     return null;
   }
 
-  // =========================================================
-  // AKSI EDIT & FITUR UNGGULAN (AI AUTO-SUBTITLE, SPLIT, DLL)
-  // =========================================================
   window.addVideoClipToEditor = async function (url, title = 'Klip Video', existingThumb = '') {
     if (!url) return;
     showToast('Memuat filmstrip ke timeline...', true);
@@ -1077,7 +1534,6 @@
     showToast('Teks ditambahkan! Geser langsung di layar video.');
   };
 
-  // FITUR LEBIH BAGUS DARI CAPCUT: AI AUTO-SUBTITLE SPLITTER
   window.ccAutoSplitSubtitles = function () {
     const raw = document.getElementById('edOverlayText').value.trim()
       || document.getElementById('voiceScriptInput')?.value?.trim()
@@ -1199,28 +1655,6 @@
     renderTimeline();
     showToast(`Audio "${aud.name}" masuk timeline!`);
     input.value = '';
-  };
-
-  window.ccAddSfxBlock = function () {
-    const sfxType = document.getElementById('edSfxSelect').value;
-    const labels = { boom: '💥 Boom', punch: '👊 Punch', wind: '🍃 Angin', sparkle: '✨ Sparkle' };
-    pushHistory();
-    const tot = Math.max(5, getTotalDuration());
-    const aud = {
-      id: 'sfx_' + Date.now(),
-      name: labels[sfxType] || 'SFX',
-      kind: 'sfx',
-      sfxType,
-      start: Number(state.playhead.toFixed(1)),
-      end: Number(Math.min(tot, state.playhead + 1.8).toFixed(1)),
-      volume: 0.85,
-    };
-    state.audios.push(aud);
-    state.sel = { kind: 'audio', id: aud.id };
-    renderTimeline();
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    playAnimeSfx(sfxType, ctx, ctx.destination, 1.8);
-    showToast(`SFX ${aud.name} ditambahkan!`);
   };
 
   window.ccToggleRecordVo = async function () {
@@ -1491,8 +1925,10 @@
     if (state.rafId) cancelAnimationFrame(state.rafId);
     const vid = document.getElementById('editorPreviewVideo');
     const bgm = document.getElementById('editorPreviewBgm');
+    const assetPlayer = document.getElementById('editorAssetPreviewPlayer');
     if (vid) vid.pause();
     if (bgm) bgm.pause();
+    if (assetPlayer) assetPlayer.pause();
     const icon = document.getElementById('editorPlayIcon');
     if (icon) icon.setAttribute('data-lucide', 'play');
     if (window.lucide) lucide.createIcons();
@@ -1531,6 +1967,7 @@
       const players = state.audios.filter((a) => a.url).map((a) => {
         const el = new Audio(a.url);
         el.crossOrigin = 'anonymous';
+        el.loop = a.kind === 'bgm';
         const gain = audioCtx.createGain();
         gain.gain.value = a.volume ?? 0.35;
         audioCtx.createMediaElementSource(el).connect(gain);
@@ -1594,7 +2031,7 @@
           sfxList.forEach((s) => {
             if (!s.done && simT >= s.meta.start) {
               s.done = true;
-              playAnimeSfx(s.meta.sfxType, audioCtx, dest, 1.8);
+              window.playAnimeSfx(s.meta.sfxType, audioCtx, dest, 1.6);
             }
           });
 
