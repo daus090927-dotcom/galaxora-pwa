@@ -1,419 +1,699 @@
-// capcut-editor.js — Mesin Editor Video Identik CapCut dengan Pustaka Musik, SFX, Efek Layar & Filter Bawaan
+// capcut-editor.js — Galaxora Cut: Dual Editing Mode (Donghua/Anime 3D & Bebas) + Template Center Ala CapCut
 (function () {
   const hostSection = document.getElementById('tab-editor');
   if (!hostSection) return;
 
+  // =========================================================
+  // KOLEKSI TEMPLATE BAWAAN CAPCUT (DONGHUA, ANIME 3D & BEBAS)
+  // =========================================================
+  const CAPCUT_TEMPLATES = [
+    {
+      id: 'tpl_donghua_battle',
+      category: 'donghua',
+      badge: '🔥 Donghua 3D',
+      title: 'Donghua Kultivasi & Pertarungan Epik',
+      desc: 'Intro judul emas, efek garis jurus, transisi flash & BGM pertarungan.',
+      duration: '5.0d',
+      aspect: '16:9',
+      bgMode: 'blur',
+      bgmId: 'anime_battle',
+      bgmName: 'Anime Battle Epic',
+      vfx: 'speedlines',
+      filter: 'saturate(1.5) contrast(1.16)',
+      transition: 'flash',
+      sfx: 'slash',
+      titleText: 'EPISODE 1: KEBANGKITAN JIWA',
+      titleStyle: 'yellow_box',
+      titleColor: '#0F172A',
+      subText: 'Kekuatan sejati baru saja dimulai!',
+      subStyle: 'outline',
+      subColor: '#FACC15',
+      gradient: 'from-amber-500 via-orange-600 to-rose-700',
+    },
+    {
+      id: 'tpl_anime_drama',
+      category: 'donghua',
+      badge: '🎬 Anime 3D',
+      title: 'Drama Anak SMA & Monolog Senja',
+      desc: 'Nuansa hangat senja, bar sinematik 21:9, partikel cahaya & piano haru.',
+      duration: '6.0d',
+      aspect: '16:9',
+      bgMode: 'blur',
+      bgmId: 'sad_piano',
+      bgmName: 'Piano Sedih & Haru',
+      vfx: 'particles',
+      filter: 'sepia(0.32) saturate(1.42) brightness(1.06)',
+      transition: 'fade',
+      sfx: 'wind',
+      titleText: 'CERITA KITA DI ATAP SEKOLAH',
+      titleStyle: 'box',
+      titleColor: '#FFFFFF',
+      subText: 'Jangan pernah menyerah pada mimpimu.',
+      subStyle: 'outline',
+      subColor: '#FFFFFF',
+      gradient: 'from-indigo-500 via-purple-600 to-pink-600',
+    },
+    {
+      id: 'tpl_detective_mystery',
+      category: 'donghua',
+      badge: '🕵️ Misteri',
+      title: 'Kasus Detektif & Plot Twist Malam',
+      desc: 'Filter malam gelap, efek hujan dramatis, detak jantung & stiker REC.',
+      duration: '5.0d',
+      aspect: '16:9',
+      bgMode: 'blur',
+      bgmId: 'detective_mystery',
+      bgmName: 'Misteri Detektif',
+      vfx: 'rain',
+      filter: 'brightness(0.8) contrast(1.32) hue-rotate(195deg)',
+      transition: 'zoom',
+      sfx: 'heartbeat',
+      titleText: 'PETUNJUK TERAKHIR',
+      titleStyle: 'neon',
+      titleColor: '#00E5FF',
+      subText: 'Siapa dalang di balik semua kejadian ini?',
+      subStyle: 'box',
+      subColor: '#FFFFFF',
+      gradient: 'from-slate-800 via-cyan-900 to-blue-950',
+    },
+    {
+      id: 'tpl_jj_viral',
+      category: 'bebas',
+      badge: '⚡ Jedag-Jedug',
+      title: 'Jedag-Jedug Phonk Bass Beat Sync',
+      desc: 'Rasio 9:16 TikTok/Shorts, shake impact, glitch RGB & bass Phonk.',
+      duration: '5.0d',
+      aspect: '9:16',
+      bgMode: 'blur',
+      bgmId: 'phonk_action',
+      bgmName: 'Phonk Jedag-Jedug',
+      vfx: 'glitch',
+      filter: 'contrast(1.42) saturate(1.3)',
+      transition: 'shake',
+      sfx: 'boom',
+      titleText: 'MODE SERIUS AKTIF 🔥',
+      titleStyle: 'yellow_box',
+      titleColor: '#0F172A',
+      subText: 'GAS TERUS TANPA REM!',
+      subStyle: 'neon',
+      subColor: '#00E5FF',
+      gradient: 'from-cyan-500 via-blue-600 to-indigo-800',
+    },
+    {
+      id: 'tpl_vlog_chill',
+      category: 'bebas',
+      badge: '🌅 Edit Bebas',
+      title: 'Aesthetic Daily Vlog & Lo-Fi Chill',
+      desc: 'Warna pastel lembut, transisi fade halus & musik Lo-Fi santai.',
+      duration: '5.0d',
+      aspect: '9:16',
+      bgMode: 'blur',
+      bgmId: 'lofi_sunset',
+      bgmName: 'Lo-Fi Senja Chill',
+      vfx: 'none',
+      filter: 'brightness(1.07) contrast(0.95) saturate(1.22)',
+      transition: 'fade',
+      sfx: 'sparkle',
+      titleText: 'DAILY VLOG • HARI INI',
+      titleStyle: 'box',
+      titleColor: '#FFFFFF',
+      subText: 'Menikmati sore yang tenang.',
+      subStyle: 'outline',
+      subColor: '#FFFFFF',
+      gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
+    },
+    {
+      id: 'tpl_comedy_skit',
+      category: 'bebas',
+      badge: '😂 Komedi',
+      title: 'Sketsa Komedi & Momen Kocak',
+      desc: 'Warna cerah, efek bonk lucu, stiker reaksi & BGM komedi ceria.',
+      duration: '5.0d',
+      aspect: '16:9',
+      bgMode: 'blur',
+      bgmId: 'comedy_fun',
+      bgmName: 'Komedi & Lucu',
+      vfx: 'none',
+      filter: 'saturate(1.45) contrast(1.1)',
+      transition: 'zoom',
+      sfx: 'bonk',
+      titleText: 'KETIKA EKSPEKTASI VS REALITA',
+      titleStyle: 'yellow_box',
+      titleColor: '#0F172A',
+      subText: 'Lah kok malah begini?!',
+      subStyle: 'outline',
+      subColor: '#FFFFFF',
+      gradient: 'from-yellow-500 via-amber-500 to-orange-600',
+    },
+  ];
+
+  // =========================================================
+  // RENDER STRUKTUR HALAMAN CAPCUT (HUB BERANDA + TEMPLATE + STUDIO TIMELINE)
+  // =========================================================
   hostSection.className = 'hidden fade-in h-screen md:h-[760px] flex flex-col bg-[#0A0B0E] text-white select-none';
   hostSection.innerHTML = `
-    <!-- 1. TOP BAR CAPCUT -->
-    <div class="h-12 px-3.5 bg-[#0A0B0E] border-b border-white/[0.07] flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="switchTab('home')" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-200" title="Tutup Editor">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-        <span class="text-xs font-extrabold tracking-tight text-slate-300 hidden sm:inline">Galaxora Cut Studio</span>
-      </div>
-
-      <div class="flex items-center gap-1.5">
-        <select id="edResolutionSelect" class="bg-white/[0.08] text-white text-[11px] font-bold px-2.5 py-1 rounded-md focus:outline-none cursor-pointer">
-          <option value="1080p" class="text-slate-900">1080p • 60fps</option>
-          <option value="720p" class="text-slate-900">720p • 30fps</option>
-        </select>
-        <button type="button" onclick="ccUndo()" class="p-1.5 rounded bg-white/[0.07] text-slate-300 hover:text-white" title="Undo">
-          <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
-        </button>
-        <button type="button" onclick="ccRedo()" class="p-1.5 rounded bg-white/[0.07] text-slate-300 hover:text-white" title="Redo">
-          <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
-
-      <button id="btnExportEditedVideo" onclick="ccExportProject()" class="spring-btn px-4 py-1.5 rounded-md bg-[#00E5FF] hover:bg-[#38BDF8] text-[#050811] text-xs font-extrabold tracking-wide shadow-md shadow-cyan-500/20">
-        <span id="btnExportEditedText">Export</span>
-      </button>
-    </div>
-
-    <!-- 2. PREVIEW VIEWPORT (DIRECT DRAG, SNAP & BOUNDING BOX) -->
-    <div class="flex-1 min-h-0 bg-[#050608] relative flex items-center justify-center p-2 overflow-hidden">
-      <div class="relative w-full h-full max-w-[820px] flex items-center justify-center">
-        <canvas id="editorCanvas" width="1280" height="720" class="max-w-full max-h-full rounded-md shadow-2xl border border-white/[0.06] bg-black touch-none cursor-move"></canvas>
-        <video id="editorPreviewVideo" class="hidden" playsinline crossorigin="anonymous"></video>
-        <audio id="editorPreviewBgm" class="hidden" loop crossorigin="anonymous"></audio>
-        <audio id="editorAssetPreviewPlayer" class="hidden"></audio>
-
-        <div id="editorEmptyOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-[#0A0B0E]/95 rounded-xl">
-          <button type="button" onclick="openPickerModal()" class="w-12 h-12 rounded-2xl bg-[#00E5FF] text-slate-950 flex items-center justify-center shadow-lg shadow-cyan-500/25 mb-2.5 hover:scale-105 transition">
-            <i data-lucide="plus" class="w-6 h-6 stroke-[2.8]"></i>
+    <!-- =========================================================
+         VIEW A: BERANDA CAPCUT & PUSAT TEMPLATE (CAPCUT HUB)
+         ========================================================= -->
+    <div id="ccHubView" class="flex-1 flex flex-col overflow-hidden bg-[#0A0B0E]">
+      <!-- Top Bar CapCut Hub -->
+      <div class="h-13 px-4 py-3 border-b border-white/[0.07] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="switchTab('home')" class="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-white/15 flex items-center justify-center text-slate-200" title="Kembali ke Galaxora">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
-          <p class="text-sm font-extrabold text-white">Proyek Baru</p>
-          <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Ambil video dari galeri Galaxora AI atau unggah klip dari perangkat untuk mulai mengedit.</p>
-          <div class="flex items-center gap-2 mt-3">
-            <button type="button" onclick="openPickerModal()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-cyan-300">
-              Pilih Galeri
-            </button>
-            <button type="button" onclick="document.getElementById('editorUploadVideoInput').click()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white">
-              Unggah Lokal
-            </button>
+          <div>
+            <h2 class="text-sm font-extrabold tracking-tight flex items-center gap-1.5">
+              <span>Galaxora Cut</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#00E5FF]/20 text-[#00E5FF] text-[9.5px] font-extrabold">CAPCUT MODE</span>
+            </h2>
           </div>
         </div>
+
+        <button type="button" onclick="ccStartNewWorkspace('bebas')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-bold text-cyan-300 flex items-center gap-1">
+          <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+          <span>Buka Timeline</span>
+        </button>
+      </div>
+
+      <!-- Konten Hub Scrollable -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- SUB-VIEW 1: BERANDA DUAL EDITING -->
+        <div id="ccHubTab-home" class="space-y-5">
+          <!-- DUA KARTU PENGEDITAN UTAMA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Pengeditan 1: Anime 3D & Donghua -->
+            <div onclick="ccStartNewWorkspace('donghua')" class="cursor-pointer rounded-2xl p-4 bg-gradient-to-br from-[#584CF4] via-[#4338CA] to-[#1E1B4B] border border-indigo-400/30 shadow-lg shadow-indigo-500/20 hover:scale-[0.99] transition flex items-center justify-between">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[9.5px] font-black uppercase">Pengeditan 1 • Khusus Anime</span>
+                <h3 class="text-base font-extrabold text-white">Edit Anime 3D & Donghua</h3>
+                <p class="text-[11px] text-indigo-200">Preset subtitel donghua, efek jurus, aura partikel & BGM pertarungan.</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 ml-3">
+                <i data-lucide="sparkles" class="w-6 h-6 text-amber-300"></i>
+              </div>
+            </div>
+
+            <!-- Pengeditan 2: Edit Video Bebas -->
+            <div onclick="ccStartNewWorkspace('bebas')" class="cursor-pointer rounded-2xl p-4 bg-gradient-to-br from-[#00E5FF] via-[#0284C7] to-[#0F172A] border border-cyan-300/30 shadow-lg shadow-cyan-500/20 hover:scale-[0.99] transition flex items-center justify-between">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-950 text-[#00E5FF] text-[9.5px] font-black uppercase">Pengeditan 2 • Multi-Track</span>
+                <h3 class="text-base font-extrabold text-white">Proyek Baru (Edit Bebas)</h3>
+                <p class="text-[11px] text-cyan-100">Edit video bebas dari HP/PC atau Galeri AI: vlog, jedag-jedug & konten.</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-slate-950/30 flex items-center justify-center shrink-0 ml-3">
+                <i data-lucide="plus" class="w-6 h-6 text-white stroke-[2.8]"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- BARIS IKON ALAT CEPAT CAPCUT -->
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <button type="button" onclick="ccSwitchHubTab('templates')" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 space-y-1">
+              <i data-lucide="layout-template" class="w-5 h-5 mx-auto text-cyan-400"></i>
+              <p class="text-[10.5px] font-bold">Template</p>
+            </button>
+            <button type="button" onclick="ccStartNewWorkspace('donghua'); openPickerModal();" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 space-y-1">
+              <i data-lucide="film" class="w-5 h-5 mx-auto text-amber-400"></i>
+              <p class="text-[10.5px] font-bold">Galeri AI</p>
+            </button>
+            <button type="button" onclick="ccStartNewWorkspace('bebas'); document.getElementById('editorUploadVideoInput').click();" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 space-y-1">
+              <i data-lucide="folder-up" class="w-5 h-5 mx-auto text-emerald-400"></i>
+              <p class="text-[10.5px] font-bold">Impor HP/PC</p>
+            </button>
+            <button type="button" onclick="ccQuickAutoCut()" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 space-y-1">
+              <i data-lucide="wand-2" class="w-5 h-5 mx-auto text-purple-400"></i>
+              <p class="text-[10.5px] font-bold">Auto Cut</p>
+            </button>
+          </div>
+
+          <!-- REKOMENDASI TEMPLATE POPULER -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs uppercase tracking-wider font-extrabold text-slate-400">Template Populer Siap Pakai</h4>
+              <button type="button" onclick="ccSwitchHubTab('templates')" class="text-xs font-bold text-[#00E5FF]">Lihat Semua →</button>
+            </div>
+            <div id="ccHubFeaturedTemplates" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- DRAF PROYEK TERSIMPAN -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs uppercase tracking-wider font-extrabold text-slate-400">Draf Proyek Kamu</h4>
+              <span class="text-[10.5px] text-slate-500">Tersimpan otomatis di browser</span>
+            </div>
+            <div id="ccSavedDraftsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: TEMPAT TEMPLETAN LENGKAP (PUSAT TEMPLATE CAPCUT) -->
+        <div id="ccHubTab-templates" class="hidden space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-white">Tempat Templetan CapCut</h3>
+              <p class="text-[11px] text-slate-400">Pilih template, masukkan klipmu, efek & subtitel langsung terpasang otomatis.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="ccFilterTemplates('all', this)" class="tpl-cat-btn px-3 py-1 rounded-full bg-[#00E5FF] text-slate-950 text-[11px] font-extrabold">Semua</button>
+              <button type="button" onclick="ccFilterTemplates('donghua', this)" class="tpl-cat-btn px-3 py-1 rounded-full bg-white/10 text-slate-300 text-[11px] font-bold">⚔️ Anime 3D / Donghua</button>
+              <button type="button" onclick="ccFilterTemplates('bebas', this)" class="tpl-cat-btn px-3 py-1 rounded-full bg-white/10 text-slate-300 text-[11px] font-bold">🔥 Video Bebas</button>
+            </div>
+          </div>
+
+          <div id="ccFullTemplatesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar Hub CapCut (Edit | Template) -->
+      <div class="h-14 bg-[#0D0F14] border-t border-white/[0.08] flex items-center justify-around shrink-0">
+        <button type="button" id="hubNav-home" onclick="ccSwitchHubTab('home')" class="flex flex-col items-center gap-0.5 text-[#00E5FF]">
+          <i data-lucide="scissors" class="w-4 h-4"></i>
+          <span class="text-[10.5px] font-extrabold">Edit (2 Mode)</span>
+        </button>
+        <button type="button" id="hubNav-templates" onclick="ccSwitchHubTab('templates')" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-white">
+          <i data-lucide="layout-template" class="w-4 h-4"></i>
+          <span class="text-[10.5px] font-bold">Template</span>
+        </button>
       </div>
     </div>
 
-    <!-- 3. TRANSPORT & KEYFRAME BAR -->
-    <div class="h-10 px-3.5 bg-[#0D0F14] border-t border-b border-white/[0.06] flex items-center justify-between shrink-0">
-      <div class="text-[11px] font-bold tabular-nums">
-        <span id="editorCurTimeLabel" class="text-white">00:00.0</span>
-        <span class="text-slate-500"> / </span>
-        <span id="editorTotTimeLabel" class="text-slate-400">00:00.0</span>
-      </div>
+    <!-- =========================================================
+         VIEW B: WORKSPACE TIMELINE EDITOR CAPCUT (LAYAR PENUH)
+         ========================================================= -->
+    <div id="ccEditorWorkspace" class="hidden flex-1 flex flex-col overflow-hidden">
+      <!-- 1. TOP BAR WORKSPACE -->
+      <div class="h-12 px-3.5 bg-[#0A0B0E] border-b border-white/[0.07] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="ccReturnToHub()" class="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-white/15 flex items-center justify-center text-slate-200" title="Kembali ke Beranda CapCut">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <span id="ccWorkspaceModeBadge" class="px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-300 text-[10px] font-extrabold">Mode: Donghua 3D</span>
+        </div>
 
-      <div class="flex items-center gap-3">
-        <button type="button" onclick="ccStepPlayhead(-0.1)" class="p-1 text-slate-300 hover:text-white" title="Mundur 1 Frame">
-          <i data-lucide="skip-back" class="w-4 h-4"></i>
-        </button>
-        <button type="button" onclick="ccTogglePlay()" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition">
-          <i id="editorPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
-        </button>
-        <button type="button" onclick="ccStepPlayhead(0.1)" class="p-1 text-slate-300 hover:text-white" title="Maju 1 Frame">
-          <i data-lucide="skip-forward" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-1.5">
-        <button type="button" onclick="ccToggleKeyframe()" class="px-2 py-1 rounded bg-white/[0.08] hover:bg-white/15 text-[10.5px] font-bold text-amber-300" title="Tambah/Hapus Keyframe Kamera">
-          ◇+
-        </button>
-        <button type="button" onclick="ccSplitAtPlayhead()" class="px-2 py-1 rounded bg-white/[0.08] hover:bg-white/15 text-[10.5px] font-bold text-cyan-300 flex items-center gap-1">
-          <i data-lucide="scissors" class="w-3 h-3"></i>
-          <span>Bagi</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 4. MAGNETIC MULTI-TRACK TIMELINE (FIXED CENTER WHITE PLAYHEAD) -->
-    <div class="h-[195px] md:h-[210px] bg-[#111319] relative flex flex-col overflow-hidden shrink-0">
-      <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
-        <div class="w-3 h-2.5 bg-white rounded-b-sm shadow"></div>
-        <div class="w-[2px] flex-1 bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"></div>
-      </div>
-
-      <div class="h-5 bg-[#0D0F14] border-b border-white/[0.06] flex items-center justify-between px-3 text-[9px] font-bold text-slate-500 shrink-0">
-        <span>Geser timeline di bawah garis putih</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="ccZoomTimeline(-14)" class="px-1.5 rounded bg-white/10 text-white">-</button>
-          <span id="tlZoomLabel">100%</span>
-          <button type="button" onclick="ccZoomTimeline(14)" class="px-1.5 rounded bg-white/10 text-white">+</button>
+          <select id="edResolutionSelect" class="bg-white/[0.08] text-white text-[10.5px] font-bold px-2 py-1 rounded-md focus:outline-none cursor-pointer">
+            <option value="1080p" class="text-slate-900">1080p • 60fps</option>
+            <option value="720p" class="text-slate-900">720p • 30fps</option>
+          </select>
+          <button type="button" onclick="ccUndo()" class="p-1.5 rounded bg-white/[0.07] text-slate-300 hover:text-white" title="Undo">
+            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" onclick="ccRedo()" class="p-1.5 rounded bg-white/[0.07] text-slate-300 hover:text-white" title="Redo">
+            <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" onclick="ccSaveProjectDraft()" class="p-1.5 rounded bg-white/[0.07] text-amber-300 hover:bg-white/15" title="Simpan Draf Proyek">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
-      </div>
 
-      <div id="timelineScrollBox" onscroll="ccOnTimelineScroll()" class="flex-1 overflow-x-auto overflow-y-auto no-scrollbar py-1.5 space-y-1.5 relative">
-        <div id="timelineInnerStage" class="relative min-w-full" style="padding-left: 50%; padding-right: 50%;">
-          <div id="timelineRulerTicks" class="h-4 flex items-end border-b border-white/10 mb-1 text-[9px] text-slate-400 font-mono"></div>
-
-          <!-- Track 1: Filmstrip Video -->
-          <div class="flex items-center h-[52px] mb-1">
-            <div id="editorVideoTrackRow" class="flex items-center"></div>
-            <button type="button" onclick="openPickerModal()" class="ml-2 w-9 h-11 rounded-lg bg-white text-black flex items-center justify-center shrink-0 shadow hover:scale-105 transition" title="Tambah Klip">
-              <i data-lucide="plus" class="w-5 h-5 stroke-[2.8]"></i>
-            </button>
-            <input type="file" id="editorUploadVideoInput" accept="video/*" multiple class="hidden" onchange="ccHandleVideoUpload(this)" />
-          </div>
-
-          <!-- Track 2: Overlay PIP -->
-          <div id="editorOverlayTrackRow" class="relative h-5 mb-1 bg-indigo-950/35 rounded"></div>
-          <input type="file" id="editorUploadOverlayInput" accept="image/*" class="hidden" onchange="ccHandleOverlayUpload(this)" />
-
-          <!-- Track 3: Multi-Text & Sticker -->
-          <div id="editorTextTrackRow" class="relative h-5 mb-1 bg-amber-950/35 rounded"></div>
-
-          <!-- Track 4: Audio, BGM, SFX & Voiceover -->
-          <div id="editorAudioTrackRow" class="relative h-5 bg-teal-950/35 rounded"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. CONTEXTUAL ASSET & PARAMETER DRAWER (PUSTAKA LENGKAP ALA CAPCUT) -->
-    <div id="capcutSubDrawer" class="hidden bg-[#151821] border-t border-white/10 px-3.5 py-2.5 space-y-2 shrink-0 max-h-[235px] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <span id="capcutDrawerTitle" class="text-xs font-extrabold text-cyan-400">Pustaka CapCut</span>
-        <button type="button" onclick="ccCloseDrawer()" class="p-1 rounded bg-white/10 text-slate-300 hover:text-white">
-          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        <button id="btnExportEditedVideo" onclick="ccExportProject()" class="spring-btn px-3.5 py-1.5 rounded-md bg-[#00E5FF] hover:bg-[#38BDF8] text-[#050811] text-xs font-extrabold tracking-wide shadow-md shadow-cyan-500/20">
+          <span id="btnExportEditedText">Export</span>
         </button>
       </div>
 
-      <!-- A. PANEL KECEPATAN & TRIM -->
-      <div id="cc-panel-speed" class="hidden space-y-2">
-        <div class="grid grid-cols-5 gap-1.5 text-center">
-          <button type="button" onclick="ccSetSpeed(0.5)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.5x Slow</button>
-          <button type="button" onclick="ccSetSpeed(0.75)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.75x</button>
-          <button type="button" onclick="ccSetSpeed(1.0)" class="py-1.5 rounded-lg bg-cyan-400/25 text-cyan-300 text-[11px] font-bold">1.0x Normal</button>
-          <button type="button" onclick="ccSetSpeed(1.5)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">1.5x Cepat</button>
-          <button type="button" onclick="ccSetSpeed(2.0)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">2.0x Aksi</button>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="text-[9px] text-slate-400 block">Trim Awal (d)</label>
-            <input id="edTrimStart" type="number" min="0" step="0.1" value="0" onchange="ccUpdateClipTrimZoom()" class="w-full rounded bg-white/10 px-2 py-1 text-xs font-bold text-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="text-[9px] text-slate-400 block">Trim Akhir (d)</label>
-            <input id="edTrimEnd" type="number" min="0.5" step="0.1" value="5" onchange="ccUpdateClipTrimZoom()" class="w-full rounded bg-white/10 px-2 py-1 text-xs font-bold text-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="text-[9px] text-slate-400 block">Zoom (<span id="edZoomLabel">100</span>%)</label>
-            <input id="edZoomRange" type="range" min="100" max="170" value="100" oninput="ccUpdateClipTrimZoom()" class="w-full accent-cyan-400" />
-          </div>
-        </div>
-      </div>
+      <!-- 2. PREVIEW VIEWPORT (DIRECT DRAG, SNAP & BOUNDING BOX) -->
+      <div class="flex-1 min-h-0 bg-[#050608] relative flex items-center justify-center p-2 overflow-hidden">
+        <div class="relative w-full h-full max-w-[820px] flex items-center justify-center">
+          <canvas id="editorCanvas" width="1280" height="720" class="max-w-full max-h-full rounded-md shadow-2xl border border-white/[0.06] bg-black touch-none cursor-move"></canvas>
+          <video id="editorPreviewVideo" class="hidden" playsinline crossorigin="anonymous"></video>
+          <audio id="editorPreviewBgm" class="hidden" loop crossorigin="anonymous"></audio>
+          <audio id="editorAssetPreviewPlayer" class="hidden"></audio>
 
-      <!-- B. PUSTAKA MUSIK BAWAAN, SFX & VOICEOVER (3 SUB-TAB) -->
-      <div id="cc-panel-audio" class="hidden space-y-2">
-        <div class="flex items-center justify-between gap-1.5">
-          <div class="flex gap-1 bg-white/5 p-1 rounded-lg">
-            <button type="button" onclick="ccSwitchAudioTab('bgm', this)" class="aud-subtab px-2.5 py-1 rounded-md bg-teal-400 text-slate-950 text-[10.5px] font-extrabold">🎵 Musik Bawaan</button>
-            <button type="button" onclick="ccSwitchAudioTab('sfx', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🔊 Efek Suara (SFX)</button>
-            <button type="button" onclick="ccSwitchAudioTab('custom', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🎙️ Galeri & Mic</button>
-          </div>
-          <label class="flex items-center gap-1 text-[10px] font-bold text-cyan-300 cursor-pointer shrink-0">
-            <input id="edAutoDuckCheck" type="checkbox" checked class="accent-cyan-400" />
-            <span>Auto-Duck</span>
-          </label>
-        </div>
-
-        <!-- Sub-Tab 1: 6 Musik Bawaan CapCut -->
-        <div id="aud-tab-bgm" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">⚔️ Anime Battle Epic</p>
-              <p class="text-[9.5px] text-slate-400">Aksi • 140 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('anime_battle')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('anime_battle', 'Anime Battle Epic')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">🌅 Lo-Fi Senja Chill</p>
-              <p class="text-[9.5px] text-slate-400">Santai • 80 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('lofi_sunset')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('lofi_sunset', 'Lo-Fi Senja Chill')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">🕵️ Misteri Detektif</p>
-              <p class="text-[9.5px] text-slate-400">Tegang • 105 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('detective_mystery')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('detective_mystery', 'Misteri Detektif')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">🎹 Piano Sedih & Haru</p>
-              <p class="text-[9.5px] text-slate-400">Drama • 70 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('sad_piano')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('sad_piano', 'Piano Sedih')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">🔥 Phonk Jedag-Jedug</p>
-              <p class="text-[9.5px] text-slate-400">Bass • 130 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('phonk_action')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('phonk_action', 'Phonk Jedag-Jedug')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white truncate">😂 Komedi & Lucu</p>
-              <p class="text-[9.5px] text-slate-400">Ceria • 120 BPM</p>
-            </div>
-            <div class="flex gap-1 shrink-0">
-              <button type="button" onclick="ccPreviewBuiltInBgm('comedy_fun')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
-              <button type="button" onclick="ccUseBuiltInBgm('comedy_fun', 'Komedi Lucu')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sub-Tab 2: 8 Efek Suara SFX Bawaan -->
-        <div id="aud-tab-sfx" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-          <button type="button" onclick="ccAddSfxDirect('slash', '⚔️ Pedang Slash')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-cyan-300">⚔️ Pedang Slash</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('boom', '💥 Ledakan Boom')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-amber-300">💥 Ledakan Boom</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('punch', '👊 Pukulan Berat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-rose-400">👊 Pukulan Berat</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('whoosh', '💨 Whoosh Cepat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-sky-300">💨 Whoosh Cepat</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('sparkle', '✨ Kejutan Sparkle')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-emerald-300">✨ Kejutan Sparkle</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('bonk', '🔨 Bonk Komedi')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-yellow-300">🔨 Bonk Komedi</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('wind', '🍃 Angin Malam')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-teal-300">🍃 Angin Malam</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-          <button type="button" onclick="ccAddSfxDirect('heartbeat', '💓 Detak Jantung')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
-            <p class="text-[10.5px] font-extrabold text-pink-400">💓 Detak Jantung</p>
-            <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
-          </button>
-        </div>
-
-        <!-- Sub-Tab 3: Galeri Musik AI, MP3 Lokal & Rekam Voiceover -->
-        <div id="aud-tab-custom" class="hidden space-y-2">
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="ccAddSelectedBgm()" class="py-1.5 px-2 rounded-lg bg-teal-400 text-slate-950 text-[10.5px] font-extrabold truncate">+ Musik Galeri</button>
-            <button type="button" onclick="document.getElementById('edUploadBgmInput').click()" class="py-1.5 px-2 rounded-lg bg-white/10 text-teal-300 text-[10.5px] font-bold truncate">+ File MP3</button>
-            <button type="button" id="btnEdRecordVo" onclick="ccToggleRecordVo()" class="py-1.5 px-2 rounded-lg bg-rose-500/25 text-rose-300 text-[10.5px] font-bold truncate">🎙️ Rekam VO</button>
-            <input type="file" id="edUploadBgmInput" accept="audio/*" class="hidden" onchange="ccHandleUploadBgm(this)" />
-          </div>
-          <div class="flex items-center gap-2">
-            <select id="edBgmSelect" class="flex-1 rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
-              <option value="" class="text-slate-900">Pilih Musik dari Studio AI...</option>
-            </select>
-            <div class="flex items-center gap-1.5 text-[10px] text-slate-400 shrink-0">
-              <span>Vol Klip (<span id="edOrigVolLabel">100</span>%)</span>
-              <input id="edOrigVolume" type="range" min="0" max="100" value="100" oninput="document.getElementById('edOrigVolLabel').textContent = this.value" class="w-16 accent-teal-400" />
+          <div id="editorEmptyOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-[#0A0B0E]/95 rounded-xl">
+            <button type="button" onclick="openPickerModal()" class="w-12 h-12 rounded-2xl bg-[#00E5FF] text-slate-950 flex items-center justify-center shadow-lg shadow-cyan-500/25 mb-2.5 hover:scale-105 transition">
+              <i data-lucide="plus" class="w-6 h-6 stroke-[2.8]"></i>
+            </button>
+            <p id="ccEmptyOverlayTitle" class="text-sm font-extrabold text-white">Tambahkan Video atau Foto</p>
+            <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Ambil klip dari galeri Galaxora AI, unggah file HP/PC, atau terapkan Template instan.</p>
+            <div class="flex items-center flex-wrap justify-center gap-2 mt-3">
+              <button type="button" onclick="openPickerModal()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-cyan-300">
+                Pilih Galeri
+              </button>
+              <button type="button" onclick="document.getElementById('editorUploadVideoInput').click()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white">
+                Unggah Video/Foto
+              </button>
+              <button type="button" onclick="ccReturnToHub(); ccSwitchHubTab('templates');" class="px-3.5 py-1.5 rounded-lg bg-amber-400/20 text-amber-300 text-xs font-bold">
+                ✨ Pilih Template
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- C. TEMPLATE TEKS & AI AUTO-SUBTITLE -->
-      <div id="cc-panel-text" class="hidden space-y-2">
-        <div class="flex gap-1.5">
-          <input id="edOverlayText" type="text" oninput="ccUpdateTextValue(this.value)" class="flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-white focus:outline-none" placeholder="Ketik teks subtitel atau tempel paragraf untuk Auto-Sub..." />
-          <button type="button" onclick="ccAddTextBlock()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">+ Teks</button>
-          <button type="button" onclick="ccAutoSplitSubtitles()" class="px-2.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">✨ Auto-Sub</button>
+      <!-- 3. TRANSPORT & KEYFRAME BAR -->
+      <div class="h-10 px-3.5 bg-[#0D0F14] border-t border-b border-white/[0.06] flex items-center justify-between shrink-0">
+        <div class="text-[11px] font-bold tabular-nums">
+          <span id="editorCurTimeLabel" class="text-white">00:00.0</span>
+          <span class="text-slate-500"> / </span>
+          <span id="editorTotTimeLabel" class="text-slate-400">00:00.0</span>
         </div>
-        <div class="grid grid-cols-4 gap-1.5">
-          <select id="edTextStyle" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
-            <option value="outline" class="text-slate-900">Anime Outline</option>
-            <option value="box" class="text-slate-900">Box Hitam</option>
-            <option value="yellow_box" class="text-slate-900">Label Kuning</option>
-            <option value="neon" class="text-slate-900">Neon Glow</option>
-          </select>
-          <select id="edTextColor" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
-            <option value="#FFFFFF" class="text-slate-900">Putih</option>
-            <option value="#FACC15" class="text-slate-900">Kuning</option>
-            <option value="#00E5FF" class="text-slate-900">Cyan</option>
-            <option value="#FB7185" class="text-slate-900">Merah</option>
-          </select>
-          <button type="button" onclick="ccApplyTextPreset('Episode 1: Kebangkitan', 'yellow_box', '#0F172A', 0.2)" class="rounded-lg bg-amber-400/20 text-amber-300 text-[10px] font-bold truncate px-1">
-            + Judul Eps
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="ccStepPlayhead(-0.1)" class="p-1 text-slate-300 hover:text-white" title="Mundur 1 Frame">
+            <i data-lucide="skip-back" class="w-4 h-4"></i>
           </button>
-          <button type="button" onclick="ccDeleteSelected()" class="rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-bold">Hapus</button>
+          <button type="button" onclick="ccTogglePlay()" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition">
+            <i id="editorPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+          </button>
+          <button type="button" onclick="ccStepPlayhead(0.1)" class="p-1 text-slate-300 hover:text-white" title="Maju 1 Frame">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="ccToggleKeyframe()" class="px-2 py-1 rounded bg-white/[0.08] hover:bg-white/15 text-[10.5px] font-bold text-amber-300" title="Tambah/Hapus Keyframe Kamera">
+            ◇+
+          </button>
+          <button type="button" onclick="ccSplitAtPlayhead()" class="px-2 py-1 rounded bg-white/[0.08] hover:bg-white/15 text-[10.5px] font-bold text-cyan-300 flex items-center gap-1">
+            <i data-lucide="scissors" class="w-3 h-3"></i>
+            <span>Bagi</span>
+          </button>
         </div>
       </div>
 
-      <!-- D. STIKER & OVERLAY PIP -->
-      <div id="cc-panel-overlay" class="hidden space-y-2">
+      <!-- 4. MAGNETIC MULTI-TRACK TIMELINE (FIXED CENTER WHITE PLAYHEAD) -->
+      <div class="h-[190px] md:h-[205px] bg-[#111319] relative flex flex-col overflow-hidden shrink-0">
+        <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+          <div class="w-3 h-2.5 bg-white rounded-b-sm shadow"></div>
+          <div class="w-[2px] flex-1 bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"></div>
+        </div>
+
+        <div class="h-5 bg-[#0D0F14] border-b border-white/[0.06] flex items-center justify-between px-3 text-[9px] font-bold text-slate-500 shrink-0">
+          <span>Geser timeline di bawah garis putih</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="ccZoomTimeline(-14)" class="px-1.5 rounded bg-white/10 text-white">-</button>
+            <span id="tlZoomLabel">100%</span>
+            <button type="button" onclick="ccZoomTimeline(14)" class="px-1.5 rounded bg-white/10 text-white">+</button>
+          </div>
+        </div>
+
+        <div id="timelineScrollBox" onscroll="ccOnTimelineScroll()" class="flex-1 overflow-x-auto overflow-y-auto no-scrollbar py-1.5 space-y-1.5 relative">
+          <div id="timelineInnerStage" class="relative min-w-full" style="padding-left: 50%; padding-right: 50%;">
+            <div id="timelineRulerTicks" class="h-4 flex items-end border-b border-white/10 mb-1 text-[9px] text-slate-400 font-mono"></div>
+
+            <!-- Track 1: Filmstrip Video / Foto -->
+            <div class="flex items-center h-[52px] mb-1">
+              <div id="editorVideoTrackRow" class="flex items-center"></div>
+              <button type="button" onclick="openPickerModal()" class="ml-2 w-9 h-11 rounded-lg bg-white text-black flex items-center justify-center shrink-0 shadow hover:scale-105 transition" title="Tambah Klip">
+                <i data-lucide="plus" class="w-5 h-5 stroke-[2.8]"></i>
+              </button>
+              <input type="file" id="editorUploadVideoInput" accept="video/*,image/*" multiple class="hidden" onchange="ccHandleMediaUpload(this)" />
+            </div>
+
+            <!-- Track 2: Overlay PIP -->
+            <div id="editorOverlayTrackRow" class="relative h-5 mb-1 bg-indigo-950/35 rounded"></div>
+            <input type="file" id="editorUploadOverlayInput" accept="image/*" class="hidden" onchange="ccHandleOverlayUpload(this)" />
+
+            <!-- Track 3: Multi-Text & Sticker -->
+            <div id="editorTextTrackRow" class="relative h-5 mb-1 bg-amber-950/35 rounded"></div>
+
+            <!-- Track 4: Audio, BGM, SFX & Voiceover -->
+            <div id="editorAudioTrackRow" class="relative h-5 bg-teal-950/35 rounded"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. CONTEXTUAL ASSET & PARAMETER DRAWER -->
+      <div id="capcutSubDrawer" class="hidden bg-[#151821] border-t border-white/10 px-3.5 py-2.5 space-y-2 shrink-0 max-h-[230px] overflow-y-auto">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="document.getElementById('editorUploadOverlayInput').click()" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white text-[10.5px] font-extrabold">+ Unggah Overlay PIP</button>
-          <span class="text-[10px] text-slate-400">Geser & cubit sudut di layar</span>
+          <span id="capcutDrawerTitle" class="text-xs font-extrabold text-cyan-400">Pustaka CapCut</span>
+          <button type="button" onclick="ccCloseDrawer()" class="p-1 rounded bg-white/10 text-slate-300 hover:text-white">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
         </div>
-        <div class="grid grid-cols-5 gap-1.5 text-center">
-          <button type="button" onclick="ccAddSticker('💥 BOOM!')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">💥 BOOM</button>
-          <button type="button" onclick="ccAddSticker('⚡ SLASH!')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">⚡ SLASH</button>
-          <button type="button" onclick="ccAddSticker('💢 MARAH')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">💢 MARAH</button>
-          <button type="button" onclick="ccAddSticker('✨ SPARKLE')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">✨ KILAU</button>
-          <button type="button" onclick="ccAddSticker('● REC')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold text-rose-400">● REC</button>
-        </div>
-      </div>
 
-      <!-- E. EFEK LAYAR VIDEO BAWAAN CAPCUT (VIDEO EFFECTS) -->
-      <div id="cc-panel-vfx" class="hidden space-y-2">
-        <div class="grid grid-cols-4 gap-1.5 text-center">
-          <button type="button" onclick="ccSetVideoEffect('none', 'Tanpa Efek')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold">🚫 None</button>
-          <button type="button" onclick="ccSetVideoEffect('speedlines', 'Garis Aksi Anime')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-cyan-300">⚡ Speed Lines</button>
-          <button type="button" onclick="ccSetVideoEffect('rain', 'Hujan Dramatis')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-sky-300">🌧️ Hujan</button>
-          <button type="button" onclick="ccSetVideoEffect('particles', 'Partikel Cahaya')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-amber-300">✨ Partikel</button>
-          <button type="button" onclick="ccSetVideoEffect('cinema', 'Bar Sinematik')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-emerald-300">🎬 Bar 21:9</button>
-          <button type="button" onclick="ccSetVideoEffect('glitch', 'Glitch RGB')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-rose-400">📺 Glitch</button>
-          <button type="button" onclick="ccSetVideoEffect('vignette', 'Vignette Gelap')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-purple-300">🌑 Vignette</button>
-        </div>
-      </div>
-
-      <!-- F. TRANSISI -->
-      <div id="cc-panel-trans" class="hidden space-y-2">
-        <div class="grid grid-cols-6 gap-1.5 text-center">
-          <button type="button" onclick="ccSetTransition('none', 'None')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">None</button>
-          <button type="button" onclick="ccSetTransition('fade', 'Fade')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">Fade</button>
-          <button type="button" onclick="ccSetTransition('flash', 'Flash')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-amber-300">Flash</button>
-          <button type="button" onclick="ccSetTransition('zoom', 'Zoom')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-emerald-300">Zoom</button>
-          <button type="button" onclick="ccSetTransition('slide', 'Slide')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-sky-300">Slide</button>
-          <button type="button" onclick="ccSetTransition('shake', 'Shake')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-rose-400">Shake</button>
-        </div>
-      </div>
-
-      <!-- G. 9 FILTER WARNA BAWAAN CAPCUT + SESUAIKAN -->
-      <div id="cc-panel-filter" class="hidden space-y-2">
-        <div class="grid grid-cols-5 sm:grid-cols-9 gap-1 text-center">
-          <button type="button" onclick="ccSetFilter('none', 'Asli')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">Asli</button>
-          <button type="button" onclick="ccSetFilter('saturate(1.5) contrast(1.15)', 'Anime Vivid')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-cyan-300">Anime</button>
-          <button type="button" onclick="ccSetFilter('sepia(0.35) saturate(1.45) brightness(1.06)', 'Senja Emas')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-amber-300">Senja</button>
-          <button type="button" onclick="ccSetFilter('brightness(0.78) contrast(1.32) hue-rotate(195deg)', 'Malam Misteri')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-sky-300">Malam</button>
-          <button type="button" onclick="ccSetFilter('saturate(1.7) hue-rotate(285deg) contrast(1.2)', 'Cyberpunk')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-fuchsia-400">Neon</button>
-          <button type="button" onclick="ccSetFilter('brightness(1.08) contrast(0.92) saturate(1.2)', 'Pastel')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-pink-300">Pastel</button>
-          <button type="button" onclick="ccSetFilter('grayscale(1) contrast(1.25)', 'Flashback B&W')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">B&W</button>
-          <button type="button" onclick="ccSetFilter('sepia(0.55) contrast(1.15)', 'Film Retro')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-orange-300">Retro</button>
-          <button type="button" onclick="ccSetFilter('contrast(1.42) saturate(1.28)', 'Action Tajam')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-rose-400">Tajam</button>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="text-[9px] text-slate-400 block">Cerah (<span id="edBrightVal">100</span>%)</label>
-            <input id="edBrightness" type="range" min="60" max="150" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
+        <!-- A. PANEL KECEPATAN & TRIM -->
+        <div id="cc-panel-speed" class="hidden space-y-2">
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <button type="button" onclick="ccSetSpeed(0.5)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.5x Slow</button>
+            <button type="button" onclick="ccSetSpeed(0.75)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">0.75x</button>
+            <button type="button" onclick="ccSetSpeed(1.0)" class="py-1.5 rounded-lg bg-cyan-400/25 text-cyan-300 text-[11px] font-bold">1.0x Normal</button>
+            <button type="button" onclick="ccSetSpeed(1.5)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">1.5x Cepat</button>
+            <button type="button" onclick="ccSetSpeed(2.0)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">2.0x Aksi</button>
           </div>
-          <div>
-            <label class="text-[9px] text-slate-400 block">Kontras (<span id="edContrastVal">100</span>%)</label>
-            <input id="edContrast" type="range" min="60" max="160" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
-          </div>
-          <div>
-            <label class="text-[9px] text-slate-400 block">Saturasi (<span id="edSatVal">100</span>%)</label>
-            <input id="edSaturation" type="range" min="0" max="180" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[9px] text-slate-400 block">Trim Awal (d)</label>
+              <input id="edTrimStart" type="number" min="0" step="0.1" value="0" onchange="ccUpdateClipTrimZoom()" class="w-full rounded bg-white/10 px-2 py-1 text-xs font-bold text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[9px] text-slate-400 block">Trim Akhir (d)</label>
+              <input id="edTrimEnd" type="number" min="0.5" step="0.1" value="5" onchange="ccUpdateClipTrimZoom()" class="w-full rounded bg-white/10 px-2 py-1 text-xs font-bold text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[9px] text-slate-400 block">Zoom (<span id="edZoomLabel">100</span>%)</label>
+              <input id="edZoomRange" type="range" min="100" max="170" value="100" oninput="ccUpdateClipTrimZoom()" class="w-full accent-cyan-400" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- H. RASIO & KANVAS -->
-      <div id="cc-panel-ratio" class="hidden space-y-2">
-        <div class="grid grid-cols-5 gap-1.5 text-center">
-          <button type="button" onclick="ccSetAspect('9:16')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">9:16 TikTok</button>
-          <button type="button" onclick="ccSetAspect('16:9')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">16:9 YT</button>
-          <button type="button" onclick="ccSetAspect('1:1')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">1:1 IG</button>
-          <button type="button" onclick="ccSetCanvasBg('blur')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-amber-300">Kanvas Blur</button>
-          <button type="button" onclick="ccSetCanvasBg('black')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">Kanvas Hitam</button>
+        <!-- B. PUSTAKA MUSIK BAWAAN, SFX & VOICEOVER -->
+        <div id="cc-panel-audio" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex gap-1 bg-white/5 p-1 rounded-lg">
+              <button type="button" onclick="ccSwitchAudioTab('bgm', this)" class="aud-subtab px-2.5 py-1 rounded-md bg-teal-400 text-slate-950 text-[10.5px] font-extrabold">🎵 Musik Bawaan</button>
+              <button type="button" onclick="ccSwitchAudioTab('sfx', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🔊 Efek Suara</button>
+              <button type="button" onclick="ccSwitchAudioTab('custom', this)" class="aud-subtab px-2.5 py-1 rounded-md text-slate-300 text-[10.5px] font-bold">🎙️ Galeri & Mic</button>
+            </div>
+            <label class="flex items-center gap-1 text-[10px] font-bold text-cyan-300 cursor-pointer shrink-0">
+              <input id="edAutoDuckCheck" type="checkbox" checked class="accent-cyan-400" />
+              <span>Auto-Duck</span>
+            </label>
+          </div>
+
+          <div id="aud-tab-bgm" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">⚔️ Anime Battle Epic</p>
+                <p class="text-[9.5px] text-slate-400">Donghua / Aksi • 140 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('anime_battle')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('anime_battle', 'Anime Battle Epic')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">🌅 Lo-Fi Senja Chill</p>
+                <p class="text-[9.5px] text-slate-400">Vlog / Santai • 80 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('lofi_sunset')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('lofi_sunset', 'Lo-Fi Senja Chill')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">🕵️ Misteri Detektif</p>
+                <p class="text-[9.5px] text-slate-400">Tegang • 105 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('detective_mystery')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('detective_mystery', 'Misteri Detektif')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">🎹 Piano Sedih & Haru</p>
+                <p class="text-[9.5px] text-slate-400">Drama • 70 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('sad_piano')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('sad_piano', 'Piano Sedih')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">🔥 Phonk Jedag-Jedug</p>
+                <p class="text-[9.5px] text-slate-400">Bass • 130 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('phonk_action')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('phonk_action', 'Phonk Jedag-Jedug')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white/[0.06] rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold text-white truncate">😂 Komedi & Lucu</p>
+                <p class="text-[9.5px] text-slate-400">Ceria • 120 BPM</p>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="ccPreviewBuiltInBgm('comedy_fun')" class="px-2 py-1 rounded bg-white/10 text-[10px] font-bold">▶</button>
+                <button type="button" onclick="ccUseBuiltInBgm('comedy_fun', 'Komedi Lucu')" class="px-2 py-1 rounded bg-teal-400 text-slate-950 text-[10px] font-extrabold">+ Pakai</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="aud-tab-sfx" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" onclick="ccAddSfxDirect('slash', '⚔️ Pedang Slash')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-cyan-300">⚔️ Pedang Slash</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('boom', '💥 Ledakan Boom')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-amber-300">💥 Ledakan Boom</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('punch', '👊 Pukulan Berat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-rose-400">👊 Pukulan Berat</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('whoosh', '💨 Whoosh Cepat')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-sky-300">💨 Whoosh Cepat</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('sparkle', '✨ Kejutan Sparkle')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-emerald-300">✨ Kejutan Sparkle</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('bonk', '🔨 Bonk Komedi')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-yellow-300">🔨 Bonk Komedi</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('wind', '🍃 Angin Malam')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-teal-300">🍃 Angin Malam</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+            <button type="button" onclick="ccAddSfxDirect('heartbeat', '💓 Detak Jantung')" class="p-2 rounded-lg bg-white/[0.07] hover:bg-white/15 text-left">
+              <p class="text-[10.5px] font-extrabold text-pink-400">💓 Detak Jantung</p>
+              <p class="text-[9px] text-slate-400">+ Pasang di playhead</p>
+            </button>
+          </div>
+
+          <div id="aud-tab-custom" class="hidden space-y-2">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="ccAddSelectedBgm()" class="py-1.5 px-2 rounded-lg bg-teal-400 text-slate-950 text-[10.5px] font-extrabold truncate">+ Musik Galeri</button>
+              <button type="button" onclick="document.getElementById('edUploadBgmInput').click()" class="py-1.5 px-2 rounded-lg bg-white/10 text-teal-300 text-[10.5px] font-bold truncate">+ File MP3</button>
+              <button type="button" id="btnEdRecordVo" onclick="ccToggleRecordVo()" class="py-1.5 px-2 rounded-lg bg-rose-500/25 text-rose-300 text-[10.5px] font-bold truncate">🎙️ Rekam VO</button>
+              <input type="file" id="edUploadBgmInput" accept="audio/*" class="hidden" onchange="ccHandleUploadBgm(this)" />
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="edBgmSelect" class="flex-1 rounded-lg bg-white/10 px-2 py-1.5 text-[10.5px] font-bold text-white focus:outline-none">
+                <option value="" class="text-slate-900">Pilih Musik dari Studio AI...</option>
+              </select>
+              <div class="flex items-center gap-1.5 text-[10px] text-slate-400 shrink-0">
+                <span>Vol Klip (<span id="edOrigVolLabel">100</span>%)</span>
+                <input id="edOrigVolume" type="range" min="0" max="100" value="100" oninput="document.getElementById('edOrigVolLabel').textContent = this.value" class="w-16 accent-teal-400" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. TEMPLATE TEKS & AI AUTO-SUBTITLE -->
+        <div id="cc-panel-text" class="hidden space-y-2">
+          <div class="flex gap-1.5">
+            <input id="edOverlayText" type="text" oninput="ccUpdateTextValue(this.value)" class="flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-white focus:outline-none" placeholder="Ketik dialog subtitel atau tempel paragraf untuk Auto-Sub..." />
+            <button type="button" onclick="ccAddTextBlock()" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">+ Teks</button>
+            <button type="button" onclick="ccAutoSplitSubtitles()" class="px-2.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10.5px] font-extrabold shrink-0">✨ Auto-Sub</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <select id="edTextStyle" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
+              <option value="outline" class="text-slate-900">Anime Outline</option>
+              <option value="box" class="text-slate-900">Box Hitam</option>
+              <option value="yellow_box" class="text-slate-900">Label Kuning</option>
+              <option value="neon" class="text-slate-900">Neon Glow</option>
+            </select>
+            <select id="edTextColor" onchange="ccUpdateTextStyle()" class="rounded-lg bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white focus:outline-none">
+              <option value="#FFFFFF" class="text-slate-900">Putih</option>
+              <option value="#FACC15" class="text-slate-900">Kuning Emas</option>
+              <option value="#00E5FF" class="text-slate-900">Cyan</option>
+              <option value="#FB7185" class="text-slate-900">Merah</option>
+            </select>
+            <button type="button" onclick="ccApplyTextPreset('EPISODE 1: KEBANGKITAN', 'yellow_box', '#0F172A', 0.18)" class="rounded-lg bg-amber-400/20 text-amber-300 text-[10px] font-bold truncate px-1">
+              + Judul Donghua
+            </button>
+            <button type="button" onclick="ccDeleteSelected()" class="rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+
+        <!-- D. STIKER & OVERLAY PIP -->
+        <div id="cc-panel-overlay" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="document.getElementById('editorUploadOverlayInput').click()" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white text-[10.5px] font-extrabold">+ Unggah Overlay PIP</button>
+            <span class="text-[10px] text-slate-400">Geser & cubit sudut di layar</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <button type="button" onclick="ccAddSticker('💥 BOOM!')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">💥 BOOM</button>
+            <button type="button" onclick="ccAddSticker('⚡ JURUS!')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">⚡ JURUS</button>
+            <button type="button" onclick="ccAddSticker('💢 MARAH')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">💢 MARAH</button>
+            <button type="button" onclick="ccAddSticker('✨ AURA')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold">✨ AURA</button>
+            <button type="button" onclick="ccAddSticker('● REC')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-extrabold text-rose-400">● REC</button>
+          </div>
+        </div>
+
+        <!-- E. EFEK LAYAR VIDEO BAWAAN CAPCUT -->
+        <div id="cc-panel-vfx" class="hidden space-y-2">
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <button type="button" onclick="ccSetVideoEffect('none', 'Tanpa Efek')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold">🚫 None</button>
+            <button type="button" onclick="ccSetVideoEffect('speedlines', 'Garis Aksi Anime')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-cyan-300">⚡ Speed Lines</button>
+            <button type="button" onclick="ccSetVideoEffect('rain', 'Hujan Dramatis')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-sky-300">🌧️ Hujan</button>
+            <button type="button" onclick="ccSetVideoEffect('particles', 'Aura Partikel')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-amber-300">✨ Aura Partikel</button>
+            <button type="button" onclick="ccSetVideoEffect('cinema', 'Bar Sinematik')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-emerald-300">🎬 Bar 21:9</button>
+            <button type="button" onclick="ccSetVideoEffect('glitch', 'Glitch RGB')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-rose-400">📺 Glitch</button>
+            <button type="button" onclick="ccSetVideoEffect('vignette', 'Vignette Gelap')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-purple-300">🌑 Vignette</button>
+          </div>
+        </div>
+
+        <!-- F. TRANSISI -->
+        <div id="cc-panel-trans" class="hidden space-y-2">
+          <div class="grid grid-cols-6 gap-1.5 text-center">
+            <button type="button" onclick="ccSetTransition('none', 'None')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">None</button>
+            <button type="button" onclick="ccSetTransition('fade', 'Fade')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">Fade</button>
+            <button type="button" onclick="ccSetTransition('flash', 'Flash')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-amber-300">Flash</button>
+            <button type="button" onclick="ccSetTransition('zoom', 'Zoom')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-emerald-300">Zoom</button>
+            <button type="button" onclick="ccSetTransition('slide', 'Slide')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-sky-300">Slide</button>
+            <button type="button" onclick="ccSetTransition('shake', 'Shake')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-rose-400">Shake</button>
+          </div>
+        </div>
+
+        <!-- G. 9 FILTER WARNA BAWAAN CAPCUT + SESUAIKAN -->
+        <div id="cc-panel-filter" class="hidden space-y-2">
+          <div class="grid grid-cols-5 sm:grid-cols-9 gap-1 text-center">
+            <button type="button" onclick="ccSetFilter('none', 'Asli')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">Asli</button>
+            <button type="button" onclick="ccSetFilter('saturate(1.5) contrast(1.15)', 'Anime Vivid')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-cyan-300">Anime</button>
+            <button type="button" onclick="ccSetFilter('sepia(0.35) saturate(1.45) brightness(1.06)', 'Senja Emas')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-amber-300">Senja</button>
+            <button type="button" onclick="ccSetFilter('brightness(0.78) contrast(1.32) hue-rotate(195deg)', 'Malam Misteri')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-sky-300">Malam</button>
+            <button type="button" onclick="ccSetFilter('saturate(1.7) hue-rotate(285deg) contrast(1.2)', 'Cyberpunk')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-fuchsia-400">Neon</button>
+            <button type="button" onclick="ccSetFilter('brightness(1.08) contrast(0.92) saturate(1.2)', 'Pastel')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-pink-300">Pastel</button>
+            <button type="button" onclick="ccSetFilter('grayscale(1) contrast(1.25)', 'Flashback B&W')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold">B&W</button>
+            <button type="button" onclick="ccSetFilter('sepia(0.55) contrast(1.15)', 'Film Retro')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-orange-300">Retro</button>
+            <button type="button" onclick="ccSetFilter('contrast(1.42) saturate(1.28)', 'Action Tajam')" class="p-1.5 rounded-lg bg-white/10 text-[9.5px] font-bold text-rose-400">Tajam</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[9px] text-slate-400 block">Cerah (<span id="edBrightVal">100</span>%)</label>
+              <input id="edBrightness" type="range" min="60" max="150" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
+            </div>
+            <div>
+              <label class="text-[9px] text-slate-400 block">Kontras (<span id="edContrastVal">100</span>%)</label>
+              <input id="edContrast" type="range" min="60" max="160" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
+            </div>
+            <div>
+              <label class="text-[9px] text-slate-400 block">Saturasi (<span id="edSatVal">100</span>%)</label>
+              <input id="edSaturation" type="range" min="0" max="180" value="100" oninput="ccRenderPreview()" class="w-full accent-cyan-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- H. RASIO & KANVAS -->
+        <div id="cc-panel-ratio" class="hidden space-y-2">
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <button type="button" onclick="ccSetAspect('9:16')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">9:16 TikTok</button>
+            <button type="button" onclick="ccSetAspect('16:9')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-cyan-300">16:9 YT</button>
+            <button type="button" onclick="ccSetAspect('1:1')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">1:1 IG</button>
+            <button type="button" onclick="ccSetCanvasBg('blur')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold text-amber-300">Kanvas Blur</button>
+            <button type="button" onclick="ccSetCanvasBg('black')" class="p-2 rounded-lg bg-white/10 text-[10.5px] font-bold">Kanvas Hitam</button>
+          </div>
         </div>
       </div>
+
+      <!-- 6. CAPCUT CONTEXTUAL DRILL-DOWN BOTTOM TOOLBAR -->
+      <div id="capcutBottomToolbar" class="h-14 bg-[#0A0B0E] border-t border-white/[0.08] px-2 flex items-center justify-around overflow-x-auto no-scrollbar shrink-0"></div>
     </div>
-
-    <!-- 6. CAPCUT CONTEXTUAL DRILL-DOWN BOTTOM TOOLBAR -->
-    <div id="capcutBottomToolbar" class="h-14 bg-[#0A0B0E] border-t border-white/[0.08] px-2 flex items-center justify-around overflow-x-auto no-scrollbar shrink-0"></div>
   `;
 
   // =========================================================
@@ -481,7 +761,6 @@
       const noteFreq = cfg.lead[i % cfg.lead.length];
       const bassFreq = cfg.bass[Math.floor(i / 4) % cfg.bass.length];
 
-      // Lead Melody
       const osc = offline.createOscillator();
       const gain = offline.createGain();
       osc.type = cfg.wave;
@@ -494,7 +773,6 @@
       osc.start(t);
       osc.stop(t + cfg.step);
 
-      // Bassline
       if (i % 2 === 0) {
         const bOsc = offline.createOscillator();
         const bGain = offline.createGain();
@@ -508,7 +786,6 @@
         bOsc.stop(t + cfg.step * 1.9);
       }
 
-      // Kick Drum
       if (cfg.drum && i % 2 === 0) {
         const kOsc = offline.createOscillator();
         const kGain = offline.createGain();
@@ -530,7 +807,6 @@
     return url;
   }
 
-  // Perluas fungsi SFX global agar mendukung 8 efek suara bawaan CapCut
   const origPlayAnimeSfx = window.playAnimeSfx;
   window.playAnimeSfx = function (sfxType, audioCtx, destinationNode, durationSec = 1.8) {
     if (!sfxType || sfxType === 'none') return;
@@ -544,10 +820,8 @@
       osc.frequency.exponentialRampToValueAtTime(180, now + 0.24);
       gain.gain.setValueAtTime(0.35, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(destinationNode);
-      osc.start(now);
-      osc.stop(now + 0.28);
+      osc.connect(gain); gain.connect(destinationNode);
+      osc.start(now); osc.stop(now + 0.28);
     } else if (sfxType === 'whoosh') {
       const len = Math.floor(audioCtx.sampleRate * 0.45);
       const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -598,7 +872,8 @@
   // STATE NON-DESTRUKTIF CAPCUT MULTI-TRACK TIMELINE ENGINE
   // =========================================================
   const state = {
-    clips: [],
+    editMode: 'donghua', // 'donghua' | 'bebas'
+    clips: [],           // { id, name, mediaType: 'video'|'image', url, imgObj, frames, thumb, sourceDur, trimStart, trimEnd, speed, zoom, mirror, filter, transition, keyframes }
     texts: [],
     stickers: [],
     overlays: [],
@@ -608,7 +883,7 @@
     playhead: 0,
     pxPerSec: 70,
     bgMode: 'blur',
-    videoEffect: 'none', // 'none' | 'speedlines' | 'rain' | 'particles' | 'cinema' | 'glitch' | 'vignette'
+    videoEffect: 'none',
     playing: false,
     rafId: null,
     lastTs: 0,
@@ -622,6 +897,327 @@
     recordingVo: false,
   };
 
+  // =========================================================
+  // NAVIGASI HUB BERANDA, TEMPAT TEMPLETAN & WORKSPACE TIMELINE
+  // =========================================================
+  window.ccSwitchHubTab = function (tabName) {
+    document.getElementById('ccHubTab-home').classList.toggle('hidden', tabName !== 'home');
+    document.getElementById('ccHubTab-templates').classList.toggle('hidden', tabName !== 'templates');
+
+    const navHome = document.getElementById('hubNav-home');
+    const navTpl = document.getElementById('hubNav-templates');
+    if (tabName === 'home') {
+      navHome.className = 'flex flex-col items-center gap-0.5 text-[#00E5FF]';
+      navTpl.className = 'flex flex-col items-center gap-0.5 text-slate-400 hover:text-white';
+    } else {
+      navHome.className = 'flex flex-col items-center gap-0.5 text-slate-400 hover:text-white';
+      navTpl.className = 'flex flex-col items-center gap-0.5 text-[#00E5FF]';
+    }
+  };
+
+  window.ccReturnToHub = function () {
+    stopEditorPlayback();
+    document.getElementById('ccEditorWorkspace').classList.add('hidden');
+    document.getElementById('ccHubView').classList.remove('hidden');
+    renderHubContent();
+  };
+
+  window.ccStartNewWorkspace = function (mode = 'bebas', keepExisting = false) {
+    state.editMode = mode;
+    document.getElementById('ccHubView').classList.add('hidden');
+    document.getElementById('ccEditorWorkspace').classList.remove('hidden');
+
+    const badge = document.getElementById('ccWorkspaceModeBadge');
+    const emptyTitle = document.getElementById('ccEmptyOverlayTitle');
+
+    if (mode === 'donghua') {
+      badge.textContent = 'Mode: Anime 3D & Donghua';
+      badge.className = 'px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200 text-[10px] font-extrabold';
+      emptyTitle.textContent = 'Studio Edit Anime 3D & Donghua';
+      if (!keepExisting) {
+        state.videoEffect = 'particles';
+        ccSetAspect('16:9', true);
+      }
+    } else {
+      badge.textContent = 'Mode: Edit Video Bebas';
+      badge.className = 'px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-300 text-[10px] font-extrabold';
+      emptyTitle.textContent = 'Proyek Baru (Edit Video Bebas)';
+      if (!keepExisting) {
+        state.videoEffect = 'none';
+      }
+    }
+
+    renderTimeline();
+    syncVideoToPlayhead(true);
+  };
+
+  function renderTemplateCardHtml(tpl) {
+    return `
+      <div class="rounded-2xl overflow-hidden bg-[#141720] border border-white/10 flex flex-col justify-between">
+        <div class="p-3.5 bg-gradient-to-br ${tpl.gradient} relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded bg-black/55 text-white text-[9.5px] font-extrabold">${tpl.badge}</span>
+            <span class="px-2 py-0.5 rounded bg-black/55 text-white text-[9.5px] font-bold">${tpl.aspect} • ${tpl.duration}</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-white mt-3 leading-snug">${tpl.title}</h4>
+          <p class="text-[10.5px] text-white/85 mt-1 line-clamp-2">${tpl.desc}</p>
+        </div>
+        <div class="p-2.5 bg-[#111319] flex items-center justify-between gap-2">
+          <span class="text-[10px] text-slate-400 truncate">🎵 ${tpl.bgmName}</span>
+          <button type="button" onclick="ccUseTemplate('${tpl.id}')" class="spring-btn px-3 py-1.5 rounded-lg bg-[#00E5FF] text-slate-950 text-[10.5px] font-extrabold shrink-0">
+            Gunakan Template
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.ccFilterTemplates = function (cat, btn) {
+    document.querySelectorAll('.tpl-cat-btn').forEach((b) => {
+      b.className = 'tpl-cat-btn px-3 py-1 rounded-full bg-white/10 text-slate-300 text-[11px] font-bold';
+    });
+    if (btn) {
+      btn.className = 'tpl-cat-btn px-3 py-1 rounded-full bg-[#00E5FF] text-slate-950 text-[11px] font-extrabold';
+    }
+    const list = cat === 'all' ? CAPCUT_TEMPLATES : CAPCUT_TEMPLATES.filter((t) => t.category === cat);
+    document.getElementById('ccFullTemplatesGrid').innerHTML = list.map(renderTemplateCardHtml).join('');
+  };
+
+  // TERAPKAN TEMPLATE INSTAN ALA CAPCUT
+  window.ccUseTemplate = async function (tplId) {
+    const tpl = CAPCUT_TEMPLATES.find((t) => t.id === tplId);
+    if (!tpl) return;
+
+    showToast(`Memasang template "${tpl.title}"...`, true);
+    pushHistory();
+
+    // Ambil video terbaru dari galeri jika ada, atau pakai slide adegan demo
+    const galleryVideos = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'video');
+    state.clips = [];
+    state.texts = [];
+    state.stickers = [];
+    state.overlays = [];
+    state.audios = [];
+    state.playhead = 0;
+
+    ccSetAspect(tpl.aspect, true);
+    state.bgMode = tpl.bgMode;
+    state.videoEffect = tpl.vfx;
+
+    if (galleryVideos.length > 0) {
+      const sampleVid = galleryVideos[0];
+      const playableUrl = getPlayableVideoUrl(sampleVid.url);
+      const { duration, frames } = await captureClipFilmstrip(sampleVid.url, 4);
+      const half = Number((duration / 2).toFixed(1));
+      state.clips.push(
+        {
+          id: 'clip_' + Date.now() + '_1',
+          name: `${sampleVid.prompt} (Part 1)`,
+          mediaType: 'video',
+          url: playableUrl,
+          frames: frames.slice(0, 2),
+          thumb: sampleVid.thumb || frames[0] || '',
+          sourceDur: duration,
+          trimStart: 0,
+          trimEnd: Math.max(1.5, half),
+          speed: 1.0,
+          zoom: 105,
+          mirror: false,
+          filter: tpl.filter,
+          transition: 'fade',
+          keyframes: [{ time: 0, zoom: 100, posX: 0, posY: 0 }, { time: 2, zoom: 112, posX: 0, posY: 0 }],
+        },
+        {
+          id: 'clip_' + Date.now() + '_2',
+          name: `${sampleVid.prompt} (Part 2)`,
+          mediaType: 'video',
+          url: playableUrl,
+          frames: frames.slice(2),
+          thumb: sampleVid.thumb || frames[0] || '',
+          sourceDur: duration,
+          trimStart: Math.max(0.5, half - 0.5),
+          trimEnd: Number(duration.toFixed(1)),
+          speed: 1.0,
+          zoom: 100,
+          mirror: false,
+          filter: tpl.filter,
+          transition: tpl.transition,
+          keyframes: [],
+        }
+      );
+    } else {
+      // Buat 2 slide visual otomatis bertema template agar langsung bisa diputar & diedit
+      const slideUrls = [
+        createGeneratedSlideDataUrl(tpl.title, tpl.badge, '#1E1B4B', '#4F46E5'),
+        createGeneratedSlideDataUrl(tpl.subText, 'ADEGAN 2 • GANTI KLIPMU', '#0F172A', '#0284C7'),
+      ];
+      for (let i = 0; i < slideUrls.length; i++) {
+        const img = new Image();
+        img.src = slideUrls[i];
+        await new Promise((r) => { img.onload = r; });
+        state.clips.push({
+          id: 'clip_tpl_' + Date.now() + '_' + i,
+          name: `Adegan Template ${i + 1}`,
+          mediaType: 'image',
+          url: slideUrls[i],
+          imgObj: img,
+          frames: [slideUrls[i], slideUrls[i]],
+          thumb: slideUrls[i],
+          sourceDur: 3.0,
+          trimStart: 0,
+          trimEnd: 2.8,
+          speed: 1.0,
+          zoom: 100,
+          mirror: false,
+          filter: tpl.filter,
+          transition: i === 0 ? 'fade' : tpl.transition,
+          keyframes: [{ time: 0, zoom: 100, posX: 0, posY: 0 }, { time: 2.5, zoom: 114, posX: 0, posY: 0 }],
+        });
+      }
+    }
+
+    const totDur = getTotalDuration();
+    state.texts.push(
+      {
+        id: 'txt_tpl_1_' + Date.now(),
+        text: tpl.titleText,
+        start: 0.2,
+        end: Number(Math.min(totDur, 2.5).toFixed(1)),
+        x: 0.5,
+        y: 0.22,
+        scale: 1.1,
+        color: tpl.titleColor,
+        styleMode: tpl.titleStyle,
+      },
+      {
+        id: 'txt_tpl_2_' + Date.now(),
+        text: tpl.subText,
+        start: Number(Math.min(totDur * 0.45, 2.2).toFixed(1)),
+        end: Number(totDur.toFixed(1)),
+        x: 0.5,
+        y: 0.85,
+        scale: 1.0,
+        color: tpl.subColor,
+        styleMode: tpl.subStyle,
+      }
+    );
+
+    const bgmUrl = await getBuiltInBgmUrl(tpl.bgmId);
+    state.audios.push(
+      {
+        id: 'aud_tpl_' + Date.now(),
+        name: tpl.bgmName,
+        kind: 'bgm',
+        url: bgmUrl,
+        start: 0,
+        end: Number(totDur.toFixed(1)),
+        volume: 0.38,
+      },
+      {
+        id: 'sfx_tpl_' + Date.now(),
+        name: `SFX ${tpl.sfx.toUpperCase()}`,
+        kind: 'sfx',
+        sfxType: tpl.sfx,
+        start: 0.2,
+        end: 1.6,
+        volume: 0.85,
+      }
+    );
+
+    state.sel = { kind: 'clip', id: state.clips[0].id };
+    state.toolbarMode = 'clip';
+    window.ccStartNewWorkspace(tpl.category === 'donghua' ? 'donghua' : 'bebas', true);
+    showToast(`Template "${tpl.title}" siap! Ketuk Play atau ganti klipnya.`);
+  };
+
+  function createGeneratedSlideDataUrl(mainText, subLabel, c1, c2) {
+    const cvs = document.createElement('canvas');
+    cvs.width = 1280;
+    cvs.height = 720;
+    const ctx = cvs.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, 1184, 624);
+
+    ctx.fillStyle = '#00E5FF';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(subLabel, 640, 310);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 48px sans-serif';
+    ctx.fillText(mainText.slice(0, 34), 640, 385);
+    return cvs.toDataURL('image/jpeg', 0.85);
+  }
+
+  window.ccQuickAutoCut = async function () {
+    const galleryVideos = JSON.parse(localStorage.getItem('galaxora_gallery') || '[]').filter((x) => x.type === 'video');
+    if (!galleryVideos.length) {
+      showToast('Buat video dulu di Studio AI atau unggah klip dari HP/PC');
+      return;
+    }
+    await window.ccUseTemplate('tpl_donghua_battle');
+  };
+
+  window.ccSaveProjectDraft = function () {
+    if (!state.clips.length) {
+      showToast('Tambahkan minimal 1 klip sebelum menyimpan draf');
+      return;
+    }
+    const drafts = JSON.parse(localStorage.getItem('galaxora_cc_drafts') || '[]');
+    const title = state.texts[0]?.text || state.clips[0]?.name || 'Draf CapCut';
+    drafts.unshift({
+      id: 'draft_' + Date.now(),
+      title: title.slice(0, 32),
+      mode: state.editMode,
+      thumb: state.clips[0]?.thumb || '',
+      time: new Date().toLocaleTimeString('id-ID'),
+      clipCount: state.clips.length,
+    });
+    localStorage.setItem('galaxora_cc_drafts', JSON.stringify(drafts.slice(0, 10)));
+    showToast('Draf proyek CapCut tersimpan!');
+  };
+
+  function renderHubContent() {
+    const featBox = document.getElementById('ccHubFeaturedTemplates');
+    if (featBox) {
+      featBox.innerHTML = CAPCUT_TEMPLATES.slice(0, 3).map(renderTemplateCardHtml).join('');
+    }
+    const fullBox = document.getElementById('ccFullTemplatesGrid');
+    if (fullBox) {
+      fullBox.innerHTML = CAPCUT_TEMPLATES.map(renderTemplateCardHtml).join('');
+    }
+    const draftsBox = document.getElementById('ccSavedDraftsList');
+    if (draftsBox) {
+      const drafts = JSON.parse(localStorage.getItem('galaxora_cc_drafts') || '[]');
+      if (!drafts.length) {
+        draftsBox.innerHTML = '<div class="col-span-full rounded-xl bg-white/[0.04] border border-white/[0.07] p-4 text-center text-xs text-slate-400">Belum ada draf tersimpan. Pilih salah satu mode edit di atas untuk memulai.</div>';
+      } else {
+        draftsBox.innerHTML = drafts.map((d) => `
+          <div onclick="ccStartNewWorkspace('${d.mode || 'bebas'}', true)" class="cursor-pointer rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 p-2.5 flex items-center gap-3">
+            <div class="w-14 h-10 rounded-lg bg-slate-900 overflow-hidden shrink-0 flex items-center justify-center">
+              ${d.thumb ? `<img src="${d.thumb}" class="w-full h-full object-cover" />` : `<i data-lucide="film" class="w-4 h-4 text-cyan-400"></i>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-white truncate">${d.title}</p>
+              <p class="text-[10px] text-slate-400">${d.mode === 'donghua' ? 'Anime 3D / Donghua' : 'Edit Bebas'} • ${d.clipCount} Klip • ${d.time}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  // =========================================================
+  // CONTEXTUAL DRILL-DOWN TOOLBAR
+  // =========================================================
   function renderContextualToolbar() {
     const bar = document.getElementById('capcutBottomToolbar');
     if (!bar) return;
@@ -695,6 +1291,10 @@
         <button type="button" onclick="ccOpenDrawer('ratio', 'Rasio & Kanvas')" class="flex flex-col items-center justify-center gap-0.5 px-2 text-slate-200 hover:text-cyan-400 shrink-0">
           <i data-lucide="crop" class="w-4 h-4"></i>
           <span class="text-[9.5px] font-semibold">Rasio</span>
+        </button>
+        <button type="button" onclick="ccReturnToHub(); ccSwitchHubTab('templates');" class="flex flex-col items-center justify-center gap-0.5 px-2 text-amber-300 shrink-0">
+          <i data-lucide="layout-template" class="w-4 h-4"></i>
+          <span class="text-[9.5px] font-bold">Template</span>
         </button>
       `;
     }
@@ -812,12 +1412,12 @@
     document.getElementById('edOverlayText').value = txt.text;
     renderTimeline();
     ccRenderPreview();
-    showToast('Template judul ditambahkan!');
+    showToast('Judul ditambahkan!');
   };
 
   function pushHistory() {
     const snap = JSON.stringify({
-      clips: state.clips,
+      clips: state.clips.map((c) => ({ ...c, imgObj: undefined })),
       texts: state.texts,
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
@@ -831,7 +1431,14 @@
 
   function applySnapshot(snapStr) {
     const data = JSON.parse(snapStr);
-    state.clips = data.clips || [];
+    state.clips = (data.clips || []).map((c) => {
+      if (c.mediaType === 'image' && c.url) {
+        const img = new Image();
+        img.src = c.url;
+        return { ...c, imgObj: img };
+      }
+      return c;
+    });
     state.texts = data.texts || [];
     state.stickers = data.stickers || [];
     state.audios = data.audios || [];
@@ -848,7 +1455,7 @@
   window.ccUndo = function () {
     if (!state.undo.length) return;
     state.redo.push(JSON.stringify({
-      clips: state.clips,
+      clips: state.clips.map((c) => ({ ...c, imgObj: undefined })),
       texts: state.texts,
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
@@ -862,7 +1469,7 @@
   window.ccRedo = function () {
     if (!state.redo.length) return;
     state.undo.push(JSON.stringify({
-      clips: state.clips,
+      clips: state.clips.map((c) => ({ ...c, imgObj: undefined })),
       texts: state.texts,
       stickers: state.stickers,
       overlays: state.overlays.map((o) => ({ ...o, imgObj: undefined })),
@@ -974,7 +1581,7 @@
       const wPx = Math.max(38, Math.round((item.end - item.start) * state.pxPerSec));
       const isSel = state.sel.kind === item._k && state.sel.id === item.id;
       return `
-        <div onclick="ccSelectItem('${item._k}','${item.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-amber-500/90 text-slate-950 px-1 flex items-center justify-between text-[9px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
+        <div onclick="ccSelectItem('${item._k}','${item.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-amber-500/90 text-slate-950 px-1 flex items-center justify-between text-[9.5px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
           <span onpointerdown="ccStartTrimDrag(event,'${item._k}','${item.id}','left')" class="w-2 h-full bg-white/60 rounded-l cursor-ew-resize shrink-0"></span>
           <span class="truncate px-1">${item._lbl}</span>
           <span onpointerdown="ccStartTrimDrag(event,'${item._k}','${item.id}','right')" class="w-2 h-full bg-white/60 rounded-r cursor-ew-resize shrink-0"></span>
@@ -989,7 +1596,7 @@
       const wPx = Math.max(38, Math.round((aud.end - aud.start) * state.pxPerSec));
       const isSel = state.sel.kind === 'audio' && state.sel.id === aud.id;
       return `
-        <div onclick="ccSelectItem('audio','${aud.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-teal-400/90 text-slate-950 px-1 flex items-center justify-between text-[9px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
+        <div onclick="ccSelectItem('audio','${aud.id}')" style="left:${leftPx}px; width:${wPx}px" class="absolute top-0.5 bottom-0.5 rounded bg-teal-400/90 text-slate-950 px-1 flex items-center justify-between text-[9.5px] font-extrabold cursor-pointer truncate ${isSel ? 'ring-2 ring-white z-10' : ''}">
           <span onpointerdown="ccStartTrimDrag(event,'audio','${aud.id}','left')" class="w-2 h-full bg-white/60 rounded-l cursor-ew-resize shrink-0"></span>
           <span class="truncate px-1">🎵 ${aud.name}</span>
           <span onpointerdown="ccStartTrimDrag(event,'audio','${aud.id}','right')" class="w-2 h-full bg-white/60 rounded-r cursor-ew-resize shrink-0"></span>
@@ -1108,6 +1715,10 @@
       ccRenderPreview();
       return;
     }
+    if (seg.clip.mediaType === 'image') {
+      ccRenderPreview();
+      return;
+    }
     const vid = document.getElementById('editorPreviewVideo');
     if (vid.src !== seg.clip.url) {
       vid.src = seg.clip.url;
@@ -1141,7 +1752,6 @@
     return { zoom: clip.zoom || 100, posX: 0, posY: 0 };
   }
 
-  // RENDER EFEK LAYAR BAWAAN CAPCUT (SPEED LINES, HUJAN, PARTIKEL, BAR 21:9, GLITCH, VIGNETTE)
   function drawScreenVideoEffect(ctx, fxType, t, cw, ch) {
     if (!fxType || fxType === 'none') return;
     ctx.save();
@@ -1208,7 +1818,14 @@
     ctx.fillRect(0, 0, cw, ch);
 
     const seg = getClipSegmentAtTime(t);
-    if (seg && vid.readyState >= 2) {
+    const isImageMedia = seg && seg.clip.mediaType === 'image' && seg.clip.imgObj && seg.clip.imgObj.complete;
+    const isVideoMedia = seg && seg.clip.mediaType !== 'image' && vid && vid.readyState >= 2;
+
+    if (seg && (isImageMedia || isVideoMedia)) {
+      const sourceEl = isImageMedia ? seg.clip.imgObj : vid;
+      const vw = isImageMedia ? (sourceEl.naturalWidth || cw) : (vid.videoWidth || cw);
+      const vh = isImageMedia ? (sourceEl.naturalHeight || ch) : (vid.videoHeight || ch);
+
       const bright = document.getElementById('edBrightness').value;
       const contrast = document.getElementById('edContrast').value;
       const sat = document.getElementById('edSaturation').value;
@@ -1219,14 +1836,12 @@
       }
       const baseF = seg.clip.filter && seg.clip.filter !== 'none' ? seg.clip.filter : '';
       const filterStr = `${baseF} brightness(${bright}%) contrast(${contrast}%) saturate(${sat}%)`.trim();
-      const vw = vid.videoWidth || cw;
-      const vh = vid.videoHeight || ch;
 
       if (state.bgMode === 'blur') {
         ctx.save();
         ctx.filter = `${filterStr} blur(26px) brightness(0.55)`.trim();
         const cover = Math.max(cw / vw, ch / vh) * 1.1;
-        ctx.drawImage(vid, (cw - vw * cover) / 2, (ch - vh * cover) / 2, vw * cover, vh * cover);
+        ctx.drawImage(sourceEl, (cw - vw * cover) / 2, (ch - vh * cover) / 2, vw * cover, vh * cover);
         ctx.restore();
       }
 
@@ -1251,7 +1866,7 @@
       const fit = Math.min(cw / vw, ch / vh) * zoomScale;
       ctx.translate(cw / 2 + tOffX + (kf.posX || 0), ch / 2 + tOffY + (kf.posY || 0));
       if (seg.clip.mirror) ctx.scale(-1, 1);
-      ctx.drawImage(vid, -(vw * fit) / 2, -(vh * fit) / 2, vw * fit, vh * fit);
+      ctx.drawImage(sourceEl, -(vw * fit) / 2, -(vh * fit) / 2, vw * fit, vh * fit);
       ctx.restore();
 
       if (flash > 0) {
@@ -1262,7 +1877,6 @@
       }
     }
 
-    // Efek Layar Video CapCut
     drawScreenVideoEffect(ctx, state.videoEffect, t, cw, ch);
 
     let activeBox = null;
@@ -1411,6 +2025,9 @@
 
   window.addVideoClipToEditor = async function (url, title = 'Klip Video', existingThumb = '') {
     if (!url) return;
+    document.getElementById('ccHubView').classList.add('hidden');
+    document.getElementById('ccEditorWorkspace').classList.remove('hidden');
+
     showToast('Memuat filmstrip ke timeline...', true);
     pushHistory();
     const playableUrl = getPlayableVideoUrl(url);
@@ -1420,6 +2037,7 @@
     const newClip = {
       id: 'clip_' + Date.now() + Math.random(),
       name: title,
+      mediaType: 'video',
       url: playableUrl,
       frames: filmstrip,
       thumb: filmstrip[0] || existingThumb || '',
@@ -1429,7 +2047,7 @@
       speed: 1.0,
       zoom: 100,
       mirror: false,
-      filter: 'none',
+      filter: state.editMode === 'donghua' ? 'saturate(1.45) contrast(1.12)' : 'none',
       transition: 'none',
       keyframes: [],
     };
@@ -1441,6 +2059,38 @@
     showToast(`Masuk timeline: ${title}`);
   };
 
+  window.ccAddImageClipToEditor = async function (imgUrl, title = 'Gambar Adegan') {
+    pushHistory();
+    const img = new Image();
+    img.src = imgUrl;
+    await new Promise((r) => { img.onload = r; img.onerror = r; });
+
+    const newClip = {
+      id: 'clip_img_' + Date.now() + Math.random(),
+      name: title,
+      mediaType: 'image',
+      url: imgUrl,
+      imgObj: img,
+      frames: [imgUrl, imgUrl, imgUrl],
+      thumb: imgUrl,
+      sourceDur: 5.0,
+      trimStart: 0,
+      trimEnd: 3.5,
+      speed: 1.0,
+      zoom: 100,
+      mirror: false,
+      filter: state.editMode === 'donghua' ? 'saturate(1.45) contrast(1.12)' : 'none',
+      transition: 'fade',
+      keyframes: [{ time: 0, zoom: 100, posX: 0, posY: 0 }, { time: 3.2, zoom: 115, posX: 0, posY: 0 }],
+    };
+    state.clips.push(newClip);
+    state.sel = { kind: 'clip', id: newClip.id };
+    state.toolbarMode = 'clip';
+    renderTimeline();
+    await syncVideoToPlayhead(true);
+    showToast(`Gambar "${title}" masuk timeline dengan animasi zoom!`);
+  };
+
   window.openItemInEditor = function (url, title, thumb = '') {
     switchTab('editor');
     window.addVideoClipToEditor(url, title, thumb);
@@ -1450,11 +2100,14 @@
     const url = currentVideoUrl || rawVisualVideoUrl;
     if (!url) return;
     switchTab('editor');
+    window.ccStartNewWorkspace('donghua', true);
     window.addVideoClipToEditor(url, 'Animasi AI');
   };
 
   window.useMusicInEditor = function (url, title) {
     switchTab('editor');
+    document.getElementById('ccHubView').classList.add('hidden');
+    document.getElementById('ccEditorWorkspace').classList.remove('hidden');
     pushHistory();
     const tot = Math.max(5, getTotalDuration());
     const aud = {
@@ -1472,9 +2125,16 @@
     showToast(`Musik "${title}" terpasang di track Audio!`);
   };
 
-  window.ccHandleVideoUpload = function (input) {
+  window.ccHandleMediaUpload = function (input) {
     Array.from(input.files || []).forEach((f) => {
-      window.addVideoClipToEditor(URL.createObjectURL(f), f.name.replace(/\.[^/.]+$/, ''));
+      const cleanName = f.name.replace(/\.[^/.]+$/, '');
+      if (f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (e) => window.ccAddImageClipToEditor(e.target.result, cleanName);
+        reader.readAsDataURL(f);
+      } else {
+        window.addVideoClipToEditor(URL.createObjectURL(f), cleanName);
+      }
     });
     input.value = '';
   };
@@ -1805,13 +2465,13 @@
     showToast(`Filter: ${lbl}`);
   };
 
-  window.ccSetAspect = function (ratio) {
+  window.ccSetAspect = function (ratio, silent = false) {
     const canvas = document.getElementById('editorCanvas');
     if (ratio === '9:16') { canvas.width = 720; canvas.height = 1280; }
     else if (ratio === '1:1') { canvas.width = 960; canvas.height = 960; }
     else { canvas.width = 1280; canvas.height = 720; }
     ccRenderPreview();
-    showToast(`Rasio: ${ratio}`);
+    if (!silent) showToast(`Rasio: ${ratio}`);
   };
 
   window.ccSetCanvasBg = function (mode) {
@@ -1832,7 +2492,8 @@
     } else {
       const idx = state.clips.findIndex((c) => c.id === state.sel.id);
       if (idx >= 0) {
-        const copy = { ...state.clips[idx], id: 'clip_' + Date.now(), keyframes: [] };
+        const orig = state.clips[idx];
+        const copy = { ...orig, id: 'clip_' + Date.now(), keyframes: [] };
         state.clips.splice(idx + 1, 0, copy);
         state.sel = { kind: 'clip', id: copy.id };
       }
@@ -1886,8 +2547,11 @@
       bgmEl.play().catch(() => {});
     }
 
+    const initSeg = getClipSegmentAtTime(state.playhead);
     await syncVideoToPlayhead(true);
-    await vid.play().catch(() => {});
+    if (initSeg && initSeg.clip.mediaType !== 'image') {
+      await vid.play().catch(() => {});
+    }
     state.lastTs = performance.now();
 
     const loop = async (now) => {
@@ -1909,11 +2573,16 @@
       syncTimelineScroll();
 
       const seg = getClipSegmentAtTime(state.playhead);
-      if (seg && vid.src !== seg.clip.url) {
-        await syncVideoToPlayhead(true);
-        await vid.play().catch(() => {});
-      } else {
-        ccRenderPreview();
+      if (seg) {
+        if (seg.clip.mediaType === 'image') {
+          if (!vid.paused) vid.pause();
+          ccRenderPreview();
+        } else if (vid.src !== seg.clip.url) {
+          await syncVideoToPlayhead(true);
+          await vid.play().catch(() => {});
+        } else {
+          ccRenderPreview();
+        }
       }
       state.rafId = requestAnimationFrame(loop);
     };
@@ -2008,11 +2677,15 @@
           const seg = getClipSegmentAtTime(simT);
           if (seg && seg.clip.id !== activeId) {
             activeId = seg.clip.id;
-            exportVid.src = seg.clip.url;
-            await new Promise((r) => { exportVid.onloadeddata = r; exportVid.onerror = r; });
-            exportVid.playbackRate = seg.clip.speed;
-            exportVid.currentTime = seg.clip.trimStart;
-            await exportVid.play().catch(() => {});
+            if (seg.clip.mediaType === 'image') {
+              exportVid.pause();
+            } else {
+              exportVid.src = seg.clip.url;
+              await new Promise((r) => { exportVid.onloadeddata = r; exportVid.onerror = r; });
+              exportVid.playbackRate = seg.clip.speed;
+              exportVid.currentTime = seg.clip.trimStart;
+              await exportVid.play().catch(() => {});
+            }
           }
 
           const voSpeaking = autoDuck && players.some((p) => p.meta.kind === 'vo' && simT >= p.meta.start && simT <= p.meta.end);
@@ -2046,7 +2719,7 @@
 
       const outUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
       const thumb = state.clips[0]?.thumb || '';
-      const title = state.texts[0]?.text ? state.texts[0].text.slice(0, 32) : `CapCut Edit (${state.clips.length} Klip)`;
+      const title = state.texts[0]?.text ? state.texts[0].text.slice(0, 32) : `CapCut (${state.editMode === 'donghua' ? 'Donghua' : 'Bebas'})`;
       saveToGallery('video', title, outUrl, thumb);
 
       const a = document.createElement('a');
@@ -2068,4 +2741,5 @@
   window.renderEditorTimelineUI = renderTimeline;
   window.syncPreviewVideoToPlayhead = syncVideoToPlayhead;
   renderContextualToolbar();
+  renderHubContent();
 })();
